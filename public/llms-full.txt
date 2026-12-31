@@ -1,12 +1,22 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2026-12-31 18:23:47Z
+Generated: 2026-12-31 19:17:36Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window
+- Canonical URL: https://ainewsradar.xyz/news/9061454bce47c16b
+- Primary Source: River AI (https://river.ai/river-1-base)
+- Executive Summary: River AI, led by co-founder Igor Babuschkin, released River-1-Base, an open-weight foundation model with 2.66 trillion total and 52.8 billion active parameters, featuring 50x sparsity and a native 1M-token context window. Trained by a 4-person team in roughly 60 days on 2,304 NVIDIA GB300 GPUs, the model achieved 57% MFU and exceptional cost efficiency, consuming about 1.38M GPU-hours.
+- Key Verified Facts:
+* [Core Event] Igor Babuschkin, Co-founder of River AI and its engineering team: Released River-1-Base, a 2.66T total/52.8B active parameter MoE model with 1M context
+* [Root Cause & Mechanism] To maximize training efficiency and sparsity, achieving frontier performance at a fraction of standard compute costs
+* [Key Metrics] Architecture: 2.66T total, 52.8B active parameters (50x sparsity) with a 1M context window.
+* [Industry Impact & Outlook] Industry Impact: Proves lean teams can achieve frontier pretraining performance via extreme co-designed software-hardware stack optimization.
 
 ### The AI Shift: Our predictions for impact on jobs and work in 2027
 - Canonical URL: https://ainewsradar.xyz/news/4ec6816234be6eb6
@@ -298,46 +308,54 @@ Canonical: https://ainewsradar.xyz
 * [Key Metrics] Powered by a planned $3.2B Texas gas plant with 1GW initial and 2.4GW pending capacity.
 * [Official Stance & Demand] Highlights tech giants' urgent rush to secure direct fossil fuel power for AI scaling.
 
-### Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits
-- Canonical URL: https://ainewsradar.xyz/news/9212aca97543971f
-- Primary Source: THE DECODER (https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/)
-- Executive Summary: Alibaba's Qwen team has unveiled Qwen-Image-3.5, a new image generation and editing model. The model achieves pixel-level precision and detail consistency across more than 100 successive edits, supports up to 10 reference images, and directly generates native RGBA images with transparent backgrounds.
-- Key Verified Facts:
-* [Core Event] Alibaba Qwen team: Released Qwen-Image-3.5 featuring 100+ consecutive edit consistency, multi-image fusion, and native RGBA generation
-* [Root Cause & Mechanism] To solve accumulated distortion in long-sequence edits and background removal challenges in traditional image generation
-* [Key Metrics] Alibaba's announcement doesn't list prices, but international API customers pay $0.
-* [Key Position & Outlook] Generates native RGBA images with Alpha channels directly, bypassing traditional background removal.
-
 ---
 
 ## Section 2: Applied AI Developer Tools
-
-### blood-browser
-- URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
-- Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
-- Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
-- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,361 stars this week, 5,827 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
-- Features: ['📈 Exponential community momentum: +5,361 stars this week (5,827 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
-- Quickstart: `git clone https://github.com/blood-browser.git`
 
 ### alma
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
 - Official Source: https://alma.now?ref=ainewsradar
 - Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,784 stars this week, 8,461 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +7,784 stars this week (8,461 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,787 stars this week, 8,464 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +7,787 stars this week (8,464 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/alma.git`
+
+### rustyard
+- URL: https://ainewsradar.xyz/tools/7e49e05317456697
+- Official Source: https://rustyard.store/?ref=ainewsradar
+- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+873 stars this week, 2,151 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +873 stars this week (2,151 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/rustyard.git`
 
 ### mirabase
 - URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
 - Official Source: https://mirabase.io?ref=ainewsradar
 - Headline: Open-source memory and context system for AI agents: files in, context out. Vers
-- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+753 stars this week, 2,196 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
-- Features: ['📈 Exponential community momentum: +753 stars this week (2,196 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+753 stars this week, 2,200 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
+- Features: ['📈 Exponential community momentum: +753 stars this week (2,200 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/mirabase.git`
+
+### blood-browser
+- URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
+- Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
+- Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
+- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,372 stars this week, 5,839 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
+- Features: ['📈 Exponential community momentum: +5,372 stars this week (5,839 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/blood-browser.git`
+
+### wet-pixels
+- URL: https://ainewsradar.xyz/tools/922d5e8a5634c086
+- Official Source: https://github.com/DeadInternetStudios/wet-pixels?ref=ainewsradar
+- Headline: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit f
+- Overview: wet-pixels is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+3,319 stars this week, 3,608 total). Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot..
+- Features: ['📈 Exponential community momentum: +3,319 stars this week (3,608 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
+- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
+- Quickstart: `git clone https://github.com/DeadInternetStudios/wet-pixels.git`
 
 ### omega
 - URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
@@ -356,15 +374,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +1,219 stars this week (2,973 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/opentv.git`
-
-### rustyard
-- URL: https://ainewsradar.xyz/tools/7e49e05317456697
-- Official Source: https://rustyard.store/?ref=ainewsradar
-- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+874 stars this week, 2,149 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +874 stars this week (2,149 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/rustyard.git`
 
 ### k-graph-saas
 - URL: https://ainewsradar.xyz/tools/aa3f602a74b86d00
@@ -392,15 +401,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +543 stars this week (2,089 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/openboard.git`
-
-### wet-pixels
-- URL: https://ainewsradar.xyz/tools/922d5e8a5634c086
-- Official Source: https://github.com/DeadInternetStudios/wet-pixels?ref=ainewsradar
-- Headline: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit f
-- Overview: wet-pixels is a fast-growing open-source AI tool for Image, Design & 3D/CAD (+698 stars this week, 759 total). Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot..
-- Features: ['📈 Exponential community momentum: +698 stars this week (759 total)', '🎯 Specialized engineering for Image, Design & 3D/CAD', '⚡ Native support for Local GPU Execution']
-- Best For: Ideal for developers seeking local deployment and customizable Image, Design & 3D/CAD workflows
-- Quickstart: `git clone https://github.com/DeadInternetStudios/wet-pixels.git`
 
 ### freefall
 - URL: https://ainewsradar.xyz/tools/05be22357f923cdd

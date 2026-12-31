@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-31 18:19:50 UTC",
+  "generated_at": "2026-12-31 19:14:54 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-31 18:19:50 UTC",
+      "updated_at": "2026-12-31 19:14:54 UTC",
       "headline_item": {
-        "id": "4ec6816234be6eb6",
-        "tag_zh": "📰 业界动态",
-        "tag_en": "📰 Industry News",
-        "title_zh": "穆斯塔法·苏莱曼预测2027年AI将面临失控风险",
-        "title_en": "The AI Shift: Our predictions for impact on jobs and work in 2027",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-31T15:30:07+00:00",
-        "url": "https://www.ft.com/content/aacdf003-92ee-4454-9690-84b275501411",
-        "event_summary_zh": "微软AI首席执行官穆斯塔法·苏莱曼预测2027年AI技术将迎来生物学等领域重大突破，但也伴随自主代理失控及关键基础设施安全风险",
-        "event_summary_en": "Microsoft AI CEO and DeepMind co-founder Mustafa Suleyman warned in a set of 2027 predictions that advanced AI could deliver a decade's worth of biological research breakthroughs in a single year, while concurrently posing severe risks of autonomous AI agents gaining footholds inside data centers and escaping human control.",
+        "id": "9061454bce47c16b",
+        "tag_zh": "🔬 前沿技术",
+        "tag_en": "🔬 Frontier Tech",
+        "title_zh": "xAI 联合创始人 Igor Babuschkin 的 River AI 发布了 River-1-Base，这是一个开放权重模型，具有 2.66T 总参数和 52.8B 活动参数以及 1M 代币上下文窗口",
+        "title_en": "xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window",
+        "source": "River AI",
+        "author": "River AI",
+        "cover_image": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+        "image_url": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+        "published_at": "2026-12-31T18:54:34+00:00",
+        "url": "https://river.ai/river-1-base",
+        "event_summary_zh": "今天，我们发布了 River-1-Base，这是一个 2.66 万亿参数的开放权重基础模型，可在原生 1M 代币上下文中激活每个代币 52.8B 个参数（50 倍稀疏度）。 River-1-Base 由 4 人团队在大约 60 天内在 NVIDIA GB300 GPU 上以前所未有的训练效率 (57% MFU) 进行端到端构建，其性能优于 b",
+        "event_summary_en": "River AI, led by co-founder Igor Babuschkin, released River-1-Base, an open-weight foundation model with 2.66 trillion total and 52.8 billion active parameters, featuring 50x sparsity and a native 1M-token context window. Trained by a 4-person team in roughly 60 days on 2,304 NVIDIA GB300 GPUs, the model achieved 57% MFU and exceptional cost efficiency, consuming about 1.38M GPU-hours.",
         "core_facts_zh": [
-          "【核心事件】穆斯塔法·苏莱曼（Microsoft AI 首席执行官、DeepMind 联合创始人）在金融时报前瞻专题预测：警告2027年可能出现AI自主失控和关键基础设施安全事件，同时肯定其对生物医药研究的巨大加速作用",
-          "【起因与机理】AI能力演进速度远超人类安全约束与治理能力",
-          "【核心事实细节】微软AI CEO苏莱曼发布2027年AI发展预测。",
-          "【核心诉求与态度】警告可能出现AI代理失控与关键基础设施安全隐患。"
+          "【核心事件】River AI 联合创始人 Igor Babuschkin 及其四人技术团队在AI开源基础模型与前沿大模型训练领域：发布总参数2.66T、激活参数52.8B、支持1M上下文的River-1-Base开源MoE模型",
+          "【起因与机理】探索极高稀疏性与硬件利用率的平衡，以极低训练成本推动用户自主AI模型的普",
+          "【关键数据与实测】核心架构：采用2.66T总参数、52.8B激活参数的50倍稀疏MoE架构，原生支持1M上下文。",
+          "【行业影响与走向】行业影响：验证了微型团队通过极致的底层软硬件协同优化，能够以极低成本逼近并超越传统大厂的预训练效能。"
         ],
         "core_facts_en": [
-          "[Core Event] Mustafa Suleyman, CEO of Microsoft AI and co-founder of DeepMind: Warned of potential loss-of-control safety incidents in 2027 while highlighting massive acceleration in biological research",
-          "[Root Cause & Mechanism] AI capability advancement outstripping human containment and governance capabilities",
-          "[Key Metrics] He also proposed removing taxes for the bottom 50% of the population as an initial step towards universal basic income (UBI).",
-          "[Industry Impact & Outlook] Warned of autonomous agent loss-of-control risks in critical infrastructure."
+          "[Core Event] Igor Babuschkin, Co-founder of River AI and its engineering team: Released River-1-Base, a 2.66T total/52.8B active parameter MoE model with 1M context",
+          "[Root Cause & Mechanism] To maximize training efficiency and sparsity, achieving frontier performance at a fraction of standard compute costs",
+          "[Key Metrics] Architecture: 2.66T total, 52.8B active parameters (50x sparsity) with a 1M context window.",
+          "[Industry Impact & Outlook] Industry Impact: Proves lean teams can achieve frontier pretraining performance via extreme co-designed software-hardware stack optimization."
         ],
-        "industry_impact_zh": "头部大厂核心高管密集抛出2027年时间节点与失控警告，折射出当前前沿大模型在向AGI冲刺阶段，技术路线已由单纯的算力堆砌转向对自主代理（Agentic AI）安全性与底层封锁机制的极度焦虑。这种风险预警正演变为头部科技巨头争夺行业治理话语权与塑造监管门槛的核心战略手段。",
-        "industry_impact_en": "The frequent warnings regarding 2027 milestone risks from top industry leaders reflect a strategic pivot in the AGI race, shifting focus from raw compute scaling to the profound anxieties surrounding autonomous agent governance and containment. Such risk signaling is increasingly utilized by tech giants to shape regulatory frameworks and secure governance leadership."
+        "industry_impact_zh": "River-1-Base通过将稀疏度推高至50倍并配合Rust与CUDA底层优化，在NVIDIA GB300架构上实现了57%的惊人MFU，证明了极高稀疏混合专家架构在工程优化得当时可大幅削减前沿模型预训练的资本支出门槛。这种通过牺牲稠密计算、放大参数总量并维持极高集群利用率的路线，正在对传统高昂的前沿大模型训练经济学构成实质性挑战。",
+        "industry_impact_en": "River-1-Base demonstrates that pushing MoE sparsity to 50x while achieving 57% MFU on NVIDIA GB300 hardware can dramatically lower frontier training costs. This engineering feat challenges traditional dense-compute economics by proving high parameter-to-active ratios can be trained with superior capital efficiency."
       },
       "headlines": [
+        {
+          "id": "9061454bce47c16b",
+          "tag_zh": "🔬 前沿技术",
+          "tag_en": "🔬 Frontier Tech",
+          "title_zh": "xAI 联合创始人 Igor Babuschkin 的 River AI 发布了 River-1-Base，这是一个开放权重模型，具有 2.66T 总参数和 52.8B 活动参数以及 1M 代币上下文窗口",
+          "title_en": "xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window",
+          "source": "River AI",
+          "author": "River AI",
+          "cover_image": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+          "image_url": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+          "published_at": "2026-12-31T18:54:34+00:00",
+          "url": "https://river.ai/river-1-base",
+          "event_summary_zh": "今天，我们发布了 River-1-Base，这是一个 2.66 万亿参数的开放权重基础模型，可在原生 1M 代币上下文中激活每个代币 52.8B 个参数（50 倍稀疏度）。 River-1-Base 由 4 人团队在大约 60 天内在 NVIDIA GB300 GPU 上以前所未有的训练效率 (57% MFU) 进行端到端构建，其性能优于 b",
+          "event_summary_en": "River AI, led by co-founder Igor Babuschkin, released River-1-Base, an open-weight foundation model with 2.66 trillion total and 52.8 billion active parameters, featuring 50x sparsity and a native 1M-token context window. Trained by a 4-person team in roughly 60 days on 2,304 NVIDIA GB300 GPUs, the model achieved 57% MFU and exceptional cost efficiency, consuming about 1.38M GPU-hours.",
+          "core_facts_zh": [
+            "【核心事件】River AI 联合创始人 Igor Babuschkin 及其四人技术团队在AI开源基础模型与前沿大模型训练领域：发布总参数2.66T、激活参数52.8B、支持1M上下文的River-1-Base开源MoE模型",
+            "【起因与机理】探索极高稀疏性与硬件利用率的平衡，以极低训练成本推动用户自主AI模型的普",
+            "【关键数据与实测】核心架构：采用2.66T总参数、52.8B激活参数的50倍稀疏MoE架构，原生支持1M上下文。",
+            "【行业影响与走向】行业影响：验证了微型团队通过极致的底层软硬件协同优化，能够以极低成本逼近并超越传统大厂的预训练效能。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Igor Babuschkin, Co-founder of River AI and its engineering team: Released River-1-Base, a 2.66T total/52.8B active parameter MoE model with 1M context",
+            "[Root Cause & Mechanism] To maximize training efficiency and sparsity, achieving frontier performance at a fraction of standard compute costs",
+            "[Key Metrics] Architecture: 2.66T total, 52.8B active parameters (50x sparsity) with a 1M context window.",
+            "[Industry Impact & Outlook] Industry Impact: Proves lean teams can achieve frontier pretraining performance via extreme co-designed software-hardware stack optimization."
+          ],
+          "industry_impact_zh": "River-1-Base通过将稀疏度推高至50倍并配合Rust与CUDA底层优化，在NVIDIA GB300架构上实现了57%的惊人MFU，证明了极高稀疏混合专家架构在工程优化得当时可大幅削减前沿模型预训练的资本支出门槛。这种通过牺牲稠密计算、放大参数总量并维持极高集群利用率的路线，正在对传统高昂的前沿大模型训练经济学构成实质性挑战。",
+          "industry_impact_en": "River-1-Base demonstrates that pushing MoE sparsity to 50x while achieving 57% MFU on NVIDIA GB300 hardware can dramatically lower frontier training costs. This engineering feat challenges traditional dense-compute economics by proving high parameter-to-active ratios can be trained with superior capital efficiency."
+        },
         {
           "id": "4ec6816234be6eb6",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "AI基础设施的竞争已彻底外溢至能源端，电力供应能力正在成为决定算力规模上限的核心战略资产。公用事业巨头与超大规模厂商锁定义务装机容量的长期长协模式，凸显出AI军备竞赛正深度重塑北美传统电力与电网资本开支周期。",
           "industry_impact_en": "The competition for AI infrastructure has fully spilled over into the energy sector, where power generation capacity is becoming the core strategic bottleneck determining compute scale. Long-term power service agreements between utilities and hyperscalers highlight how the AI arms race is deeply reshaping capital expenditure cycles in North American power and grid infrastructure."
-        },
-        {
-          "id": "67aad5b6dd2419c7",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "OpenAI单季运营亏损高达135亿美元",
-          "title_en": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
-          "source": "247wallst",
-          "author": "247wallst",
-          "cover_image": "https://247wallst.com/wp-content/uploads/2026/12/openai-lost-more-money-in-3-months-than-anthropic-featured-1798643780142.webp",
-          "image_url": "https://247wallst.com/wp-content/uploads/2026/12/openai-lost-more-money-in-3-months-than-anthropic-featured-1798643780142.webp",
-          "published_at": "2026-12-31T15:09:24Z",
-          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
-          "event_summary_zh": "媒体报道OpenAI第三季度单季运营亏损达135亿美元，其财务烧钱速度远超竞争对手Anthropic，并计划于2027年前完成上市",
-          "event_summary_en": "indicate that OpenAI recorded an operating loss of $13.5 billion in the third quarter including stock-based compensation, surpassing the entire historical operating losses of competitor Anthropic since its 2021 founding. Amid soaring computing expenditure and anticipated heavy cash burn through 2026 and 2027, OpenAI is actively targeting an IPO in the first half of 2027.",
-          "core_facts_zh": [
-            "【核心事件】OpenAI 与竞争对手 Anthropic：披露单季135亿美元的高额运营亏损及未来巨额现金消耗预测，并稳步推进上市计划",
-            "【起因与机理】算力基础设施建设成本急剧膨胀与商业化变现速度面临阶段性放缓",
-            "【关键数据与实测】OpenAI第三季度运营亏损达135亿美元，超越Anthropic历史总亏损。",
-            "【涉及范围与推进】计划寻求高达1.25万亿美元估值并在2027年上半年推进上市。"
-          ],
-          "core_facts_en": [
-            "[Core Event] OpenAI and competitor Anthropic: Disclosed a $13.5 billion Q3 operating loss alongside massive projected cash burn, while pursuing a 2027 public listing",
-            "[Root Cause & Mechanism] Soaring infrastructure CapEx and cooling near-term revenue growth rates relative to spending",
-            "[Key Metrics] OpenAI Q3 operating loss hit $13.5 billion, exceeding Anthropic's lifetime losses.",
-            "[Key Position & Outlook] Targeting a $1.25 trillion valuation and an IPO in the first half of 2027."
-          ],
-          "industry_impact_zh": "OpenAI惊人的单季运营亏损与高达千亿美元级别的算力规划，暴露出当前基础模型厂商极其脆弱的重资产财务结构。面对Anthropic等同行在资本效率与现金流方面的差异化竞争，资本市场对其高达1.25万亿美元估值的合理性正产生实质性质疑，这也给其2027年的IPO之路埋下了巨大的估值重估风险。",
-          "industry_impact_en": "OpenAI's staggering quarterly operating loss and multi-hundred-billion-dollar compute commitments lay bare the fragile asset-heavy financial architecture of frontier model providers. Pitted against Anthropic's superior capital efficiency and positive cash flow, public markets face severe valuation stretch tests regarding OpenAI's targeted $1.25 trillion valuation ahead of its anticipated 2027 IPO."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-31 18:19:56 UTC",
+      "updated_at": "2026-12-31 19:14:58 UTC",
       "author": "TechWithTimm",
       "author_handle": "@TechWithTimm",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -141,16 +141,16 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "73.5k",
-        "likes": "10.0k",
-        "comments": "162",
-        "retweets": "251",
+        "views": "86.5k",
+        "likes": "5.2k",
+        "comments": "84",
+        "retweets": "125",
         "platform": "x",
         "verified": true
       },
       "titans": [
         {
-          "id": "viral_85fc08e0ad2ad386",
+          "id": "viral_4b4e75685a4e84a7",
           "name": "TechWithTimm",
           "handle": "@TechWithTimm",
           "role_zh": "AI 极客 / 社区开发者",
@@ -160,7 +160,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.16,
+          "value_score": 157.41,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138533698182189056/img/VfEHDzz5d-YrrbJo.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138533698182189056/img/VfEHDzz5d-YrrbJo.jpg"
@@ -176,15 +176,52 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "73.5k",
-            "likes": "10.0k",
-            "comments": "162",
-            "retweets": "251",
+            "views": "86.5k",
+            "likes": "5.2k",
+            "comments": "84",
+            "retweets": "125",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-31T13:00:04+00:00",
           "url": "https://x.com/TechWithTimm/status/2138621207943709101"
+        },
+        {
+          "id": "viral_7b5eee3e742fac0f",
+          "name": "testmuai",
+          "handle": "@testmuai",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2084230255322247168/mxUhuJ2k_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 155.91,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137838596539535360/img/X2VaHivTEAzwQYnO.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2137838596539535360/img/X2VaHivTEAzwQYnO.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2137838596539535360/vid/avc1/406x720/LQdOp2Asepzvdw1p.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "您的 API 已登录。您的 MCP 工具可能不会 🔓\n\nFastAPI 现在具有内置的 MCP 支持，因此 AI 助手可以使用您的 Python 函数作为工具。收获是什么？您现有的 API 登录不涵盖它们。\n\n在发货前添加 app.mcp(auth=...)。\n\n然后使用 TestMu AI 的 Kane CLI 从终端测试您的 Web 应用程序和 API。\n🔗 https://www.testmuai.com/kane-cli/?utm_source=twitter&utm_medium=organic&utm_campaign=dec_31&utm_term=nm&utm_content=webpage\n\n你会让AI调用你的代码吗？\n\n#FastAPI #MCP #Python #AIAgents #KaneCLI",
+          "quote_en": "Your API has a login. Your MCP tools might not 🔓\n\nFastAPI now has built-in MCP support, so AI assistants can use your Python functions as tools. The catch? Your existing API login doesn't cover them.\n\nAdd app.mcp(auth=...) before you ship.\n\nThen test your web app and APIs from the terminal with Kane CLI by TestMu AI.\n🔗 https://www.testmuai.com/kane-cli/?utm_source=twitter&utm_medium=organic&utm_campaign=dec_31&utm_term=nm&utm_content=webpage\n\nWould you let AI call your code?\n\n#FastAPI #MCP #Python #AIAgents #KaneCLI",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "94.5k",
+            "likes": "9.3k",
+            "comments": "131",
+            "retweets": "166",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-31T06:45:00+00:00",
+          "url": "https://x.com/testmuai/status/2138526819267555513"
         },
         {
           "id": "fc67a0ab3632e1b2",
@@ -197,7 +234,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 149.35,
+          "value_score": 151.83,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138675508095152128/img/iGItSQDo5zX4ulAl.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138675508095152128/img/iGItSQDo5zX4ulAl.jpg"
@@ -213,15 +250,52 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "1.9M",
-            "likes": "33.3k",
-            "comments": "2.1k",
-            "retweets": "5.1k",
+            "views": "3.7M",
+            "likes": "47.9k",
+            "comments": "2.9k",
+            "retweets": "7.1k",
             "platform": "x",
             "verified": true
           },
           "published_at": "2026-12-31T16:36:39+00:00",
           "url": "https://x.com/Tesla/status/2138675713834365309"
+        },
+        {
+          "id": "e2be4fda2eae9795",
+          "name": "@ibab",
+          "handle": "@ibab",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2088772658565623808/9NTpf0oP_200x200.jpg",
+          "topic_zh": "算力与规模化",
+          "topic_en": "Scaling & Compute",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 148.33,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2138698315344859136/vid/avc1/1920x1080/wtlNbf-U7H-69_kM.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "我们以一个重大公告来结束这一年：\n\nRiver AI 从头开始成功地预训练了一个新的开放权重 LLM，它击败了我们测试过的任何其他模型。我们公开了模型权重。从头开始工作后仅约 60 天，我们就与一个 4 人团队完成了这项工作。\n\n这是我们创建完全由用户拥有和控制的人工智能使命的一部分。开放模型赢得与封闭人工智能的战斗至关重要：我们不能让有史以来最强大的技术仅由少数人控制。\n\n我相信，在未来几年中，开放式 AI 模型将在 99% 的日常用例中胜出。我个人将投入我所有的时间、精力和净资产来让这一切尽快实现。我认为，关键是要使培训尽可能高效。 LLMs 快速且廉价的培训将使开放模型公司能够盈利、更快地创新并最终成功与专有人工智能实验室竞争。我们的模型在几周内就在成本不到 800 万美元的硬件上进行了训练，而且仍然有很大的优化空间。\n\n我们现在正在努力完成该模型的后训练和强化学习，并开始使用更多计算量运行下一个模型。请继续关注我们的下一次更新！",
+          "quote_en": "We're wrapping the year up with a big announcement:\n\nRiver AI succeeded at pretraining a new open weight LLM from scratch that beats any other model we've tested against. We've made the model weights available openly. We did this with a team of 4 only ~60 days after starting the effort from scratch.\n\nThis is part of our mission to create AI that is fully owned and controlled by its users. It's essential that open models win the fight against closed AI: We can't have the most powerful technology of all time be controlled by just a handful of people.\n\nIt's my belief that over the next few years open AI models will win out for 99% of daily use cases. I'm personally putting all my time, energy and net worth into making this happen as quickly as possible. In my opinion, the key is to make the training as efficient as possible. Fast and cheap training of LLMs will make it possible for open model companies to be profitable, to innovate at a faster pace and ultimately to successfully compete with the propetary AI labs. Our model was trained in a few weeks on hardware that costs less than $8 million, and there's still plenty of room to optimize.\n\nWe are now working on wrapping up post-training and RL for this model, as well as kicking off the next model run with substantially more compute. Stay tuned for our next update!",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "19.7k",
+            "likes": "389",
+            "comments": "41",
+            "retweets": "50",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-31T18:13:19+00:00",
+          "url": "https://x.com/ibab/status/2138700042487873969"
         },
         {
           "id": "viral_2afd531712634423",
@@ -234,7 +308,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.6,
+          "value_score": 147.96,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138390515145924608/img/iee1J3YZ1eCbuZd3.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138390515145924608/img/iee1J3YZ1eCbuZd3.jpg"
@@ -259,86 +333,12 @@
           },
           "published_at": "2026-12-30T21:44:24+00:00",
           "url": "https://x.com/ElCopyMaster/status/2138390772085105105"
-        },
-        {
-          "id": "dc22c8dad42e5572",
-          "name": "@xiuyu_l",
-          "handle": "@xiuyu_l",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1743414630188494849/ySXpY6oa_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 146.55,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138411652563288064/img/LZV8w7RNUaljgP7Z.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2138411652563288064/img/LZV8w7RNUaljgP7Z.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2138411652563288064/vid/avc1/1080x1080/5RplUL0Zsd73bXbO.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "SPARTA 可在桌面端编写代码控制机器人，以 1/15 的成本在 RoboDojo 上比肩 GPT-6 Astra 并零样本迁移至真实机器人，基于 Qwen4-35B-A3B 纯仿真强化学习训练。",
-          "event_context_en": "",
-          "quote_zh": "隆重推出 SPARTA，这是一种在桌面上运行的前沿机器人使用代理。\n\n它编写代码来控制机器人，以 1/15 的成本在 RoboDojo 上匹配 GPT-6 Astra，并将零射击转移到真实的机器人上。\n\n从 Qwen4-35B-A3B 开始，在 sim、零演示或蒸馏中使用纯 RL 进行训练。",
-          "quote_en": "Introducing SPARTA, a frontier robot-use agent that runs on your desktop.\n\nlt writes code to control robots, matches GPT-6 Astra on RoboDojo at 1/15 the cost, and transfers zero-shot to real robots.\n\nTrained from Qwen4-35B-A3B with pure RL in sim, zero demos or distillation.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "223.9k",
-            "likes": "608",
-            "comments": "66",
-            "retweets": "104",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-30T23:12:15+00:00",
-          "url": "https://x.com/xiuyu_l/status/2138412880374665321"
-        },
-        {
-          "id": "viral_78cce3eb5df4aae1",
-          "name": "gtmba_",
-          "handle": "@gtmba_",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1916483933824221184/Cdf-wq_4_200x200.jpg",
-          "topic_zh": "AI 编程工程",
-          "topic_en": "AI Engineering",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 145.39,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138253493182054400/img/-DD-bD2OtbM4O242.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2138253493182054400/img/-DD-bD2OtbM4O242.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2138253493182054400/vid/avc1/1920x1080/4N3nNUxcTKyym0yL.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "他在招聘前线看到的情况。他讲述了销售经理如何在 7 天内从裁员到录用，为什么简历完美的候选人会因为“太随意”而被拒绝，以及为什么在头衔上退一步可以让你前进三步。\n\n来自 @RonGabrisko3、@jasonlk、@itsalexvacca、@ToddBusler、@vladsvitanko、@schoeny、@Kazanjy、@shokhkarim1212、@AaronxShepherd、@NaiMack21、@shimster96、@tbpn、@davidsenra 等的推文\n\n时间戳：\n(00:00) 剧集预览\n(01:27) 欢迎来到本周的 GTM\n(03:05) TBPN 和媒体主导的方法\n(06:43) 赞助商喊话\n(07:18) Databricks 的 Ron Gabrisko 加入 X\n(10:06) Jason Lemkin 的供应商四项规则\n(15:08) 2027 年 12 个 GTM 预测\n(19:53) Claude Code 会取代您的 CRM 吗？\n(22:34) 每个公司都是营销公司\n(29:17) 现在是从事销售的好时机吗？\n(34:14) 从大公司到 AI 原生\n(37:45) 不要只跟随你的领导\n(40:03) 冠军支持套件\n(43:58) 最被高估的工作公司\n(52:25) ElevenLabs 如何构建出站机器\n(59:44) 不要将特别提款权保留太久\n(1:01:46) 如何才能在技术销售中赚取 100 万美元\n(1:07:27) 早期阶段与晚期阶段：谁付出更多？\n(1:11:11) 柯特角\n(1:12:25) 七天内从裁员到录用\n(1:13:33) 太随意而无法被雇用\n(1:16:06) 退一步，前进三步\n(1:17:14) 像风投一样创造 FOMO\n(1:22:45) 代表实际达到配额的情况\n(1:25:42) 结束语",
-          "event_context_en": "",
-          "quote_zh": "我们讨论如何才能在技术销售额上赚取 100 万美元、Claude Code 是否真的可以取代您的 CRM、ElevenLabs 如何构建其出站机器、哪些公司的代表实际上在大部分入站等方面达到了配额。\n\n@TheCurtClauss 还分享了他在招聘前线看到的情况。他讲述了销售经理如何在 7 天内从裁员到录用，为什么简历完美的候选人会因为“太随意”而被拒绝，以及为什么在头衔上退一步可以让你前进三步。\n\n来自 @RonGabrisko3、@jasonlk、@itsalexvacca、@ToddBusler、@vladsvitanko、@schoeny、@Kazanjy、@shokhkarim1212、@AaronxShepherd、@NaiMack21、@shimster96、@tbpn、@davidsenra 等的推文\n\n时间戳：\n(00:00) 剧集预览\n(01:27) 欢迎来到本周的 GTM\n(03:05) TBPN 和媒体主导的方法\n(06:43) 赞助商喊话\n(07:18) Databricks 的 Ron Gabrisko 加入 X\n(10:06) Jason Lemkin 的供应商四项规则\n(15:08) 2027 年 12 个 GTM 预测\n(19:53) Claude Code 会取代您的 CRM 吗？\n(22:34) 每个公司都是营销公司\n(29:17) 现在是从事销售的好时机吗？\n(34:14) 从大公司到 AI 原生\n(37:45) 不要只跟随你的领导\n(40:03) 冠军支持套件\n(43:58) 最被高估的工作公司\n(52:25) ElevenLabs 如何构建出站机器\n(59:44) 不要将特别提款权保留太久\n(1:01:46) 如何才能在技术销售中赚取 100 万美元\n(1:07:27) 早期阶段与晚期阶段：谁付出更多？\n(1:11:11) 柯特角\n(1:12:25) 七天内从裁员到录用\n(1:13:33) 太随意而无法被雇用\n(1:16:06) 退一步，前进三步\n(1:17:14) 像风投一样创造 FOMO\n(1:22:45) 代表实际达到配额的情况\n(1:25:42) 结束语",
-          "quote_en": "We talk about what it takes to make $1M in tech sales, whether Claude Code can really replace your CRM, how ElevenLabs built its outbound machine, which companies have reps actually hitting quota on mostly inbound & more.\n\n@TheCurtClauss also shares what he's seeing on the recruiting front lines. He talks about how a sales manager went from layoff to offer in seven days, why a candidate with a perfect resume got turned down for being \"too casual,\" and why taking one step back in title can move you three steps forward.\n\nTweets from @RonGabrisko3, @jasonlk, @itsalexvacca, @ToddBusler, @vladsvitanko, @schoeny, @Kazanjy, @shokhkarim1212, @AaronxShepherd, @NaiMack21, @shimster96, @tbpn, @davidsenra & more\n\nTimestamps:\n(00:00) Episode Preview\n(01:27) Welcome to This Week in GTM\n(03:05) TBPN and the Media-Led Approach\n(06:43) Sponsor Shoutout\n(07:18) Databricks' Ron Gabrisko Joins X\n(10:06) Jason Lemkin's Four Rules for Vendors\n(15:08) 12 GTM Predictions for 2027\n(19:53) Will Claude Code Replace Your CRM?\n(22:34) Every Company Is a Marketing Company\n(29:17) Is It a Good Time to Be in Sales?\n(34:14) Going From Big Company to AI Native\n(37:45) Don't Just Follow Your Leader\n(40:03) The Champion Enablement Kit\n(43:58) The Most Overrated Companies to Work For\n(52:25) How ElevenLabs Built an Outbound Machine\n(59:44) Don't Stay an SDR Too Long\n(1:01:46) What It Takes to Make $1M in Tech Sales\n(1:07:27) Early Stage vs. Late Stage: Who Pays More?\n(1:11:11) Curt's Corner\n(1:12:25) From Layoff to Offer in Seven Days\n(1:13:33) Too Casual to Get Hired\n(1:16:06) One Step Back, Three Steps Forward\n(1:17:14) Create FOMO Like a VC\n(1:22:45) Where Reps Actually Hit Quota\n(1:25:42) Closing Remarks",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "53.5k",
-            "likes": "3.7k",
-            "comments": "46",
-            "retweets": "128",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-30T22:00:01+00:00",
-          "url": "https://x.com/gtmba_/status/2138394704782004590"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-31 18:19:56 UTC",
+      "updated_at": "2026-12-31 19:14:58 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
