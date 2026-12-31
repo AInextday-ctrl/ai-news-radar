@@ -1,46 +1,75 @@
 {
   "version": "3.3",
-  "generated_at": "2026-12-31 00:16:34 UTC",
+  "generated_at": "2026-12-31 01:14:47 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2026-12-31 00:16:34 UTC",
+      "updated_at": "2026-12-31 01:14:47 UTC",
       "headline_item": {
-        "id": "1e81940d815e2a59",
+        "id": "ff56a1d290744658",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "NSA 列出了易受人工智能辅助发现影响的加密算法，包括基于 P-256 的算法和 Ed25519，并敦促更快转向 PQC 标准",
-        "title_en": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
-        "source": "Reuters",
-        "author": "Reuters",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2026-12-30T22:30:00+00:00",
-        "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
-        "event_summary_zh": "美国国家安全局公开指出P-256和Ed25519等加密算法易受人工智能辅助发现的威胁，敦促企业加快向后量子密码学标准过渡",
-        "event_summary_en": "The US National Security Agency publicly identified cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, while urging a faster shift to PQC standards. This warning highlights growing concerns that advanced AI will soon crack foundational internet security technologies, forcing enterprises to accelerate their cryptographic migration timelines.",
+        "title_zh": "美国多部门敦促立即升级密码学系统",
+        "title_en": "US agencies call DSA, deprecated Diffie-Hellman groups, and pairing-based cryptography the most vulnerable to AI labs' findings and urge immediate mitigation (David DiMolfetta/Nextgov/FCW)",
+        "source": "FCW",
+        "author": "FCW",
+        "cover_image": "https://cdn.nextgov.com/media/img/cd/2026/12/30/GettyImages_2283773175/open-graph.jpg",
+        "image_url": "https://cdn.nextgov.com/media/img/cd/2026/12/30/GettyImages_2283773175/open-graph.jpg",
+        "published_at": "2026-12-31T00:35:02+00:00",
+        "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+        "event_summary_zh": "美国白宫、NSA及CISA等机构敦促组织立即停用受AI实验室数学漏洞威胁的四类传统密码学标准",
+        "event_summary_en": "U.S. senior administration officials, along with the NSA and CISA, urged organizations to immediately phase out four vulnerable cryptographic categories, including DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and certain elliptic curve algorithms. This emergency guidance was triggered by recent mathematical vulnerabilities discovered by American AI labs testing unreleased models, which threaten the foundation of modern internet security. Authorities are urgently pressing for a transition to government-approved, quantum-resistant cryptographic standards before malicious actors can exploit these flaws.",
         "core_facts_zh": [
-          "【核心事件】美国国家安全局（NSA）：公开点名P-256与Ed25519算法存在AI辅助破解风险，敦促加速过渡至后量子密码标准",
-          "【起因与机理】防范人工智能技术飞跃对现代互联网非对称加密体系构成的系统性降维打击",
-          "【调查与监管诉求】核心调查与诉求：美国国家安全局公开点名多项易受AI威胁的加密算法并要求加速向PQC迁移。",
-          "【涉及范围与推进】关键时间节点与后续：迫使全球关键基础设施和企业将密码升级路线图大幅提前以规避安全真空。"
+          "【核心事件】美国白宫、国家安全局（NSA）、网络安全与基础设施安全局（CISA）及相关高级行政官员：敦促各组织立即停用DSA、特定迪菲-赫尔曼群、配对基密码学及部分椭圆曲线标准，并转向抗量子加密标准",
+          "【起因与机理】美国顶尖AI实验室在测试模型时发现底层密码学数学漏洞，可能导致私密通信被窃听或数字签名被伪造",
+          "【调查与监管诉求】核心调查与诉求：美国多部门联合发布紧急警报，要求企业和政府机构分优先级淘汰四大类存在数学漏洞的传统密码学算法。",
+          "【行业影响与走向】行业影响与后续节点：敦促全面加速转向抗量子密码标准（如NSA的CNSA 2.0），以防范黑客利用AI发现的数学缺陷进行窃密或伪造攻击。"
         ],
         "core_facts_en": [
-          "[Core Event] US National Security Agency (NSA): Identified vulnerable cryptographic algorithms and urged accelerated transition to PQC",
-          "[Root Cause & Mechanism] Mitigate emerging systemic risks posed by AI-driven cryptanalysis to internet security",
-          "[Key Fact Detail] Core demand: NSA flags AI-vulnerable crypto algorithms and urges rapid PQC adoption.",
-          "[Industry Impact & Outlook] Industry impact: Forcing enterprises to radically compress cryptographic upgrade timelines."
+          "[Core Event] White House, NSA, CISA, and senior U.S. administration officials: Urged immediate phasing out of DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and vulnerable elliptic curve standards in favor of quantum-resistant cryptography",
+          "[Root Cause & Mechanism] Recent mathematical vulnerabilities discovered by U.S. AI labs threaten internet security and could expose private communications or forge digital signatures",
+          "[Key Fact Detail] Core demand & administrative action: U.S. agencies jointly issued emergency guidance prioritizing the phasing out of four mathematically vulnerable cryptographic categories.",
+          "[Industry Impact & Outlook] Industry impact & timeline: Urged swift transition to quantum-resistant standards (such as CNSA 2.0) to preempt exploitation of AI-discovered mathematical flaws."
         ],
-        "industry_impact_zh": "美国国家安全局此次公开警示标志着密码学安全假设正从“计算复杂度”向“抗AI推导”范式急剧转变。P-256与Ed25519等长期作为行业合规基石的椭圆曲线算法面临提前退役压力，将直接催生全球IT基础设施新一轮数以十亿美元计的加密硬件与算法重构。地缘监管机构正试图通过强制时间表，抢在通用人工智能具备突破性密码解析能力前建立技术护城河。",
-        "industry_impact_en": "The NSA's warning signals a paradigm shift in cryptographic security assumptions from computational complexity to AI-resilience. The forced early retirement of foundational elliptic curve algorithms like P-256 and Ed25519 will trigger billions in global IT infrastructure overhauls, as regulators race to establish defenses before AGI achieves decisive cryptanalytic capabilities."
+        "industry_impact_zh": "此次事件标志着生成式AI的边界已从软件层代码安全正式延伸至数学基础底层，迫使全球密码体系面临提前重构的极限压力。这也意味着国家级关键基础设施的安全防御逻辑正在因AI的高效穷举与漏洞挖掘能力而彻底改变，抗量子迁移周期的紧迫性被前所未有地放大。",
+        "industry_impact_en": "This incident marks a critical pivot where AI capabilities have transcended software-level code generation to expose foundational mathematical vulnerabilities in cryptography, forcing a premature architectural overhaul. The discovery underscores how AI-accelerated vulnerability research is compressing national migration timelines for post-quantum cryptography, fundamentally altering high-stakes cyber defense doctrines."
       },
       "headlines": [
+        {
+          "id": "ff56a1d290744658",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "美国多部门敦促立即升级密码学系统",
+          "title_en": "US agencies call DSA, deprecated Diffie-Hellman groups, and pairing-based cryptography the most vulnerable to AI labs' findings and urge immediate mitigation (David DiMolfetta/Nextgov/FCW)",
+          "source": "FCW",
+          "author": "FCW",
+          "cover_image": "https://cdn.nextgov.com/media/img/cd/2026/12/30/GettyImages_2283773175/open-graph.jpg",
+          "image_url": "https://cdn.nextgov.com/media/img/cd/2026/12/30/GettyImages_2283773175/open-graph.jpg",
+          "published_at": "2026-12-31T00:35:02+00:00",
+          "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+          "event_summary_zh": "美国白宫、NSA及CISA等机构敦促组织立即停用受AI实验室数学漏洞威胁的四类传统密码学标准",
+          "event_summary_en": "U.S. senior administration officials, along with the NSA and CISA, urged organizations to immediately phase out four vulnerable cryptographic categories, including DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and certain elliptic curve algorithms. This emergency guidance was triggered by recent mathematical vulnerabilities discovered by American AI labs testing unreleased models, which threaten the foundation of modern internet security. Authorities are urgently pressing for a transition to government-approved, quantum-resistant cryptographic standards before malicious actors can exploit these flaws.",
+          "core_facts_zh": [
+            "【核心事件】美国白宫、国家安全局（NSA）、网络安全与基础设施安全局（CISA）及相关高级行政官员：敦促各组织立即停用DSA、特定迪菲-赫尔曼群、配对基密码学及部分椭圆曲线标准，并转向抗量子加密标准",
+            "【起因与机理】美国顶尖AI实验室在测试模型时发现底层密码学数学漏洞，可能导致私密通信被窃听或数字签名被伪造",
+            "【调查与监管诉求】核心调查与诉求：美国多部门联合发布紧急警报，要求企业和政府机构分优先级淘汰四大类存在数学漏洞的传统密码学算法。",
+            "【行业影响与走向】行业影响与后续节点：敦促全面加速转向抗量子密码标准（如NSA的CNSA 2.0），以防范黑客利用AI发现的数学缺陷进行窃密或伪造攻击。"
+          ],
+          "core_facts_en": [
+            "[Core Event] White House, NSA, CISA, and senior U.S. administration officials: Urged immediate phasing out of DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, and vulnerable elliptic curve standards in favor of quantum-resistant cryptography",
+            "[Root Cause & Mechanism] Recent mathematical vulnerabilities discovered by U.S. AI labs threaten internet security and could expose private communications or forge digital signatures",
+            "[Key Fact Detail] Core demand & administrative action: U.S. agencies jointly issued emergency guidance prioritizing the phasing out of four mathematically vulnerable cryptographic categories.",
+            "[Industry Impact & Outlook] Industry impact & timeline: Urged swift transition to quantum-resistant standards (such as CNSA 2.0) to preempt exploitation of AI-discovered mathematical flaws."
+          ],
+          "industry_impact_zh": "此次事件标志着生成式AI的边界已从软件层代码安全正式延伸至数学基础底层，迫使全球密码体系面临提前重构的极限压力。这也意味着国家级关键基础设施的安全防御逻辑正在因AI的高效穷举与漏洞挖掘能力而彻底改变，抗量子迁移周期的紧迫性被前所未有地放大。",
+          "industry_impact_en": "This incident marks a critical pivot where AI capabilities have transcended software-level code generation to expose foundational mathematical vulnerabilities in cryptography, forcing a premature architectural overhaul. The discovery underscores how AI-accelerated vulnerability research is compressing national migration timelines for post-quantum cryptography, fundamentally altering high-stakes cyber defense doctrines."
+        },
         {
           "id": "1e81940d815e2a59",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
           "title_zh": "NSA 列出了易受人工智能辅助发现影响的加密算法，包括基于 P-256 的算法和 Ed25519，并敦促更快转向 PQC 标准",
-          "title_en": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
+          "title_en": "After weeks of speculation, NSA identifies vulnerable cryptographic algorithms",
           "source": "Reuters",
           "author": "Reuters",
           "cover_image": "",
@@ -90,41 +119,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "15f8d8658c191e12",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "中国芯片商香港挂牌暴涨超百倍",
-          "title_en": "Chinese Chip Suppliers Pop More Than 100% in Hong Kong Debuts",
-          "source": "Bloomberg",
-          "author": "Bloomberg News",
-          "cover_image": "https://ainewsradar.xyz/images/bloomberg_chinese-chip-suppliers-pop-more-than-100.jpg",
-          "image_url": "https://ainewsradar.xyz/images/bloomberg_chinese-chip-suppliers-pop-more-than-100.jpg",
-          "published_at": "2026-12-30T21:00:12+00:00",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts",
-          "event_summary_zh": "两家中国芯片设计公司在香港挂牌首日股价大涨逾一倍，为年度IPO画上句号",
-          "event_summary_en": "Fabless chipmaker CVA Innovation and Shenzhen-based semiconductor design company XTX Technology saw their share prices surge 109.6% and 114.2% respectively on their Hong Kong trading debuts. These listings concluded the city's IPO calendar for the year, completing the final batch of debuts despite two last-minute postponements.",
-          "core_facts_zh": [
-            "【核心事件】希荻创新与晶讯技术等中国半导体企业在香港证券交易所：两家芯片设计企业在港交所挂牌首日股价暴涨超过100%",
-            "【起因与机理】满足年度上市收官节点，并受到资本市场对本土半导体资产的高度追捧",
-            "【关键数据与实测】希荻创新与晶讯技术首日涨幅分别达到109.6%与114.2%。",
-            "【各方立场与态度】同期有两家制造与机器人企业因市场条件宣布推迟IPO计划。"
-          ],
-          "core_facts_en": [
-            "[Core Event] CVA Innovation, XTX Technology and other Chinese chip firms (Hong Kong Exchanges and Clearing): Two chipmakers surged over 100% on their trading debuts",
-            "[Root Cause & Mechanism] Completing the final annual IPO batch despite prior market-driven postponements",
-            "[Key Metrics] CVA Innovation and XTX Technology surged 109.6% and 114.2% on debut.",
-            "[Key Position & Outlook] Two other firms postponed their listings citing prevailing market conditions."
-          ],
-          "industry_impact_zh": "在部分拟上市企业因市场波动临时延期背景下，芯片设计新贵首日录得超百倍涨幅，凸显出资本对具有国产替代属性的高端硬科技标的仍保持极高估值热情。无基石投资者参与却能获得数千倍超额认购，表明二级市场对半导体供应链自主化预期的博弈已进入高度投机与情绪共振阶段。",
-          "industry_impact_en": "The massive first-day surges amid selective IPO postponements highlight intense capital appetite for domestic semiconductor assets. Heavy oversubscriptions without cornerstone backing indicate that secondary market enthusiasm for tech supply chain localization is driving extreme valuation dynamics."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2026-12-31 00:16:39 UTC",
+      "updated_at": "2026-12-31 01:14:50 UTC",
       "author": "ElCopyMaster",
       "author_handle": "@ElCopyMaster",
       "author_role_zh": "AI 极客 / 社区开发者",
@@ -139,16 +139,16 @@
       "debate_zh": "",
       "debate_en": "",
       "metrics": {
-        "views": "65.5k",
-        "likes": "5.6k",
-        "comments": "87",
-        "retweets": "98",
+        "views": "56.5k",
+        "likes": "7.2k",
+        "comments": "101",
+        "retweets": "231",
         "platform": "x",
         "verified": true
       },
       "titans": [
         {
-          "id": "viral_6cddc3e6cf231029",
+          "id": "viral_2afd531712634423",
           "name": "ElCopyMaster",
           "handle": "@ElCopyMaster",
           "role_zh": "AI 极客 / 社区开发者",
@@ -158,7 +158,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 159.95,
+          "value_score": 160.56,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138390515145924608/img/iee1J3YZ1eCbuZd3.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138390515145924608/img/iee1J3YZ1eCbuZd3.jpg"
@@ -174,10 +174,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "65.5k",
-            "likes": "5.6k",
-            "comments": "87",
-            "retweets": "98",
+            "views": "56.5k",
+            "likes": "7.2k",
+            "comments": "101",
+            "retweets": "231",
             "platform": "x",
             "verified": true
           },
@@ -195,7 +195,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 158.03,
+          "value_score": 157.35,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138253493182054400/img/-DD-bD2OtbM4O242.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138253493182054400/img/-DD-bD2OtbM4O242.jpg"
@@ -232,7 +232,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.35,
+          "value_score": 154.21,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138127796040015872/img/3dQVFklzM0nQP5__.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138127796040015872/img/3dQVFklzM0nQP5__.jpg"
@@ -248,10 +248,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "235.1k",
-            "likes": "3.0k",
-            "comments": "116",
-            "retweets": "275",
+            "views": "261.4k",
+            "likes": "3.2k",
+            "comments": "121",
+            "retweets": "299",
             "platform": "x",
             "verified": true
           },
@@ -269,7 +269,7 @@
           "topic_en": "itsPolloAI",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.56,
+          "value_score": 151.88,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138223955727335424/img/JSLXFRqQ_3InlANW.jpg"
@@ -306,7 +306,7 @@
           "topic_en": "@crazyMLguy",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.88,
+          "value_score": 151.27,
           "image_url": "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Haxgfy1bsAAfhdx.png?name=orig",
@@ -324,9 +324,9 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "224.9k",
+            "views": "228.2k",
             "likes": "1.6k",
-            "comments": "72",
+            "comments": "73",
             "retweets": "75",
             "platform": "x",
             "verified": true
@@ -338,7 +338,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2026-12-31 00:16:39 UTC",
+      "updated_at": "2026-12-31 01:14:50 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
