@@ -214,6 +214,100 @@ class TestPlanAHardening(unittest.TestCase):
         self.assertIsNone(dirty["video_url"])
         self.assertFalse(dirty["has_video"])
 
+    def test_post_plan_a_live_audit_regressions(self) -> None:
+        from language_sentinel import fix_zh_brand_and_scale_errors
+        from processor import clean_news_text
+
+        # 1. Preserve inline fractions (1/15) while stripping thread markers
+        self.assertIn("1/15", clean_news_text("它以 1/15 的成本在 RoboDojo 上匹配 GPT-6 Astra"))
+        self.assertNotIn("(1/7)", clean_news_text("Thread summary (1/7)"))
+        self.assertNotIn("🧵", clean_news_text("Big release 🧵"))
+
+        # 2. Protect LLMs / LLM / Sift (case-sensitive) before free MT
+        prot, mp = _protect_mt_terms("How LLMs and an LLM inspect Claude Sift beacon and sift logs")
+        self.assertNotIn("LLMs", prot)
+        self.assertNotIn("LLM", prot)
+        self.assertNotIn("Sift", prot)
+        self.assertIn("sift", prot)
+        rest = _restore_mt_terms(prot, mp)
+        self.assertIn("LLMs", rest)
+        self.assertIn("LLM", rest)
+        self.assertIn("Sift", rest)
+
+        # 3. Post-MT fixes: 人择 / 法学硕士 / 筛选信标 / 超百倍 with safe exemptions
+        fixed_an, _ = fix_zh_brand_and_scale_errors("人择：糟糕的公司", "Anthropic: Bad Company")
+        self.assertEqual(fixed_an, "Anthropic：糟糕的公司")
+        fixed_phil, _ = fix_zh_brand_and_scale_errors("宇宙学中的人择原理", "Anthropic principle in cosmology")
+        self.assertEqual(fixed_phil, "宇宙学中的人择原理")
+        fixed_llm, _ = fix_zh_brand_and_scale_errors("法学硕士如何运作", "How LLMs work")
+        self.assertEqual(fixed_llm, "LLM如何运作")
+        fixed_law, _ = fix_zh_brand_and_scale_errors("他在法学院获得法学硕士学位", "He earned an LL.M. degree at law school")
+        self.assertEqual(fixed_law, "他在法学院获得法学硕士学位")
+        fixed_sift, _ = fix_zh_brand_and_scale_errors("Claude 筛选信标证据", "Claude Sift Beacon Evidence")
+        self.assertEqual(fixed_sift, "Claude Sift 信标证据")
+        fixed_pct, _ = fix_zh_brand_and_scale_errors("中国芯片商挂牌暴涨超百倍", "Chinese Chip Suppliers Pop More Than 100%")
+        self.assertEqual(fixed_pct, "中国芯片商挂牌暴涨超100%")
+
+        # 4. Block 1-para cross-article AI forgery, CapCut/BytePlus/demo/SEO tweets, quote & FAQ cards
+        blocked_items = [
+            ("ai", "news", {
+                "title_en": "China Issues New Rules to Curb Food Delivery Subsidy Competition",
+                "summary_en": "Tesla Stock Faces Rare Yearly Drop as AI, Deal Hopes Atrophy … Subscribe",
+                "paragraphs": ["Tesla Stock Faces Rare Yearly Drop as AI, Deal Hopes Atrophy … Subscribe"],
+                "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-food",
+                "source": "Bloomberg",
+            }),
+            ("ai", "celebrity", {
+                "full_text_en": "With a few prompts, Seedance brings them all to life! Happy 2027 from BytePlus!",
+                "author_handle": "@seedance",
+            }),
+            ("ai", "celebrity", {
+                "full_text_en": "Find Kling 4.5 on CapCut Web with the first-month Ultra offer.",
+                "author_handle": "@swapnakpanda",
+            }),
+            ("ai", "celebrity", {
+                "full_text_en": "AI Penetration Testing Training Program | Book Your Free Demo. LLM security.",
+                "author_handle": "@hackinarticles",
+            }),
+            ("ai", "celebrity", {
+                "full_text_en": "Ladybird, the browser built from scratch to compete with Chrome, is now available for Windows.",
+                "author_handle": "@sysxplore",
+            }),
+            ("ai", "celebrity", {
+                "full_text_en": "This is the quickest SEO win you can do right now with MCP.",
+                "author_handle": "@asaio87",
+            }),
+            ("finance", "finance", {
+                "title_en": "EVRLW | Everli Global Holdings Inc. Wt Stock Overview (U.S.: Nasdaq)",
+                "url": "https://www.barrons.com/market-data/stocks/evrlw",
+                "source": "Barron's",
+            }),
+            ("finance", "finance", {
+                "title_en": "Touchstone USDT on Ethereum Risk Rating: Grade A",
+                "url": "https://www.theblock.co/risk/usdt",
+                "source": "The Block",
+            }),
+            ("finance", "finance", {
+                "title_en": "Is the stock market open on New Year’s Eve and New Year’s Day?",
+                "url": "https://www.marketwatch.com/story/open-nye",
+                "source": "MarketWatch",
+            }),
+        ]
+        for track, cat, payload in blocked_items:
+            ok, rsn = admit_item(dict(payload), track=track, category=cat)
+            self.assertFalse(ok, f"Expected block for {payload} but allowed ({rsn})")
+
+        # 5. Scrub BI newsletter opener & FT active-subscription notice
+        bi_item = {
+            "paragraphs": [
+                "You’re reading the December 30 edition of Hedge Fund Insider. Sign up to get this newsletter in your inbox.",
+                "Citadel posted double-digit gains across its flagship multi-strategy fund in 2026.",
+                "Please Note: Only individuals with an active subscription will be able to access the full article.",
+            ]
+        }
+        self.assertTrue(scrub_poisoned_news_item(bi_item))
+        self.assertEqual(bi_item["paragraphs"], ["Citadel posted double-digit gains across its flagship multi-strategy fund in 2026."])
+
 
 if __name__ == "__main__":
     unittest.main()

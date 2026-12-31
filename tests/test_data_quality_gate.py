@@ -759,6 +759,13 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("zdnet_follow_footer", re.compile(r"\bfollow\s+zdnet\s+on\s+youtube,\s*tiktok,\s*and\s+instagram\b", re.I)),
         ("nikkei_montage_inline", re.compile(r"\(\s*nikkei\s+montage/source\s+photos?\s+by\b", re.I)),
         ("barrons_etf_quote", re.compile(r"/market-data/funds/", re.I)),
+        # 2026-12-31 post-Plan-A audit hardening: trailing ellipsis Subscribe, FT active-sub notice, BI newsletter opener, stripped 1/15 cost fraction, bad MT brand/LLM
+        ("ellipsis_subscribe_tail", re.compile(r"(?:…|\.\.\.)\s*subscribe\s*$", re.I | re.M)),
+        ("ft_active_sub_notice", re.compile(r"\bplease\s+note\s*:\s*only\s+individuals\s+with\s+an\s+active\s+subscription\b", re.I)),
+        ("bi_newsletter_opener", re.compile(r"\byou['’]re\s+reading\s+the\s+.{2,60}\s+edition\s+of\b", re.I)),
+        ("stripped_fraction_cost", re.compile(r"以\s+的成本")),
+        ("mt_anthropic_renze", re.compile(r"(?<!原理)人择(?!原理)")),
+        ("mt_llm_fashuo", re.compile(r"法学硕士(?!学位)")),
     ]
 
     leak_hits = []

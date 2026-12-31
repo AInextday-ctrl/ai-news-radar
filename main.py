@@ -3543,7 +3543,9 @@ def save_news(items: list):
             title_zh = (it.get("title_zh") or it.get("title") or "").strip()
             curr_sum = (it.get("summary_zh") or "").strip()
             if title_zh and curr_sum:
-                if curr_sum.startswith(title_zh):
+                # Guard against slicing mid-word/mid-clause on tweets whose title_zh is a truncated prefix of full_text_zh
+                _cat_low = str(it.get("category") or "").strip().lower()
+                if _cat_low != "celebrity" and curr_sum.startswith(title_zh):
                     remainder = curr_sum[len(title_zh):].lstrip('。，, ：: -—').strip()
                     zh_media = r'[\s.·|]*(?:美国有线电视新闻网|CNN|卫报|华盛顿邮报|路透社|彭博社|金融时报|华尔街日报|纽约时报|皮尤研究中心|英国广播公司|全国广播公司|NBC新闻|自由新闻报|IEEE频谱|NPR|西雅图时报|半岛电视台|德国之声|DW)[\s.]*$'
                     remainder = re.sub(zh_media, '', remainder).strip()

@@ -429,6 +429,9 @@ _MT_PROTECTED_TERMS: Tuple[Tuple[re.Pattern, str], ...] = (
     (re.compile(r"\bPerplexity\b", re.I), "Perplexity"),
     (re.compile(r"\bWindsurf\b", re.I), "Windsurf"),
     (re.compile(r"\bQwen\b", re.I), "Qwen"),
+    (re.compile(r"\bLLMs\b", re.I), "LLMs"),
+    (re.compile(r"\bLLM\b", re.I), "LLM"),
+    (re.compile(r"\bSift\b"), "Sift"),
 )
 
 _MT_BILLION_RE = re.compile(r"([\$£€])\s*(\d+(?:\.\d+)?)\s*(?:billion|bn)\b", re.I)
@@ -843,7 +846,7 @@ AGGREGATOR_NOISE_RULES = [
     r'^Thread by @[A-Za-z0-9_]+[：:\s]*',
     r'^Replying to @[A-Za-z0-9_]+[：:\s]*',
     r'https?://t\.co/[a-zA-Z0-9]+',
-    r'[\(（]?(?:1/\d+|1/n|🧵|👇)[\)）]?',
+    r'(?:^|\n)\s*[\(（]?(?:1/\d{1,2}|1/n)[\)）]?\s*(?=\n|$)|[\(（](?:1/\d{1,2}|1/n)[\)）]\s*$|(?<!\w)1/n(?!\w)|[🧵👇]',
     r'View on (?:Twitter|X)[^。！\n]*',
 
     # 8. 营销与空壳套话

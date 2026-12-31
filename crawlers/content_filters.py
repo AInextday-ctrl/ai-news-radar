@@ -421,8 +421,11 @@ ROUNDUP_TITLE_RES = [
     re.compile(r"^\s*(?:senior|staff|lead|principal|associate|deputy|managing|chief)?\s*(?:reporter|writer|editor|correspondent|producer|engineer|product\s+manager|designer|researcher)\s*,\s+[A-Z]", re.I),
     re.compile(r"\b(?:now\s+hiring|job\s+opening|join\s+our\s+team|we['’]re\s+hiring)\b", re.I),
     re.compile(r"\b(?:forscher|warum\s+erst|umkrempeln|k[öo]nnte\s+die\s+wirtschaft|k[üu]nstliche\s+intelligenz)\b", re.I),
-    # 2026-12-31 audit hardening: Barron's ETF quote/overview cards (not news)
+    # 2026-12-31 audit hardening: Barron's ETF/Stock overview quote cards, commercial risk ratings & holiday-hours FAQ stubs
     re.compile(r"\betf\s+overview\s*\([a-z0-9.\-]{2,10}\)\s*$", re.I),
+    re.compile(r"\bstock\s+overview\s*\([^)]{2,25}\)\s*$", re.I),
+    re.compile(r"\brisk\s+rating\s*:\s*grade\s+[a-f][+-]?\s*$", re.I),
+    re.compile(r"^\s*is\s+the\s+stock\s+market\s+open\s+on\b", re.I),
 ]
 
 ROUNDUP_URL_RES = [
@@ -739,6 +742,9 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\bif\s+you\s+have\s+a\s+tip\s+you['’]d\s+like\s+to\s+share\b|\bcan\s+be\s+reached\s+on\s+signal\s+at\b", re.I),
     re.compile(r"^\s*the\s+leading\s+source\s+of\s+global\s+news\s+and\s+info\s+for\s+more\s+than\s+\d+\s+years\.?\s*$", re.I),
     re.compile(r"\bfollow\s+zdnet\s+on\s+youtube,\s*tiktok,\s*and\s+instagram\b|^\s*also:\s*\d+\s+cheap\s+gadgets\b", re.I),
+    # 2026-12-31 post-Plan-A audit: Business Insider newsletter opener & subscriber boilerplate
+    re.compile(r"^\s*you['’]re\s+reading\s+the\s+.{2,60}\s+edition\s+of\b", re.I),
+    re.compile(r"\bsign\s+up\s+to\s+get\s+this\s+newsletter\s+in\s+your\s+inbox\b|\bsubscribers\s+get\s+the\s+full\s+edition\s+(?:daily|weekly)\b", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -784,6 +790,9 @@ PAYWALL_LOGIN_NOISE_INDICATORS = [
     re.compile(r"\bno\s+lock-in\s+contract\b.{0,160}\b(?:first\s+month|charged\s+monthly|read\s+the\s+fine\s+print)\b", re.I | re.S),
     re.compile(r"\bthe\s+australian\s+digital\s+subscription\s+costs\b|\bview\s+offer\s+your\s+selection\s*:\s*\$\d+\b", re.I),
     re.compile(r"\bsorry,\s*we\s+are\s+unable\s+to\s+process\s+your\s+request\s+at\s+this\s+time\b.{0,80}\bterms\s+and\s+conditions\b", re.I),
+    # 2026-12-31 post-Plan-A audit: trailing "... Subscribe" cross-article teaser & FT active-subscription notice
+    re.compile(r"(?:…|\.\.\.)\s*subscribe\s*$", re.I),
+    re.compile(r"\bplease\s+note\s*:\s*only\s+individuals\s+with\s+an\s+active\s+subscription\b", re.I),
 ]
 
 WATERMARK_OR_CLI_NOISE_INDICATORS = [
@@ -1708,7 +1717,14 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\b\d+%\s+off\s+on\b|"
     r"\bis\s+on\s+sale\s+on\b|"
     r"\bwith\s+this\s+coupon\s*:|"
-    r"\bget\s+it\s+for\s+\$\d+(?:\.\d+)?\s+with\b)",
+    r"\bget\s+it\s+for\s+\$\d+(?:\.\d+)?\s+with\b|"
+    # 2026-12-31 post-Plan-A audit: CapCut Web affiliate wave, BytePlus holiday ads, training demo pitches, SEO growth threads
+    r"\b(?:on|in)\s+capcut\s+web\b|"
+    r"\bcapcut\s+web['’]s\s+model\s+lineup\b|"
+    r"\bfirst-month\s+ultra\s+offer\b|"
+    r"\bbook\s+your\s+free\s+demo\b|"
+    r"\bquickest\s+seo\s+win\b|"
+    r"\bhappy\s+20\d{2}\s+from\s+byteplus\b)",
     re.I,
 )
 

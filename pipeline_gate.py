@@ -127,9 +127,12 @@ def admit_item(
         if flagged:
             return False, f"roundup_or_promo:{reason}"
 
-        # Track relevance check (AI news)
+        # Track relevance check (AI news): do not let a poisoned/cross-article summary forge AI relevance
         if track == "ai" and cat == "news" and check_relevance:
-            if not is_news_ai_relevant(title=title_en, summary=summary_en, url=url, source=source):
+            _sum_for_ai = summary_en
+            if _sum_for_ai and title_en and not is_article_relevant_to_title(title_en, [_sum_for_ai], min_ratio=0.12, min_shared=1):
+                _sum_for_ai = ""
+            if not is_news_ai_relevant(title=title_en, summary=_sum_for_ai, url=url, source=source):
                 return False, "non_ai_topic"
 
         # Pure-body semantic relevance check (catches cross-article / NBC homepage mismatches)

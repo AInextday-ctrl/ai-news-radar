@@ -119,7 +119,7 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
     fixed: List[str] = []
     if zh != str(text_zh or ""):
         fixed.append("strip_zwsp")
-    if re.search(r"\banthropic\b", en, re.I) or re.search(r"(?:Claude|Opus|Anthropic|克劳德)", zh, re.I):
+    if re.search(r"\banthropic\b", en, re.I) or re.search(r"(?:Claude|Opus|Anthropic|克劳德|人择)", zh, re.I):
         for bad, good in (
             ("一位人类研究人员", "一位 Anthropic 研究人员"),
             ("人类研究人员", "Anthropic 研究人员"),
@@ -135,12 +135,29 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
             if bad in zh:
                 zh = zh.replace(bad, good)
                 fixed.append(f"brand:{bad}->{good}")
+        if "人择" in zh and "人择原理" not in zh and (re.search(r"\banthropic\b", en, re.I) or re.search(r"(?:Claude|Opus|Anthropic|人工智能|AI|模型|数学家|公司)", zh, re.I)):
+            new_zh = re.sub(r"(?<!原理)人择(?!原理)", "Anthropic", zh)
+            if new_zh != zh:
+                zh = new_zh
+                fixed.append("brand:人择->Anthropic")
         if re.search(r"\banthropic\s+engineer\b", en, re.I) and not re.search(r"\bhuman\s+engineer\b", en, re.I) and "人类工程师" in zh:
             zh = zh.replace("人类工程师", "Anthropic 工程师")
             fixed.append("brand:人类工程师->Anthropic 工程师")
         if re.search(r"\banthropic\s+updated\b", en, re.I) and not re.search(r"\bhuman\w*\s+updated\b", en, re.I) and "人类更新了" in zh:
             zh = zh.replace("人类更新了", "Anthropic 更新了")
             fixed.append("brand:人类更新了->Anthropic 更新了")
+    if "法学硕士" in zh and not re.search(r"\b(?:law\s+school|juris|master\s+of\s+laws|ll\.m\.)\b", en, re.I) and not re.search(r"(?:法学院|律师|法学学位|硕士学位)", zh):
+        if re.search(r"\bllms?\b", en, re.I) or re.search(r"(?:AI|人工智能|模型|智能体|权重|推理|训练|模拟|开源|本地|排行榜|基准|评估|编程|框架|参数|提示|微调|Claude|GPT|DeepSeek|Gemini|ChatGPT|Qwen|Mistral|Python|PyTorch|安全|应用|代码|渗透测试|机器人|开发者)", f"{en} {zh}", re.I):
+            zh = zh.replace("法学硕士", "LLM")
+            fixed.append("term:法学硕士->LLM")
+    if re.search(r"\bsift\b", en, re.I) and "筛选信标" in zh:
+        zh = zh.replace("筛选信标", "Sift 信标")
+        fixed.append("brand:筛选信标->Sift 信标")
+    if re.search(r"\b100%", en) and not re.search(r"\b100\s*(?:x|times|fold)\b", en, re.I) and "百倍" in zh:
+        new_zh = zh.replace("超百倍", "超100%").replace("逾百倍", "逾100%").replace("百倍", "100%")
+        if new_zh != zh:
+            zh = new_zh
+            fixed.append("scale:百倍->100%")
     if (re.search(r"\bclaude\b", en, re.I) or re.search(r"Anthropic|AI|人工智能|桌面|模型|提示|黑客|编程|智能体|视频编辑器|日内交易|技能|特工", zh, re.I)) and "克劳德" in zh:
         zh = zh.replace("克劳德", "Claude")
         fixed.append("brand:克劳德->Claude")
