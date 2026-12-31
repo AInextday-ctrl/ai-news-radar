@@ -653,8 +653,8 @@ NEWSLETTER_PROMO_INDICATORS = [
     re.compile(r"\b(?:news\s+and\s+advice|advice\s+and\s+tips|briefing\s+and\s+analysis)\.\s*sign\s+up\s+for\s+free\.?\s*$", re.I),
     re.compile(r"^\s*have\s+a\s+tip\?\s*contact\s+(?:this\s+reporter|our\s+reporters|us)\b", re.I),
     re.compile(r"\bover\s+text,\s*signal,\s*telegram,\s*or\s+whatsapp\s+at\s+\d{3}[\s\-]\d{3}[\s\-]\d{4}\b", re.I),
-    # 2026-12-31 audit hardening: CLB bio, BNamericas promo, syndicated disclaimer, Signal tip-line, ZDNET/Reuters slogans
-    re.compile(r"\beditor\s+in\s+chief\s+overseeing\s+clb\.org\.hk\b|\bclb\.org\.hk\s+coverage\s+and\s+editorial\s+standards\b", re.I),
+    # 2026-12-31 audit hardening: CLB bio (EN/ZH — no \b because CJK chars match \w), BNamericas promo, syndicated disclaimer, Signal tip-line, ZDNET/Reuters slogans
+    re.compile(r"\beditor\s+in\s+chief\s+overseeing\s+clb\.org\.hk|clb\.org\.hk", re.I),
     re.compile(r"\bsubscribe\s+to\s+(?:the\s+leading\s+business\s+intelligence\s+platform|latin\s+america['’]s\s+most\s+trusted|bnamericas)\b", re.I),
     re.compile(r"^\s*disclaimer\s*:\s*the\s+content\s+of\s+this\s+article\s+is\s+syndicated\b", re.I),
     re.compile(r"\bfact-?checks?\s+our\s+cryptocurrency\b|\bis\s+for\s+information\s+only\s+and\s+is\s+not\s+financial\s+advice\b", re.I),
@@ -880,7 +880,7 @@ _GLUED_PREFIX_SUBS: Tuple[Tuple[re.Pattern, str, Optional[str]], ...] = (
     (re.compile(r"\s*\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration)(?:\s*\([^)]{0,160}\))?\s*", re.I), " ", "reuters/"),
     (re.compile(r"\s*\bREUTERS/[A-Z][A-Za-z\s.\-']+/File\s*$", re.I), "", "reuters/"),
     # 2026-12-31 audit hardening: Nikkei montage / inline credit / crypto fact-check / CLB bio tails
-    (re.compile(r"\s*\(\s*Nikkei\s+montage/Source\s+photo\s+by\s+[^)]{2,80}\)\s*", re.I), " ", "nikkei montage"),
+    (re.compile(r"\s*\(\s*Nikkei\s+montage/Source\s+photos?\s+by\s+[^)]{2,80}\)\s*", re.I), " ", "nikkei montage"),
     (re.compile(r"\s*This\s+article\s+is\s+for\s+information\s+only\s+and\s+is\s+not\s+financial\s+advice\.?\s*[A-Z][a-z]+\s+[A-Z][a-z]+\s+fact-?checks?\s+our\s+cryptocurrency.*$", re.I | re.S), "", "fact-checks"),
     (re.compile(r"\s*Adam\s+Editor\s+in\s+Chief\s+Editor\s+in\s+Chief\s+overseeing\s+CLB\.org\.hk.*$", re.I | re.S), "", "clb.org.hk"),
 )
@@ -970,8 +970,8 @@ INLINE_IMAGE_CREDIT_RES: Tuple[re.Pattern, ...] = (
     re.compile(r"(?:^|(?<=[\s.!?]))((?:image|photo|picture|illustration)\s*(?:source|credit))\s*[:：]\s*([^.\n;!?]{2,90}?)(?:\.|(?=$))\s*", re.I),
     # Bare Chinese sentence credit (e.g. "图片来源：美联储官方照片。")
     re.compile(r"\s*(图片来源|图片说明|图片署名|图源)\s*[:：]\s*([^。！？\n]{2,60}?)(?:[。.]|(?=$))\s*"),
-    # Inline Nikkei montage source credit
-    re.compile(r"\s*\(\s*(Nikkei\s+montage/Source\s+photo\s+by)\s+([^)]{2,80}?)\s*\)\s*", re.I),
+    # Inline Nikkei montage source credit (singular or plural photos)
+    re.compile(r"\s*\(\s*(Nikkei\s+montage/Source\s+photos?\s+by)\s+([^)]{2,80}?)\s*\)\s*", re.I),
 )
 
 
@@ -1501,6 +1501,22 @@ def scrub_poisoned_news_item(item: Dict[str, Any]) -> bool:
         if img_val and not img_val.endswith("/images/og-default.jpg") and is_ad_or_promo_image(img_val):
             item[imgk] = "https://ainewsradar.xyz/images/og-default.jpg"
             scrubbed = True
+
+    if isinstance(item.get("inline_videos"), list):
+        kept_vids = [
+            vd for vd in item["inline_videos"]
+            if not is_blocked_syndication_target(str((vd.get("url") if isinstance(vd, dict) else vd) or ""))
+        ]
+        if len(kept_vids) != len(item["inline_videos"]):
+            item["inline_videos"] = kept_vids
+            scrubbed = True
+    v_url = str(item.get("video_url") or "").strip()
+    if v_url and is_blocked_syndication_target(v_url):
+        v_rem = item.get("inline_videos") or []
+        item["video_url"] = (v_rem[0].get("url") if v_rem and isinstance(v_rem[0], dict) else (v_rem[0] if v_rem else None))
+        if not item["video_url"]:
+            item["has_video"] = False
+        scrubbed = True
 
     return scrubbed
 

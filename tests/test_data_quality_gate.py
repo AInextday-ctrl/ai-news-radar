@@ -751,13 +751,13 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("reuters_caption_inline", re.compile(r"\bREUTERS/[A-Z][A-Za-z\s.\-']+/(?:File\s+Photo|Illustration|File)\b", re.I)),
         # 2026-12-31 audit hardening: The Australian checkout, CLB bio, BNamericas promo, syndicated disclaimer, Signal tip-line, ZDNET/Reuters slogans, Barron's ETF quote cards
         ("the_australian_checkout", re.compile(r"\bno\s+lock-in\s+contract\b.{0,160}\b(?:first\s+month|charged\s+monthly|read\s+the\s+fine\s+print)\b|\bthe\s+australian\s+digital\s+subscription\s+costs\b|\bview\s+offer\s+your\s+selection\s*:\s*\$\d+\b", re.I | re.S)),
-        ("clb_bio_tail", re.compile(r"\beditor\s+in\s+chief\s+overseeing\s+clb\.org\.hk\b|\bclb\.org\.hk\s+coverage\s+and\s+editorial\s+standards\b", re.I)),
-        ("bnamericas_promo", re.compile(r"\bsubscribe\s+to\s+(?:the\s+leading\s+business\s+intelligence\s+platform|latin\s+america['’]s\s+most\s+trusted|bnamericas)\b", re.I)),
+        ("clb_bio_tail", re.compile(r"clb\.org\.hk", re.I)),
+        ("bnamericas_promo", re.compile(r"\bsubscribe\s+to\s+(?:the\s+leading\s+business\s+intelligence\s+platform|latin\s+america['’]s\s+most\s+trusted|bnamericas)\b|\bcdn-www\.bnamericas\.com\b", re.I)),
         ("syndicated_disclaimer_tail", re.compile(r"\bdisclaimer\s*:\s*the\s+content\s+of\s+this\s+article\s+is\s+syndicated\b|\bfact-?checks?\s+our\s+cryptocurrency\b", re.I)),
         ("reuters_nbc_slogan", re.compile(r"\bthe\s+leading\s+source\s+of\s+global\s+news\s+and\s+info\s+for\s+more\s+than\s+\d+\s+years\b", re.I)),
         ("signal_tipline_tail", re.compile(r"\bif\s+you\s+have\s+a\s+tip\s+you['’]d\s+like\s+to\s+share\b|\bcan\s+be\s+reached\s+on\s+signal\s+at\b", re.I)),
         ("zdnet_follow_footer", re.compile(r"\bfollow\s+zdnet\s+on\s+youtube,\s*tiktok,\s*and\s+instagram\b", re.I)),
-        ("nikkei_montage_inline", re.compile(r"\(\s*nikkei\s+montage/source\s+photo\s+by\b", re.I)),
+        ("nikkei_montage_inline", re.compile(r"\(\s*nikkei\s+montage/source\s+photos?\s+by\b", re.I)),
         ("barrons_etf_quote", re.compile(r"/market-data/funds/", re.I)),
     ]
 
@@ -796,35 +796,39 @@ def run_quality_gate_assertions(payload: dict) -> bool:
                     leak_hits.append(f"ai:{iid}[{tag}]")
                     break
 
-    # Also check Finance desk latest_finance_news.json if present
-    fin_latest_path = os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")
-    if os.path.exists(fin_latest_path):
-        try:
-            with open(fin_latest_path, "r", encoding="utf-8") as ff:
-                fin_raw = json.load(ff)
-            fin_list = fin_raw.get("items", []) if isinstance(fin_raw, dict) else (fin_raw if isinstance(fin_raw, list) else [])
-            for it in fin_list:
-                if not isinstance(it, dict):
-                    continue
-                fid = it.get("id", "unknown")
-                if _is_roundup(title=str(it.get("title_en") or it.get("title") or ""), url=str(it.get("url") or "")):
-                    leak_hits.append(f"fin:{fid}[roundup_title]")
-                joined = "\n".join([
-                    str(it.get("title_zh") or ""),
-                    str(it.get("summary_en") or ""),
-                    str(it.get("summary_zh") or ""),
-                    str(it.get("content_snippet") or ""),
-                    str(it.get("article_content") or ""),
-                    str(it.get("article_content_zh") or ""),
-                    " ".join(str(p) for p in (it.get("paragraphs") or [])),
-                    " ".join(str(p) for p in (it.get("paragraphs_zh") or [])),
-                ])
-                for tag, rx in audit_leak_res:
-                    if rx.search(joined):
-                        leak_hits.append(f"fin:{fid}[{tag}]")
-                        break
-        except Exception:
-            pass
+    # Also check Finance desk latest_finance_news.json (backend + public) if present
+    for fin_label, fin_latest_path in (
+        ("fin", os.path.join(WORKSPACE_DIR, "data", "finance", "latest_finance_news.json")),
+        ("pubfin", os.path.join(WORKSPACE_DIR, "public", "fin-desk-9k4x7m", "data", "latest_finance_news.json")),
+    ):
+        if os.path.exists(fin_latest_path):
+            try:
+                with open(fin_latest_path, "r", encoding="utf-8") as ff:
+                    fin_raw = json.load(ff)
+                fin_list = fin_raw.get("items", []) if isinstance(fin_raw, dict) else (fin_raw if isinstance(fin_raw, list) else [])
+                for it in fin_list:
+                    if not isinstance(it, dict):
+                        continue
+                    fid = it.get("id", "unknown")
+                    if _is_roundup(title=str(it.get("title_en") or it.get("title") or ""), url=str(it.get("url") or "")):
+                        leak_hits.append(f"{fin_label}:{fid}[roundup_title]")
+                    joined = "\n".join([
+                        str(it.get("title_zh") or ""),
+                        str(it.get("summary_en") or ""),
+                        str(it.get("summary_zh") or ""),
+                        str(it.get("content_snippet") or ""),
+                        str(it.get("article_content") or ""),
+                        str(it.get("article_content_zh") or ""),
+                        str(it.get("video_url") or ""),
+                        " ".join(str(p) for p in (it.get("paragraphs") or [])),
+                        " ".join(str(p) for p in (it.get("paragraphs_zh") or [])),
+                    ])
+                    for tag, rx in audit_leak_res:
+                        if rx.search(joined):
+                            leak_hits.append(f"{fin_label}:{fid}[{tag}]")
+                            break
+            except Exception:
+                pass
 
     assert len(leak_hits) == 0, f"断言 24 失败：检测到 {len(leak_hits)} 处广告/免责声明/图注/通讯杂质泄漏: {leak_hits[:8]}"
     print("✅ 断言 24 通过: AI + 财经双轨零广告免责声明/通讯尾巴/图注/导航菜单/豆腐块前缀泄漏")
