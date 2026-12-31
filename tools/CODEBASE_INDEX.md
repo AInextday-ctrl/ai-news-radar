@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2026-12-31 11:29:11 UTC` | **代码文件**: `179` 个 | **索引符号**: `2522` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2026-12-31 13:50:05 UTC` | **代码文件**: `179` 个 | **索引符号**: `2531` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -12,7 +12,7 @@
 | [`AGENTS.md`](../AGENTS.md) | `.` | `19,675 B` | `82.0%` | `OK` |
 | [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `17,985 B` | `74.9%` | `OK` |
 | [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `22,866 B` | `95.3%` | `WARN` |
-| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `9,213 B` | `38.4%` | `OK` |
+| [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `9,353 B` | `39.0%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
@@ -79,12 +79,12 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (270.5 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (272.8 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (134.2 KB): `mark_gemini_model_unhealthy, get_gemini_model_chain, get_gemini_api_keys, make_gemini_client, extract_interaction_text...`
-- [`fetcher.py`](../fetcher.py) (252.8 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
+- [`fetcher.py`](../fetcher.py) (253.1 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (67.2 KB): `ArticleExtractor, extract_article_substantive`
-- [`apify_crawler.py`](../apify_crawler.py) (42.2 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
-- [`config.py`](../config.py) (111.9 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
+- [`apify_crawler.py`](../apify_crawler.py) (42.3 KB): `get_apify_tokens, get_apify_token, load_crawler_state, save_crawler_state, format_metric_count...`
+- [`config.py`](../config.py) (112.5 KB): `constants: CATEGORIES, SCENARIO_TAGS, PRICING_TAGS, CELEBRITY_PROFILES, SOURCES...`
 - [`knowledge_base.py`](../knowledge_base.py) (21.4 KB): `DynamicKnowledgeStore`
 - [`translate_fast.py`](../translate_fast.py) (4.6 KB): `is_valid_chinese_content, translate_single_item, ensure_articles_translated, sync_all_json_files`
 
@@ -96,12 +96,12 @@
 - [`language_sentinel.py`](../language_sentinel.py) (46.0 KB): `has_cjk, count_chinese_chars, is_pure_chinese_paragraph, translate_and_purify_article, fix_zh_brand_and_scale_errors...`
 - [`tweet_classifier.py`](../tweet_classifier.py) (14.3 KB): `load_tags_cache, save_tags_cache, detect_code_or_prompt, rule_based_classify, enrich_tweet_with_tag...`
 - [`tool_fusion.py`](../tool_fusion.py) (27.2 KB): `clean_app_name, normalize_name_fingerprint, extract_repo_fingerprint, extract_apex_domain_fingerprint, extract_tool_fingerprints...`
-- [`wechat_engine.py`](../wechat_engine.py) (253.3 KB): `SOTAModelRegistry, ProcessedNewsLedger, get_gemini_client, sync_processed_marks_to_datasets, scan_wechat_sensitive_words...`
+- [`wechat_engine.py`](../wechat_engine.py) (253.8 KB): `SOTAModelRegistry, ProcessedNewsLedger, get_gemini_client, sync_processed_marks_to_datasets, scan_wechat_sensitive_words...`
 
 ### 静态发布与 SEO/GEO 引擎 (Static Publishing & Distribution)
 *单篇静态落地页编译、旗舰专栏/工具精选数据、首页 SSR 注入、分卷切片、Sitemap 生成与 IndexNow 秒级收录推送。*
 
-- [`content_publisher.py`](../content_publisher.py) (270.6 KB): `format_static_tool_card, format_static_video_card, format_static_prompt_card, format_static_arxiv_card, parse_tweet_time...`
+- [`content_publisher.py`](../content_publisher.py) (273.7 KB): `format_static_tool_card, format_static_video_card, format_static_prompt_card, format_static_arxiv_card, parse_tweet_time...`
 - [`tool_news_publisher.py`](../tool_news_publisher.py) (161.0 KB): `parse_iso_date, sanitize_for_en, escape, build_theme_toggle_html, build_ainr_tags_meta...`
 - [`build_flagship_articles.py`](../build_flagship_articles.py) (30.1 KB): `generate_article_page, generate_articles_index, build_all_flagship_pages, main`
 - [`articles_data.py`](../articles_data.py) (117.6 KB): `constants: ARTICLES_DATA`
@@ -120,13 +120,13 @@
 ### 前端客户端与单页交互 (Frontend SPA, Theme & Monetization)
 *极速弹窗阅读、分卷按需加载、联盟好物光学混合展示、主题/多语言切换与移动端自适应。*
 
-- [`public/js/app.js`](../public/js/app.js) (778.9 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
+- [`public/js/app.js`](../public/js/app.js) (783.0 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/js/monetization.js`](../public/js/monetization.js) (38.2 KB): `amzDp, amzSearch, isZhPage, isDarkPage, esc...`
 - [`public/js/page_language.js`](../public/js/page_language.js) (23.8 KB): `showToast, updateButtonLabel, ensureChineseConverter, loadTranslateEngine, exec...`
 - [`public/js/page_theme.js`](../public/js/page_theme.js) (3.0 KB): `getStoredTheme, resolveIsDark, updateToggleButtons, applyPageTheme, setPageTheme...`
 - [`public/js/chinese_converter.js`](../public/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/m/js/mobile.js`](../public/m/js/mobile.js) (103.6 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
-- [`public/zh/js/app.js`](../public/zh/js/app.js) (754.9 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
+- [`public/zh/js/app.js`](../public/zh/js/app.js) (759.4 KB): `flipPinnedSlide, scheduleNextPinnedFlip, initPinnedSlider, optimizeImageUrl, optimizeAvatarUrl...`
 - [`public/zh/js/chinese_converter.js`](../public/zh/js/chinese_converter.js) (30.6 KB): `initMap, toTraditional, toSimplified, convertDomToTraditional, revertDomToSimplified...`
 - [`public/zh/m/js/mobile.js`](../public/zh/m/js/mobile.js) (101.1 KB): `updateLanguageState, initTheme, toggleTheme, updateThemeIcon, ensureChineseConverter...`
 - [`public/data/wechat_articles.js`](../public/data/wechat_articles.js) (74.9 KB): `WECHAT_ARTICLES_DATA`
@@ -143,7 +143,7 @@
 *Cloudflare Workers + D1 15 语电报机器人、媒体权威度分散排重（ranker.js）、5 语频道轮播与链上 USDT 会员自动化。*
 
 - [`cloud_automation/telegram_bot_worker/src/bot.js`](../cloud_automation/telegram_bot_worker/src/bot.js) (125.8 KB): `resolvePendingTranslationMeta, parseTranslateStartPayload, sendCheckinPointsGateDm, sendTodayBriefingDm, aiTitleOf...`
-- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (109.7 KB): `getTrackBannerUrls, pickLeadTrackPhoto, pickLeadAiPhoto, build, capDigestHeadline...`
+- [`cloud_automation/telegram_bot_worker/src/broadcaster.js`](../cloud_automation/telegram_bot_worker/src/broadcaster.js) (109.8 KB): `getTrackBannerUrls, pickLeadTrackPhoto, pickLeadAiPhoto, build, capDigestHeadline...`
 - [`cloud_automation/telegram_bot_worker/src/config.js`](../cloud_automation/telegram_bot_worker/src/config.js) (15.4 KB): `getSourceAuthorityScore, isPremiumSource, getQuotas, getArticlePointCost, getQualityConfig...`
 - [`cloud_automation/telegram_bot_worker/src/cron.js`](../cloud_automation/telegram_bot_worker/src/cron.js) (11.7 KB): `processVipExpirations, pickDigestLangForSlot, pickFinanceProfileForSlot, maybePushScheduledDigest, maybePushFinanceDigest...`
 - [`cloud_automation/telegram_bot_worker/src/db.js`](../cloud_automation/telegram_bot_worker/src/db.js) (29.0 KB): `ensureDualTrackSchema, inferDefaultTzOffset, getUserDndConfig, getUserLocalClock, isUserInDndWindow...`
@@ -213,7 +213,7 @@
 - [`tests/test_crawler_purity.py`](../tests/test_crawler_purity.py) (11.3 KB): `TestCrawlerPurity`
 - [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (21.1 KB): `TestNewIsolatedCrawlersAndPurity`
 - [`tests/test_daily_tools_radar.py`](../tests/test_daily_tools_radar.py) (5.9 KB): `TestDailyToolsRadarDiscovery`
-- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (73.2 KB): `run_quality_gate_assertions, auto_heal_dataset`
+- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (73.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (160.4 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
@@ -227,7 +227,7 @@
 - [`tests/test_nypost_crawler.py`](../tests/test_nypost_crawler.py) (3.1 KB): `TestNYPostCrawler`
 - [`tests/test_nyt_crawler.py`](../tests/test_nyt_crawler.py) (9.2 KB): `TestNytCrawler`
 - [`tests/test_openai_crawler.py`](../tests/test_openai_crawler.py) (6.5 KB): `TestOpenAICrawler`
-- [`tests/test_plan_a_hardening.py`](../tests/test_plan_a_hardening.py) (15.8 KB): `TestPlanAHardening`
+- [`tests/test_plan_a_hardening.py`](../tests/test_plan_a_hardening.py) (18.7 KB): `TestPlanAHardening`
 - [`tests/test_reuters_crawler.py`](../tests/test_reuters_crawler.py) (5.4 KB): `TestReutersCrawler`
 - [`tests/test_semafor_crawler.py`](../tests/test_semafor_crawler.py) (2.9 KB): `TestSemaforCrawler`
 - [`tests/test_siliconangle_crawler.py`](../tests/test_siliconangle_crawler.py) (2.9 KB): `TestSiliconAngleCrawler`
@@ -262,8 +262,8 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`331.7 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.67 MB`)
-- **`data/archive_news.json`** (`73.48 MB`)
+- **`data/archive_celebrity.json`** (`19.70 MB`)
+- **`data/archive_news.json`** (`73.54 MB`)
 - **`data/curated_column_highlights.json`** (`41.1 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_tool_collections.json`** (`9.5 KB`)
@@ -272,24 +272,24 @@
 - **`data/github_stars_history.json`** (`180.9 KB`)
 - **`data/indexnow_ledger.json`** (`494.6 KB`)
 - **`data/knowledge_graph.json`** (`106.4 KB`)
-- **`data/latest_news.json`** (`25.90 MB`)
+- **`data/latest_news.json`** (`25.79 MB`)
 - **`data/latest_wechat.json`** (`74.9 KB`)
 - **`data/master_archive.json`** (`78.35 MB`)
-- **`data/processed_news_ledger.json`** (`17.12 MB`)
+- **`data/processed_news_ledger.json`** (`17.14 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
-- **`data/topic_focus.json`** (`24.0 KB`)
-- **`public/data/latest_news.json`** (`652.9 KB`)
+- **`data/topic_focus.json`** (`20.2 KB`)
+- **`public/data/latest_news.json`** (`852.1 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`12.50 MB`)
-- **`data/finance/finance_ledger.json`** (`12.97 MB`)
-- **`data/finance/finance_signals.jsonl`** (`63.8 KB`)
-- **`data/finance/finance_signals_feed.json`** (`65.5 KB`)
-- **`data/finance/latest_finance_news.json`** (`3.19 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`65.5 KB`)
-- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.48 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `53.20 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **`data/finance/archive_finance_news.json`** (`12.62 MB`)
+- **`data/finance/finance_ledger.json`** (`13.01 MB`)
+- **`data/finance/finance_signals.jsonl`** (`74.7 KB`)
+- **`data/finance/finance_signals_feed.json`** (`76.5 KB`)
+- **`data/finance/latest_finance_news.json`** (`3.26 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`76.5 KB`)
+- **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.52 MB`)
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `54.04 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

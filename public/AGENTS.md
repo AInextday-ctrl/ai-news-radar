@@ -9,7 +9,7 @@
 
 1. **弹窗优先不跳离上下文**：`#news`、`#celebrity`、`#tools`、`#videos`、`#prompts` 页签卡片点击须优先打开站内分析弹窗（`openAiNewsModal` / `openToolDetailModal`），严禁硬重定向打断分页与滚动位置。
 2. **全量历史三池查找**：弹窗查找池必须同时覆盖 `cachedData`、`_volumeCache` 与 `cachedArchiveData`，确保深层历史分卷 0ms 秒开。
-3. **按需分卷、404 救赎与防循环回跳**：翻页按需拉取 `vol_{N}.json`（96 条/卷），严禁拉取单体大归档；`public/404.html` 必须将未静态化单篇直链重定向至 `/#news?open={id}&from=404`（含 `/zh/` 与 `tools`）。`public/js/app.js` 与 `public/zh/js/app.js` 的 `openAiNewsModal` / `openToolDetailModal` 在内存池未命中时须经 `findArchiveItemAcrossVolumes()`（每批 6 卷并发）检索历史分卷；若仍未命中且存在 `from=404` 或 `open=<id>`，须用 `history.replaceState` 剥离 `open`/`from` 并 Toast 提示，**严禁**回跳 `/news/{id}` 或 `/tools/{id}.html` 形成 404 死循环。注意 `public/index.html` 与 `public/zh/index.html` 共用 `/js/app-v746.min.js?v=<N>`，改动 `app.js` 后须重编 EN/ZH 双端 `app-v746.min.js` 与 `app.min.js` 并同步递增 `?v=<N>`（当前 `v=8`）。
+3. **按需分卷、404 救赎与防循环回跳**：翻页按需拉取 `vol_{N}.json`（96 条/卷），严禁拉取单体大归档；`public/404.html` 必须将未静态化单篇直链重定向至 `/#news?open={id}&from=404`（含 `/zh/` 与 `tools`）。`public/js/app.js` 与 `public/zh/js/app.js` 的 `openAiNewsModal` / `openToolDetailModal` 在内存池未命中时须经 `findArchiveItemAcrossVolumes()`（每批 6 卷并发）检索历史分卷；若仍未命中且存在 `from=404` 或 `open=<id>`，须用 `history.replaceState` 剥离 `open`/`from` 并 Toast 提示，**严禁**回跳 `/news/{id}` 或 `/tools/{id}.html` 形成 404 死循环。注意 `public/index.html` 与 `public/zh/index.html` 共用 `/js/app-v746.min.js?v=<N>`，改动 `app.js` 后须重编 EN/ZH 双端 `app-v746.min.js` 与 `app.min.js` 并同步递增 `?v=<N>`（当前 `v=9`）。
 
 ---
 
@@ -22,7 +22,7 @@
 3. **DOM 降级正文提取卫语句**：弹窗降级解析正文时，若目标节点为纯列表（`UL`/`OL`）或内部缺少 `<p>` 段落，严禁渲染为“深度报道原文实录”，防止要点列表冒充正文。
 4. **严禁语言泄漏与半截括号**：英文版（`/en/`）及 `_en` 渲染零中文字符；模型适配范围按 `AGENTS.md` §8 使用通用能力梯队，严禁硬编码过时微版本号。
 5. **置顶推文双轨同构与关键词防裁剪**：
-   - `public/js/app.js` 检索推文与置顶条目必须优先读取全局 `cachedData`（`cachedData.grouped?.celebrity`、`cachedData.items`），严禁仅依赖不存在的 `window.newsData` 或局部越域变量；前后端 `isTiboResetTweet` / `is_tibo_reset_tweet` 时效窗口统一保持 `48h`。
+   - `public/js/app.js` 检索推文与置顶条目必须优先读取全局 `cachedData`（`cachedData.grouped?.celebrity`、`cachedData.items`），严禁仅依赖不存在的 `window.newsData` 或局部越域变量；前后端 `isTiboResetTweet` / `isAntigravityResetTweet` / `is_pinned_reset_tweet` 时效窗口统一保持 `48h`（`@thsottiaux` Codex 与 `@_mohansolo` Varun Mohan Antigravity 重置同规则置顶，多条自动轮播）。
    - `format_tibo_pinned_card` 与 `renderTiboPinnedCard` 严禁在提取 `reset` / `重置` 关键句前对多段正文做定长 `250` 字符硬截断；若核心重置声明位于后段，须自动组排“首句 + 重置核心句”并配合 `leading-snug line-clamp-4` 确保卡片首屏可见。
 6. **双语入口与 `localStorage` 状态同构**：
    - `public/index.html` 与 `public/js/app.js` 须与移动端（`public/m/index.html`、`mobile.js`）及静态详情页（`page_language.js`）保持一致：当 `localStorage.ai_radar_user_site_lang` 为 `chinese_simplified` 或 `chinese_traditional` 且访问非 `/zh` 路径时，须立即跳转 `/zh`（保留 `search` 与 `hash`），严禁在英文 `/` 页面将 `#site-lang-select` 设为中文从而阻塞下拉框 `onchange` 并屏蔽语言建议气泡；`/zh` 路径下严禁让 `currentSiteLang` 回落为 `english`。

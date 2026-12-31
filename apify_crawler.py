@@ -66,7 +66,7 @@ LEADER_HANDLES = [
     "gdb", "elonmusk", "finkd", "satyanadella", "sundarpichai", "AndrewYNg",
     "DrJimFan", "JeffDean", "drfeifei", "AravSrinivas", "arthurmensch", "aidangomez",
     # 一线核心架构师、技术副总与关键布道者
-    "thsottiaux", "polynoamial", "OfficialLoganK", "swyx", "danshipper", "AaronLevie", "alliekmiller", "jasonlk", "eladgil", "benthompson", "lennysan",
+    "thsottiaux", "_mohansolo", "polynoamial", "OfficialLoganK", "swyx", "danshipper", "AaronLevie", "alliekmiller", "jasonlk", "eladgil", "benthompson", "lennysan",
     "alexandr_wang", "bindureddy", "svpino", "rowancheung", "samyamiam",
     "mikeyk", "alexalbert__", "kevin_t_ngo", "hwchase17", "jerryjliu0",
     "levelsio", "amasad", "emostaque", "fchollet", "_jasonwei", "markchen90",
@@ -380,8 +380,9 @@ def fetch_incremental_tweets(
     # 策略 B 查询合并：核心领袖 + 权威实验室 + 全网 AI 标签高热爆帖 (高内聚并发检索)
     # 领袖与官方账号用 Latest 保突发时效；全网泛搜启用 Top + 上游点赞/转发硬门槛防低质广告
     all_queries = []
-    # 0. 关键焦点领袖极速保底通道（Codex 负责人 Tibo 等）
+    # 0. 关键焦点领袖极速保底通道（Codex 负责人 Tibo、Antigravity 负责人 Varun Mohan 等）
     all_queries.append(("from:thsottiaux", 10, {}))
+    all_queries.append(("from:_mohansolo", 10, {}))
 
     # 1. 核心 AI 顶尖领袖 (Top 25 舵手与核心科学家)
     core_leaders = LEADER_HANDLES[:25]

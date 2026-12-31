@@ -513,6 +513,50 @@ def is_tibo_reset_tweet(it: dict, now_ts: float = None) -> bool:
     return -3600 <= diff_sec <= 172800  # 48小时最高豁免期
 
 
+def is_antigravity_reset_tweet(it: dict, now_ts: float = None) -> bool:
+    """
+    判定是否为 Google DeepMind / Antigravity 负责人 Varun Mohan (@_mohansolo) 关于 Antigravity / Gemini 配额重置的核心推文。
+    规则与 Tibo Codex 重置一致：自发布时间起算维持 48 小时，过期、招人、闲聊或非本人推文返回 False。
+    """
+    if not isinstance(it, dict):
+        return False
+    if it.get("is_prompt") or it.get("category") == "prompts" or it.get("sub_type") == "reasoning":
+        return False
+    handle = (it.get("author_handle") or it.get("handle") or "").lower().strip()
+    author = (it.get("author") or "").lower().strip()
+    url = (it.get("url") or "").lower()
+
+    is_mohan = (
+        "_mohansolo" in handle
+        or "_mohansolo" in url
+        or ("varun mohan" in author and ("antigravity" in author or "deepmind" in author or "_mohansolo" in handle))
+    )
+    if not is_mohan:
+        return False
+
+    text = f"{it.get('title') or ''} {it.get('title_en') or ''} {it.get('title_zh') or ''} {it.get('full_text_en') or ''} {it.get('full_text_zh') or ''} {it.get('quote_en') or ''} {it.get('quote_zh') or ''} {it.get('content_snippet') or ''}".lower()
+    if any(k in text for k in ["dm if you want to help scale", "coffee", "great places to hangout", "hiring", "text and ski"]):
+        return False
+
+    has_reset = any(k in text for k in ["reset", "重置", "limit reset", "quota reset", "配额重置", "全网重置"])
+    has_scope = any(k in text for k in ["antigravity", "gemini", "quota", "usage limit", "rate limit", "配额", "额度"])
+    if not (has_reset and has_scope):
+        return False
+
+    if now_ts is None:
+        now_ts = time.time()
+    pub_ts = parse_time_for_sort(it)
+    if pub_ts <= 0:
+        return True
+    diff_sec = now_ts - pub_ts
+    return -3600 <= diff_sec <= 172800  # 与 Tibo 保持一致：48小时最高豁免期
+
+
+def is_pinned_reset_tweet(it: dict, now_ts: float = None) -> bool:
+    """Unified predicate for homepage-pinned official quota reset tweets (Tibo Codex / Varun Mohan Antigravity)."""
+    return is_tibo_reset_tweet(it, now_ts) or is_antigravity_reset_tweet(it, now_ts)
+
+
 def is_meaningful_tweet(it: dict) -> bool:
     """
     判断一条推文是否具备独立阅读价值，坚决过滤无意义单句、脱离语境的闲聊回复、纯标签灌水、Web3营销与断头线程碎片
@@ -520,8 +564,8 @@ def is_meaningful_tweet(it: dict) -> bool:
     if not isinstance(it, dict):
         return False
         
-    # 凡是出现 Tibo 的 reset 相关推文，在 24 小时内享有最高豁免权，100% 视为有价值推文
-    if is_tibo_reset_tweet(it):
+    # 凡是出现 Tibo / Varun Mohan 的官方重置推文，在 48 小时内享有最高豁免权，100% 视为有价值推文
+    if is_pinned_reset_tweet(it):
         return True
 
     # 彻底禁止任何伪造/模拟数据
@@ -625,7 +669,7 @@ def extract_viral_leader_tweets(items: list, now_ts: float = None, exclude_ids: 
         it for it in items 
         if it.get("category") == "celebrity" 
         and it.get("id") not in exclude_ids
-        and ((now_ts - parse_time_for_sort(it)) <= MAX_24H_SECONDS or is_tibo_reset_tweet(it, now_ts) or bool(it.get("is_pinned")))
+        and ((now_ts - parse_time_for_sort(it)) <= MAX_24H_SECONDS or is_pinned_reset_tweet(it, now_ts) or bool(it.get("is_pinned")))
         and (now_ts - parse_time_for_sort(it)) >= -300
         and is_meaningful_tweet(it)
     ]
@@ -637,8 +681,8 @@ def extract_viral_leader_tweets(items: list, now_ts: float = None, exclude_ids: 
         text_lower = (it.get("full_text_en") or it.get("title_en") or it.get("title") or "").lower()
         score = 0.0
 
-        # 重点 0: 若存在 24h 内活跃 Tibo Codex 重置推文则锁定首位（满足质量门禁断言 12）
-        if is_tibo_reset_tweet(it, now_ts):
+        # 重点 0: 若存在 48h 内活跃 Tibo Codex / Varun Mohan Antigravity 重置推文则锁定首位（满足质量门禁断言 12）
+        if is_pinned_reset_tweet(it, now_ts):
             score += 10000000.0
 
         # 1. 多媒体可视化强加权（真实视频演示 / 多图图表 / 高清配图）
@@ -671,7 +715,7 @@ def extract_viral_leader_tweets(items: list, now_ts: float = None, exclude_ids: 
             score += 22000.0
 
         # 4. 前沿实验室与核实大V基础信誉加分（仅适度加权，高价值新锐爆帖可反超）
-        if any(k in author_str for k in ["anthropic", "claude", "deepmind", "hassabis", "sama", "altman", "openai", "karpathy", "ylecun", "darioamodei", "drjimfan", "fchollet", "deepseek", "thsottiaux", "swyx"]):
+        if any(k in author_str for k in ["anthropic", "claude", "deepmind", "hassabis", "sama", "altman", "openai", "karpathy", "ylecun", "darioamodei", "drjimfan", "fchollet", "deepseek", "thsottiaux", "_mohansolo", "swyx"]):
             score += 28000.0
         elif any(k in author_str for k in ["elonmusk", "zuck", "meta", "google", "nvidia", "huggingface", "cursor", "mistral"]):
             score += 18000.0
@@ -4097,7 +4141,7 @@ def save_news(items: list):
         if cat == "celebrity":
             if not is_meaningful_tweet(it):
                 continue
-            is_fresh_homepage = (diff <= 86400 or bool(it.get("is_pinned")) or is_tibo_reset_tweet(it, now_ts)) and (diff >= -300)
+            is_fresh_homepage = (diff <= 86400 or bool(it.get("is_pinned")) or is_pinned_reset_tweet(it, now_ts)) and (diff >= -300)
         elif cat == "news":
             _ok_adm, _ = _admit_main(
                 it,

@@ -308,6 +308,67 @@ class TestPlanAHardening(unittest.TestCase):
         self.assertTrue(scrub_poisoned_news_item(bi_item))
         self.assertEqual(bi_item["paragraphs"], ["Citadel posted double-digit gains across its flagship multi-strategy fund in 2026."])
 
+    def test_varun_mohan_antigravity_reset_pin_rules(self) -> None:
+        import time
+        from datetime import datetime, timezone
+        from content_publisher import (
+            format_tibo_pinned_card,
+            is_antigravity_reset_tweet as pub_is_ag_reset,
+            is_pinned_reset_tweet as pub_is_pinned,
+        )
+        from crawlers.content_filters import is_vip_x_handle
+        from main import is_antigravity_reset_tweet, is_pinned_reset_tweet
+
+        now_ts = time.time()
+        fresh_iso = datetime.fromtimestamp(now_ts - 3600, tz=timezone.utc).isoformat()
+        stale_iso = datetime.fromtimestamp(now_ts - 60 * 3600, tz=timezone.utc).isoformat()
+
+        self.assertTrue(is_vip_x_handle("_mohansolo"))
+
+        fresh_ag_reset = {
+            "id": "ag_reset_1",
+            "category": "celebrity",
+            "author": "Varun Mohan",
+            "author_handle": "@_mohansolo",
+            "url": "https://x.com/_mohansolo/status/1234567890",
+            "full_text_en": "Resetting Gemini quota again for all Antigravity users without changing weekly refresh time!",
+            "full_text_zh": "再次为所有 Antigravity 用户重置 Gemini 配额，且不改变每周刷新时间！",
+            "raw_published_at": fresh_iso,
+        }
+        non_reset_android = {
+            "id": "ag_android_1",
+            "category": "celebrity",
+            "author": "Varun Mohan",
+            "author_handle": "@_mohansolo",
+            "url": "https://x.com/_mohansolo/status/1234567891",
+            "full_text_en": "Mobile usage is growing very quickly on Antigravity. We already cleared a million installs on Android!",
+            "raw_published_at": fresh_iso,
+        }
+        stale_ag_reset = dict(fresh_ag_reset, id="ag_reset_stale", raw_published_at=stale_iso)
+        impostor_reset = dict(
+            fresh_ag_reset,
+            id="ag_impostor",
+            author="Random User",
+            author_handle="@someone_else",
+            url="https://x.com/someone_else/status/999",
+        )
+
+        self.assertTrue(is_antigravity_reset_tweet(fresh_ag_reset, now_ts))
+        self.assertTrue(is_pinned_reset_tweet(fresh_ag_reset, now_ts))
+        self.assertTrue(pub_is_ag_reset(fresh_ag_reset, now_ts))
+        self.assertTrue(pub_is_pinned(fresh_ag_reset, now_ts))
+        self.assertFalse(is_antigravity_reset_tweet(non_reset_android, now_ts))
+        self.assertFalse(is_antigravity_reset_tweet(stale_ag_reset, now_ts))
+        self.assertFalse(is_antigravity_reset_tweet(impostor_reset, now_ts))
+
+        card_zh = format_tibo_pinned_card(fresh_ag_reset, is_zh=True)
+        card_en = format_tibo_pinned_card(fresh_ag_reset, is_zh=False)
+        self.assertIn("Varun Mohan", card_zh)
+        self.assertIn("@_mohansolo", card_zh)
+        self.assertIn("Antigravity", card_zh)
+        self.assertIn("https://x.com/_mohansolo/status/1234567890", card_en)
+        self.assertNotIn("@thsottiaux", card_en)
+
 
 if __name__ == "__main__":
     unittest.main()

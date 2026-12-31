@@ -1623,7 +1623,7 @@ VIP_X_HANDLES: Set[str] = {
     "janleike", "leopoldasch", "dwarkesh_sp", "tegmark", "esyudkowsky",
     "clementdelangue", "tunguz", "kantrowitz", "goodfellow_ian", "lexfridman",
     # Engineers, researchers & top tech chroniclers
-    "thsottiaux", "polynoamial", "officiallogank", "swyx", "danshipper",
+    "thsottiaux", "_mohansolo", "polynoamial", "officiallogank", "swyx", "danshipper",
     "aaronlevie", "alliekmiller", "jasonlk", "eladgil", "benthompson", "lennysan",
     "alexandr_wang", "bindureddy", "svpino", "rowancheung", "samyamiam",
     "mikeyk", "alexalbert__", "kevin_t_ngo", "hwchase17", "jerryjliu0",

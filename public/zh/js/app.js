@@ -2467,20 +2467,53 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       const isReset = text.includes('reset') || text.includes('重置');
       if (!isReset) return false;
 
-      // 维持24小时 (自推文发布时间起算)
+      // 维持48小时 (与后端 172800s 及英文端对齐，自推文发布时间起算)
       const rawTime = item.raw_published_at || item.pubDate || item.date || item.created_at || item.time;
       if (!rawTime) return false;
       const pubTs = new Date(rawTime).getTime();
       if (isNaN(pubTs) || pubTs <= 0) return false;
       const diffHours = (Date.now() - pubTs) / (1000 * 3600);
-      return diffHours >= -1 && diffHours <= 24;
+      return diffHours >= -1 && diffHours <= 48;
+    }
+
+    // 严格判定是否为 Google DeepMind / Antigravity 负责人 Varun Mohan (@_mohansolo) 关于 Antigravity / Gemini 配额重置的核心推文 (维持 48 小时，与 Tibo 同规则)
+    function isAntigravityResetTweet(item) {
+      if (!item || typeof item !== 'object') return false;
+      if (item.is_prompt || item.category === 'prompts' || item.sub_type === 'reasoning') return false;
+
+      const handle = (item.author_handle || item.handle || '').toLowerCase().trim();
+      const author = (item.author || '').toLowerCase().trim();
+      const url = (item.url || '').toLowerCase();
+
+      const isMohan = handle.includes('_mohansolo') || url.includes('_mohansolo') ||
+                      (author.includes('varun mohan') && (author.includes('antigravity') || author.includes('deepmind') || handle.includes('_mohansolo')));
+      if (!isMohan) return false;
+
+      const text = ((item.full_text_en || '') + ' ' + (item.full_text_zh || '') + ' ' + (item.title || '') + ' ' + (item.title_en || '') + ' ' + (item.title_zh || '') + ' ' + (item.summary_en || '') + ' ' + (item.summary_zh || '') + ' ' + (item.content_snippet || '')).toLowerCase();
+      if (['dm if you want to help scale', 'coffee', 'great places to hangout', 'hiring', 'text and ski'].some(k => text.includes(k))) {
+        return false;
+      }
+      const hasReset = ['reset', '重置', 'limit reset', 'quota reset', '配额重置', '全网重置'].some(k => text.includes(k));
+      const hasScope = ['antigravity', 'gemini', 'quota', 'usage limit', 'rate limit', '配额', '额度'].some(k => text.includes(k));
+      if (!hasReset || !hasScope) return false;
+
+      const rawTime = item.raw_published_at || item.pubDate || item.date || item.created_at || item.time;
+      if (!rawTime) return false;
+      const pubTs = new Date(rawTime).getTime();
+      if (isNaN(pubTs) || pubTs <= 0) return false;
+      const diffHours = (Date.now() - pubTs) / (1000 * 3600);
+      return diffHours >= -1 && diffHours <= 48;
+    }
+
+    function isPinnedResetTweet(item) {
+      return isTiboResetTweet(item) || isAntigravityResetTweet(item);
     }
 
     // 严格过滤无意义单句推文、脱离语境闲聊回复、纯标签灌水、Web3营销与断头线程碎片
     function isMeaningfulTweet(it) {
       if (!it || typeof it !== 'object') return false;
-      // 凡是出现 Tibo 的 reset 相关推文，在 24 小时内享有最高豁免权，100% 视为有价值推文
-      if (isTiboResetTweet(it)) return true;
+      // 凡是出现 Tibo / Varun Mohan 的官方重置推文，在 48 小时内享有最高豁免权，100% 视为有价值推文
+      if (isPinnedResetTweet(it)) return true;
       const itemId = String(it.id || '');
       if (itemId.startsWith('mock_')) return false;
       const text = (it.full_text_en || it.content_snippet || it.title || '').trim();
@@ -4016,21 +4049,27 @@ AI资讯雷达=رادار الذكاء الاصطناعي
     }
     // 渲染 Tibo 的 Reset 核心专属置顶卡片 (第一行第一个位置，重磅突出高亮框设计)
     function renderTiboPinnedCard(item, isZh) {
-      const author = 'Thibault Sottiaux (Tibo)';
-      const handle = '@thsottiaux';
-      const role = escapeHtml(isZh ? (item.author_role || 'OpenAI Codex 负责人 / 前沿模型产品主管') : (item.author_role_en || 'OpenAI Codex Lead / Frontier Models Product'));
+      const isAg = isAntigravityResetTweet(item);
+      const author = isAg ? 'Varun Mohan' : 'Thibault Sottiaux (Tibo)';
+      const handle = isAg ? '@_mohansolo' : '@thsottiaux';
+      const bareHandle = isAg ? '_mohansolo' : 'thsottiaux';
+      const defaultRole = isAg
+        ? (isZh ? 'Google DeepMind / Antigravity 负责人' : 'Google DeepMind / Antigravity Lead')
+        : (isZh ? 'OpenAI Codex 负责人 / 前沿模型产品主管' : 'OpenAI Codex Lead / Frontier Models Product');
+      const role = escapeHtml(isZh ? (item.author_role || defaultRole) : (item.author_role_en || defaultRole));
       let text = escapeHtml(isZh ? (item.full_text_zh || item.quote_zh || item.title_zh || item.title || item.summary_zh || '') : (item.full_text_en || item.quote_en || item.title_en || item.title || item.summary_en || ''));
       
-      // 重点高亮 Reset / 重置
-      const hlText = text.replace(/\b(reset)\b/gi, '<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">$1</span>')
+      // 重点高亮 Reset / Resetting / 重置
+      const hlText = text.replace(/\b(reset(?:ting)?)\b/gi, '<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">$1</span>')
                          .replace(/(重置)/g, '<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">$1</span>');
       
-      const avatar = optimizeAvatarUrl('https://unavatar.io/x/thsottiaux', 80);
+      const avatar = optimizeAvatarUrl(`https://unavatar.io/x/${bareHandle}`, 80);
       const badgeText = isZh ? '🔥 24H RESET 置顶' : '🔥 24H RESET PINNED';
       const spotlightTag = isZh ? '24h 独家聚焦 · 锁定首位' : '24h Spotlight · Pinned #1';
       const btnText = isZh ? '查看原帖 ↗' : 'View Post ↗';
       const statusId = item.status_id || (item.url && item.url.match(/status\/(\d+)/) ? item.url.match(/status\/(\d+)/)[1] : '');
-      const url = statusId ? `https://x.com/thsottiaux/status/${statusId}` : ((item.url && item.url.includes('thsottiaux') && item.url.includes('/status/')) ? item.url : 'https://x.com/thsottiaux/status/2110595484180214059');
+      const fallbackUrl = isAg ? (item.url || 'https://x.com/_mohansolo') : 'https://x.com/thsottiaux/status/2110595484180214059';
+      const url = statusId ? `https://x.com/${bareHandle}/status/${statusId}` : ((item.url && item.url.includes(bareHandle) && item.url.includes('/status/')) ? item.url : fallbackUrl);
       const timeInfo = formatTweetPublishTime(item, isZh);
       const pubTimeDisplay = timeInfo.display;
       const pubTimeRel = timeInfo.rel;
@@ -4286,9 +4325,26 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       }
       if (!container) return;
 
-      const tiboResetTweet = (tweets || []).find(it => isTiboResetTweet(it)) || 
-                             (typeof allCeleb !== 'undefined' && Array.isArray(allCeleb) ? allCeleb.find(it => isTiboResetTweet(it)) : null) ||
-                             (window.newsData && window.newsData.grouped?.celebrity ? window.newsData.grouped.celebrity.find(it => isTiboResetTweet(it)) : null);
+      const resetPool = [
+        ...(Array.isArray(tweets) ? tweets : []),
+        ...(typeof allCeleb !== 'undefined' && Array.isArray(allCeleb) ? allCeleb : []),
+        ...(typeof cachedData !== 'undefined' && cachedData && Array.isArray(cachedData.grouped?.celebrity) ? cachedData.grouped.celebrity : []),
+        ...(typeof cachedData !== 'undefined' && cachedData && Array.isArray(cachedData.items) ? cachedData.items : []),
+        ...(window.newsData && Array.isArray(window.newsData.grouped?.celebrity) ? window.newsData.grouped.celebrity : []),
+      ];
+      const seenResetKeys = new Set();
+      const pinnedResets = [];
+      for (const cand of resetPool) {
+        if (!cand || typeof cand !== 'object') continue;
+        const rk = String(cand.id || cand.url || '');
+        if (rk && seenResetKeys.has(rk)) continue;
+        if (isPinnedResetTweet(cand)) {
+          pinnedResets.push(cand);
+          if (rk) seenResetKeys.add(rk);
+        }
+      }
+      pinnedResets.sort((a, b) => new Date(b.raw_published_at || b.pubDate || 0).getTime() - new Date(a.raw_published_at || a.pubDate || 0).getTime());
+      const tiboResetTweet = pinnedResets[0] || null;
       const titleEl = document.getElementById('viral-ticker-title');
       const subtitleEl = document.getElementById('viral-ticker-subtitle');
       if (leadMedia || tiboResetTweet) {
@@ -4311,9 +4367,19 @@ AI资讯雷达=رادار الذكاء الاصطناعي
       }
 
       if (tiboResetTweet) {
-        // Priority 1: Tibo reset tweet pinned in Column 1 (User's Absolute Rule)
-        const pinnedCardHtml = renderTiboPinnedCard(tiboResetTweet, isZh);
-        const otherTweets = (tweets || []).filter(it => !isTiboResetTweet(it));
+        // Priority 1: Active official quota reset tweets (Tibo Codex / Varun Mohan Antigravity) pinned in Column 1
+        const resetCards = pinnedResets.slice(0, 2).map(rc => renderTiboPinnedCard(rc, isZh));
+        const pinnedCardHtml = resetCards.length === 1 ? resetCards[0] : `
+          <div id="pinned-slider-viewport" class="relative w-full h-full overflow-hidden rounded-2xl group/pinned box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box;">
+            <div id="pinned-slider-track" class="flex flex-col transition-transform duration-700 ease-out h-full" style="transform: translateY(0px);">
+              ${resetCards.map(c => `<div class="pinned-slide-item shrink-0 w-full box-border" style="height: 180px; max-height: 180px; min-height: 180px; box-sizing: border-box; overflow: hidden;">${c}</div>`).join('')}
+            </div>
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 z-10 pointer-events-none">
+              <span id="pinned-dot-0" class="w-3 h-1.5 rounded-full bg-rose-500 transition-all"></span>
+              <span id="pinned-dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
+            </div>
+          </div>`;
+        const otherTweets = (tweets || []).filter(it => !isPinnedResetTweet(it));
         const sliderCards = [];
         if (leadMedia) {
           sliderCards.push(renderLeadVideoCard(leadMedia, isZh));
@@ -8254,7 +8320,7 @@ AI资讯雷达=رادار الذكاء الاصطناعي
         : (allCeleb && allCeleb.length > 0 ? allCeleb : (data.top_three || []));
       const viralTweets = rawViralTweets.filter(it => {
         if (it.category === 'celebrity' || it.platform === 'x') {
-          if (isTiboResetTweet(it)) return true;
+          if (isPinnedResetTweet(it)) return true;
           return isWithin24Hours(it.raw_published_at) && isMeaningfulTweet(it);
         }
         return true;

@@ -321,11 +321,55 @@ def is_tibo_reset_tweet(it: dict, now_ts: float = None) -> bool:
     return -3600 <= diff_sec <= 172800  # 48小时最高豁免期
 
 
+def is_antigravity_reset_tweet(it: dict, now_ts: float = None) -> bool:
+    """
+    判定是否为 Google DeepMind / Antigravity 负责人 Varun Mohan (@_mohansolo) 关于 Antigravity / Gemini 配额重置的核心推文。
+    规则与 Tibo Codex 重置一致：自发布时间起算维持 48 小时，过期、招人、闲聊或非本人推文返回 False。
+    """
+    if not isinstance(it, dict):
+        return False
+    if it.get("is_prompt") or it.get("category") == "prompts" or it.get("sub_type") == "reasoning":
+        return False
+    handle = (it.get("author_handle") or it.get("handle") or "").lower().strip()
+    author = (it.get("author") or "").lower().strip()
+    url = (it.get("url") or "").lower()
+
+    is_mohan = (
+        "_mohansolo" in handle
+        or "_mohansolo" in url
+        or ("varun mohan" in author and ("antigravity" in author or "deepmind" in author or "_mohansolo" in handle))
+    )
+    if not is_mohan:
+        return False
+
+    text = f"{it.get('title') or ''} {it.get('title_en') or ''} {it.get('title_zh') or ''} {it.get('full_text_en') or ''} {it.get('full_text_zh') or ''} {it.get('quote_en') or ''} {it.get('quote_zh') or ''} {it.get('content_snippet') or ''}".lower()
+    if any(k in text for k in ["dm if you want to help scale", "coffee", "great places to hangout", "hiring", "text and ski"]):
+        return False
+
+    has_reset = any(k in text for k in ["reset", "重置", "limit reset", "quota reset", "配额重置", "全网重置"])
+    has_scope = any(k in text for k in ["antigravity", "gemini", "quota", "usage limit", "rate limit", "配额", "额度"])
+    if not (has_reset and has_scope):
+        return False
+
+    if now_ts is None:
+        now_ts = time.time()
+    pub_ts = parse_tweet_time(it)
+    if pub_ts <= 0:
+        return True
+    diff_sec = now_ts - pub_ts
+    return -3600 <= diff_sec <= 172800
+
+
+def is_pinned_reset_tweet(it: dict, now_ts: float = None) -> bool:
+    """Unified predicate for homepage-pinned official quota reset tweets (Tibo Codex / Varun Mohan Antigravity)."""
+    return is_tibo_reset_tweet(it, now_ts) or is_antigravity_reset_tweet(it, now_ts)
+
+
 def is_meaningful_tweet(it: dict) -> bool:
     if not isinstance(it, dict):
         return False
-    # 凡是出现 Tibo 的 reset 相关推文，在 24 小时内享有最高豁免权，100% 视为有价值推文
-    if is_tibo_reset_tweet(it):
+    # 凡是出现 Tibo / Varun Mohan 的官方重置推文，在 48 小时内享有最高豁免权，100% 视为有价值推文
+    if is_pinned_reset_tweet(it):
         return True
     item_id = str(it.get("id") or "")
     if item_id.startswith("mock_"):
@@ -2492,10 +2536,21 @@ def format_viral_page_card(it: dict, is_zh: bool, card_idx: int = 0) -> str:
 
 
 def format_tibo_pinned_card(it: dict, is_zh: bool) -> str:
-    author = "Thibault Sottiaux (Tibo)"
-    handle = "@thsottiaux"
+    is_ag = is_antigravity_reset_tweet(it)
+    if is_ag:
+        author = "Varun Mohan"
+        handle = "@_mohansolo"
+        default_role = "Google DeepMind / Antigravity 负责人" if is_zh else "Google DeepMind / Antigravity Lead"
+        bare_handle = "_mohansolo"
+        fallback_status = ""
+    else:
+        author = "Thibault Sottiaux (Tibo)"
+        handle = "@thsottiaux"
+        default_role = "OpenAI Codex 负责人 / 前沿模型产品主管" if is_zh else "OpenAI Codex Lead / Frontier Models Product"
+        bare_handle = "thsottiaux"
+        fallback_status = "2110595484180214059"
     role = safe_text(
-        ("OpenAI Codex 负责人 / 前沿模型产品主管" if is_zh else "OpenAI Codex Lead / Frontier Models Product")
+        default_role
         if not (it.get("author_role") if is_zh else it.get("author_role_en"))
         else (it.get("author_role") if is_zh else it.get("author_role_en")),
         60
@@ -2519,7 +2574,7 @@ def format_tibo_pinned_card(it: dict, is_zh: bool) -> str:
     else:
         raw_text = it.get("full_text_en") or it.get("quote_en") or it.get("summary_en") or it.get("title_en") or it.get("title", "")
         raw_text = re.sub(r'\s*https://t\.co/\w+$', '', raw_text).strip()
-        reset_match = re.search(r'[^.!?\n]*?\breset\b[^.!?\n]*[.!?]?', raw_text, re.I)
+        reset_match = re.search(r'[^.!?\n]*?\breset(?:ting)?\b[^.!?\n]*[.!?]?', raw_text, re.I)
         if reset_match and reset_match.start() > 90:
             lead_m = re.match(r'^([^.!?\n]+[.!?]?)', raw_text)
             lead_part = lead_m.group(1).strip() if lead_m else raw_text[:80].strip()
@@ -2531,7 +2586,7 @@ def format_tibo_pinned_card(it: dict, is_zh: bool) -> str:
         spotlight_tag = "24h Spotlight · Pinned #1"
         btn_text = "View Post ↗"
 
-    hl_text = re.sub(r'(?i)\b(reset)\b', r'<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">\1</span>', text)
+    hl_text = re.sub(r'(?i)\b(reset(?:ting)?)\b', r'<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">\1</span>', text)
     hl_text = re.sub(r'(重置)', r'<span class="text-amber-600 dark:text-amber-400 font-black underline decoration-amber-400/70">\1</span>', hl_text)
 
     status_id = it.get("status_id") or ""
@@ -2540,12 +2595,14 @@ def format_tibo_pinned_card(it: dict, is_zh: bool) -> str:
         if m:
             status_id = m.group(1)
     if status_id:
-        u = f"https://x.com/thsottiaux/status/{status_id}"
-    elif it.get("url") and "thsottiaux" in it.get("url") and "/status/" in it.get("url"):
+        u = f"https://x.com/{bare_handle}/status/{status_id}"
+    elif it.get("url") and bare_handle in it.get("url") and "/status/" in it.get("url"):
         u = it.get("url")
+    elif fallback_status:
+        u = f"https://x.com/{bare_handle}/status/{fallback_status}"
     else:
-        u = f"https://x.com/thsottiaux/status/{it.get('status_id') or '2110595484180214059'}"
-    avatar = optimize_avatar_url("https://unavatar.io/x/thsottiaux")
+        u = it.get("url") or f"https://x.com/{bare_handle}"
+    avatar = optimize_avatar_url(f"https://unavatar.io/x/{bare_handle}")
 
     tw_img = it.get("image_url") or it.get("media") or ""
     thumb_html = ""
@@ -3078,20 +3135,22 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
             if v_cand:
                 viral_items = v_cand[:12]
 
-        # 检查最高优先级：是否存在 48 小时以内 Tibo 的 reset 相关推文 (置顶第一行第一个位置，不受上下滚动影响)
-        pinned_tibo_en = None
-        for cand in viral_items:
-            if is_tibo_reset_tweet(cand, now_ts):
-                pinned_tibo_en = cand
-                break
-        if not pinned_tibo_en:
-            celeb_fallback_en = (payload.get("grouped", {}).get("celebrity") or []) + [
-                it for it in items if (it.get("category") == "celebrity" or it.get("platform") == "x") and not it.get("is_prompt")
-            ]
-            for cand in celeb_fallback_en:
-                if is_tibo_reset_tweet(cand, now_ts):
-                    pinned_tibo_en = cand
-                    break
+        # 检查最高优先级：是否存在 48 小时以内 Tibo Codex / Varun Mohan Antigravity 的 reset 相关推文 (置顶第一行第一个位置，多条则轮播)
+        pinned_resets_en = []
+        seen_reset_ids_en = set()
+        celeb_fallback_en = (payload.get("grouped", {}).get("celebrity") or []) + [
+            it for it in items if (it.get("category") == "celebrity" or it.get("platform") == "x") and not it.get("is_prompt")
+        ]
+        for cand in viral_items + celeb_fallback_en:
+            cid = str(cand.get("id") or cand.get("url") or "")
+            if cid and cid in seen_reset_ids_en:
+                continue
+            if is_pinned_reset_tweet(cand, now_ts):
+                pinned_resets_en.append(cand)
+                if cid:
+                    seen_reset_ids_en.add(cid)
+        pinned_resets_en.sort(key=parse_tweet_time, reverse=True)
+        pinned_tibo_en = pinned_resets_en[0] if pinned_resets_en else None
 
         # 次级置顶：48h 极客实测视频精选
         all_videos_list = payload.get("grouped", {}).get("videos", []) or []
@@ -3122,10 +3181,10 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
         total_ticker_pages_en = 1
         all_celeb_cand_en = (payload.get("grouped", {}).get("celebrity") or [it for it in items if it.get("category") == "celebrity"])[:16]
         if pinned_tibo_en:
-            pinned_card_html = format_tibo_pinned_card(pinned_tibo_en, is_zh=False)
-            other_items = [it for it in viral_items if not is_tibo_reset_tweet(it, now_ts)]
+            pinned_card_html = build_pinned_slider_html([format_tibo_pinned_card(rc, is_zh=False) for rc in pinned_resets_en[:2]])
+            other_items = [it for it in viral_items if not is_pinned_reset_tweet(it, now_ts)]
             if not other_items or len(other_items) < 2:
-                fallback_items = [it for it in all_celeb_cand_en if is_meaningful_tweet(it) and not is_tibo_reset_tweet(it, now_ts)]
+                fallback_items = [it for it in all_celeb_cand_en if is_meaningful_tweet(it) and not is_pinned_reset_tweet(it, now_ts)]
                 other_items = (other_items + [it for it in fallback_items if it.get("id") not in [v.get("id") for v in other_items]])[:8]
             slider_cards = []
             if lead_video_card_en:
@@ -3758,20 +3817,22 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
             if v_cand:
                 viral_items = v_cand[:12]
 
-        # 检查最高优先级：是否存在 24 小时以内 Tibo 的 reset 相关推文 (置顶第一行第一个位置，不受上下滚动影响)
-        pinned_tibo_zh = None
-        for cand in viral_items:
-            if is_tibo_reset_tweet(cand, now_ts):
-                pinned_tibo_zh = cand
-                break
-        if not pinned_tibo_zh:
-            celeb_fallback_zh = (payload.get("grouped", {}).get("celebrity") or []) + [
-                it for it in items if (it.get("category") == "celebrity" or it.get("platform") == "x") and not it.get("is_prompt")
-            ]
-            for cand in celeb_fallback_zh:
-                if is_tibo_reset_tweet(cand, now_ts):
-                    pinned_tibo_zh = cand
-                    break
+        # 检查最高优先级：是否存在 48 小时以内 Tibo Codex / Varun Mohan Antigravity 的 reset 相关推文 (置顶第一行第一个位置，多条则轮播)
+        pinned_resets_zh = []
+        seen_reset_ids_zh = set()
+        celeb_fallback_zh = (payload.get("grouped", {}).get("celebrity") or []) + [
+            it for it in items if (it.get("category") == "celebrity" or it.get("platform") == "x") and not it.get("is_prompt")
+        ]
+        for cand in viral_items + celeb_fallback_zh:
+            cid = str(cand.get("id") or cand.get("url") or "")
+            if cid and cid in seen_reset_ids_zh:
+                continue
+            if is_pinned_reset_tweet(cand, now_ts):
+                pinned_resets_zh.append(cand)
+                if cid:
+                    seen_reset_ids_zh.add(cid)
+        pinned_resets_zh.sort(key=parse_tweet_time, reverse=True)
+        pinned_tibo_zh = pinned_resets_zh[0] if pinned_resets_zh else None
 
         # 次级置顶：48h 极客实测视频精选
         all_videos_list_zh = payload.get("grouped", {}).get("videos", []) or []
@@ -3802,10 +3863,10 @@ def prerender_homepage(items: List[Dict[str, Any]], top_three: List[Dict[str, An
         total_ticker_pages_zh = 1
         all_celeb_cand_zh = (payload.get("grouped", {}).get("celebrity") or [it for it in items if it.get("category") == "celebrity"])[:16]
         if pinned_tibo_zh:
-            pinned_card_html = format_tibo_pinned_card(pinned_tibo_zh, is_zh=True)
-            other_items = [it for it in viral_items if not is_tibo_reset_tweet(it, now_ts)]
+            pinned_card_html = build_pinned_slider_html([format_tibo_pinned_card(rc, is_zh=True) for rc in pinned_resets_zh[:2]])
+            other_items = [it for it in viral_items if not is_pinned_reset_tweet(it, now_ts)]
             if not other_items or len(other_items) < 2:
-                fallback_items = [it for it in all_celeb_cand_zh if is_meaningful_tweet(it) and not is_tibo_reset_tweet(it, now_ts)]
+                fallback_items = [it for it in all_celeb_cand_zh if is_meaningful_tweet(it) and not is_pinned_reset_tweet(it, now_ts)]
                 other_items = (other_items + [it for it in fallback_items if it.get("id") not in [v.get("id") for v in other_items]])[:8]
             slider_cards = []
             if lead_video_card_zh:

@@ -517,7 +517,7 @@ def curate_celebrity_column(items: List[Dict[str, Any]]) -> Dict[str, Any]:
         "darioamodei": 95, "fchollet": 95, "drjimfan": 95, "aravsrinivas": 95,
         "claudedevs": 90, "openaidevs": 90, "openai": 90, "anthropicai": 90,
         "swyx": 85, "levelsio": 85, "mistralai": 85, "huggingface": 85,
-        "nvidiaai": 85, "omarsar0": 80, "thsottiaux": 80, "andrewyng": 80,
+        "nvidiaai": 85, "omarsar0": 80, "thsottiaux": 80, "_mohansolo": 80, "andrewyng": 80,
         "hardmaru": 80, "geoffreyhinton": 80, "ilyasut": 80
     }
 

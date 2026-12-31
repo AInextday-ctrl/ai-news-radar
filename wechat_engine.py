@@ -913,10 +913,16 @@ def calculate_rule_scores(item: Dict[str, Any]) -> Dict[str, Any]:
             "compliance_risk": "FATAL"
         }
 
-    # 0.5 OpenAI Codex 官方负责人 / 额度重置信号享有 100分 VIP 直通
+    # 0.5 OpenAI Codex / Google DeepMind Antigravity 官方负责人额度重置信号享有 100分 VIP 直通
     u_h = (item.get("author_handle") or item.get("handle") or "").lower()
     u_url = (item.get("url") or "").lower()
-    if "thsottiaux" in u_h or "thsottiaux" in u_url:
+    u_txt = f"{item.get('title_en') or ''} {item.get('title_zh') or ''} {item.get('full_text_en') or ''}".lower()
+    if (
+        "thsottiaux" in u_h
+        or "thsottiaux" in u_url
+        or (("_mohansolo" in u_h or "_mohansolo" in u_url) and any(k in u_txt for k in ("reset", "重置")))
+    ):
+        is_mohan = "_mohansolo" in u_h or "_mohansolo" in u_url
         return {
             "total_score": 100,
             "novelty_score": 25,
@@ -924,7 +930,7 @@ def calculate_rule_scores(item: Dict[str, Any]) -> Dict[str, Any]:
             "china_score": 25,
             "controversy_score": 15,
             "factuality_score": 10,
-            "selection_reason": "⭐ OpenAI Codex 负责人官方重置信号 VIP 满分直通",
+            "selection_reason": "⭐ Google DeepMind Antigravity 负责人官方重置信号 VIP 满分直通" if is_mohan else "⭐ OpenAI Codex 负责人官方重置信号 VIP 满分直通",
             "is_fatal_sensitive": False,
             "compliance_risk": "SAFE"
         }

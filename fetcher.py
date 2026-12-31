@@ -1372,10 +1372,10 @@ def build_dynamic_x_queries(extra_entities: Optional[List[str]] = None) -> List[
         models_pattern = '%22Claude+Opus+5.5%22+OR+%22Claude+Fable+5.1%22+OR+%22GPT-6%22+OR+%22GPT-5.6%22+OR+%22Claude+Code%22+OR+DeepSeek+OR+Gemini+OR+Grok'
     
     # 2. 突破行动词与多元重置 (Codex reset, Antigravity reset, Cursor reset, model reset, Vibe Coding, Agentic)
-    resets_pattern = '%22limit+reset%22+OR+%22Codex+reset%22+OR+%22Antigravity+reset%22+OR+%22Cursor+reset%22+OR+%22model+reset%22+OR+%22vibe+coding%22+OR+%22AI+agent%22+OR+mcp+OR+%22test-time+compute%22'
+    resets_pattern = '%22limit+reset%22+OR+%22Codex+reset%22+OR+%22Antigravity+reset%22+OR+%22resetting+Gemini+quota%22+OR+%22Cursor+reset%22+OR+%22model+reset%22+OR+%22vibe+coding%22+OR+%22AI+agent%22+OR+mcp+OR+%22test-time+compute%22'
     
-    # 3. 核心舵手、科学家与一线技术骨干 (Thibault Sottiaux/Tibo, Sam Altman, Karpathy, LeCun, Demis Hassabis, Ilya Sutskever, Dario Amodei, Noam Brown, Greg Brockman, Jim Fan, Dan Shipper, Logan Kilpatrick, Swyx, Bindu Reddy, Pieter Levels, Amjad Masad, Jason Wei, François Chollet 等)
-    leaders_pattern = 'thsottiaux+OR+sama+OR+karpathy+OR+ylecun+OR+demishassabis+OR+ilyasut+OR+DarioAmodei+OR+gdb+OR+polynoamial+OR+DrJimFan+OR+OfficialLoganK+OR+swyx+OR+danshipper+OR+alexandr_wang+OR+bindureddy+OR+svpino+OR+rowancheung+OR+samyamiam+OR+mikeyk+OR+alexalbert__+OR+levelsio+OR+amasad+OR+fchollet+OR+_jasonwei'
+    # 3. 核心舵手、科学家与一线技术骨干 (Thibault Sottiaux/Tibo, Varun Mohan/@_mohansolo, Sam Altman, Karpathy, LeCun, Demis Hassabis, Ilya Sutskever, Dario Amodei, Noam Brown, Greg Brockman, Jim Fan, Dan Shipper, Logan Kilpatrick, Swyx, Bindu Reddy, Pieter Levels, Amjad Masad, Jason Wei, François Chollet 等)
+    leaders_pattern = 'thsottiaux+OR+_mohansolo+OR+sama+OR+karpathy+OR+ylecun+OR+demishassabis+OR+ilyasut+OR+DarioAmodei+OR+gdb+OR+polynoamial+OR+DrJimFan+OR+OfficialLoganK+OR+swyx+OR+danshipper+OR+alexandr_wang+OR+bindureddy+OR+svpino+OR+rowancheung+OR+samyamiam+OR+mikeyk+OR+alexalbert__+OR+levelsio+OR+amasad+OR+fchollet+OR+_jasonwei'
     
     # 4. 官方旗舰认证账号 (OpenAI, Anthropic, Claude, DeepSeek, Cursor, GoogleDeepMind, xAI, Mistral, HuggingFace, LangChain, Qwen, Moonshot, Zhipu, MiniMax 等)
     official_pattern = 'from:OpenAI+OR+from:AnthropicAI+OR+from:ClaudeAI+OR+from:deepseek_ai+OR+from:cursor_ai+OR+from:GoogleDeepMind+OR+from:xai+OR+from:MistralAI+OR+from:huggingface+OR+from:LangChainAI+OR+from:Alibaba_Qwen+OR+from:MoonshotAI+OR+from:ZhipuAI+OR+from:MiniMax_AI+OR+from:ArtificialAnlys'
@@ -1403,6 +1403,7 @@ def build_dynamic_x_queries(extra_entities: Optional[List[str]] = None) -> List[
         f"https://news.google.com/rss/search?q=site:x.com+({official_pattern})+when:1d&hl=en-US&gl=US&ceid=US:en",
         f"https://news.google.com/rss/search?q=site:x.com+({models_pattern})+when:1d&hl=en-US&gl=US&ceid=US:en",
         f"https://news.google.com/rss/search?q=site:x.com+({resets_pattern})+when:1d&hl=en-US&gl=US&ceid=US:en",
+        f"https://news.google.com/rss/search?q=site:x.com/_mohansolo+when:2d&hl=en-US&gl=US&ceid=US:en",
         f"https://news.google.com/rss/search?q=site:x.com+({eval_pattern})+when:1d&hl=en-US&gl=US&ceid=US:en"
     ]
 
@@ -1415,6 +1416,7 @@ def fetch_x_leader_posts(max_items: int = 80) -> List[Dict[str, Any]]:
     通过 Google News 深度嗅探通道与 Apify 官方通道，精准捕获 24 小时内全球顶尖 AI 领袖与一线核心工程师的原生推文。
     重点涵盖：
     1. OpenAI 核心团队：Thibault Sottiaux (@thsottiaux - Codex 负责人 / 重置发布), Sam Altman (@sama), Greg Brockman (@gdb), Noam Brown (@polynoamial), Sam Yam (@samyamiam)
+    2. Google DeepMind / Antigravity：Varun Mohan (@_mohansolo - Antigravity 负责人 / 配额重置发布)
     2. Anthropic 核心团队：Dario Amodei, Mike Krieger (@mikeyk), Alex Albert (@alexalbert__), Kevin Ngo (@kevin_t_ngo)
     3. 顶尖科学家与极客领袖：Andrej Karpathy (@karpathy), Yann LeCun (@ylecun), Demis Hassabis (@demishassabis), Ilya Sutskever (@ilyasut), Dan Shipper (@danshipper), Logan Kilpatrick (@OfficialLoganK), Jim Fan (@DrJimFan), Pieter Levels (@levelsio), Amjad Masad (@amasad)
     4. 官方旗舰发布：OpenAI (@OpenAI), Anthropic (@AnthropicAI), Claude (@ClaudeAI), Cursor (@cursor_ai), DeepSeek (@deepseek_ai)
