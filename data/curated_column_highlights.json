@@ -1,10 +1,10 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-01 18:20:40 UTC",
+  "generated_at": "2027-01-01 19:20:13 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-01 18:20:40 UTC",
+      "updated_at": "2027-01-01 19:20:13 UTC",
       "headline_item": {
         "id": "e62ebd9f8033b1e7",
         "tag_zh": "📰 业界动态",
@@ -126,7 +126,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-01 18:20:45 UTC",
+      "updated_at": "2027-01-01 19:20:18 UTC",
       "author": "@wesbos",
       "author_handle": "@wesbos",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +160,7 @@
           "topic_en": "@wesbos",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.09,
+          "value_score": 162.4,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.89,
+          "value_score": 154.19,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg"
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 150.74,
+          "value_score": 150.04,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg"
@@ -272,7 +272,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 146.17,
+          "value_score": 145.53,
           "image_url": "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
@@ -289,10 +289,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "76.6k",
+            "views": "77.6k",
             "likes": "1.4k",
-            "comments": "63",
-            "retweets": "69",
+            "comments": "65",
+            "retweets": "72",
             "platform": "x",
             "verified": true
           },
@@ -310,7 +310,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 145.43,
+          "value_score": 144.73,
           "image_url": "https://pbs.twimg.com/media/Ha4_T6KaoAAqvF2.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Ha4_T6KaoAAqvF2.jpg?name=orig",
@@ -321,8 +321,8 @@
           ],
           "video_url": "https://video.twimg.com/amplify_video/2138698315344859136/vid/avc1/1920x1080/wtlNbf-U7H-69_kM.mp4?tag=29",
           "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
+          "event_context_zh": "2.66T美系开放重量车型🇺🇸❤️\n\n从头开始建造它只用了 4 个人大约 60 天的时间。\n\n在他们自己的测试中，它已经在编码和数学方面击败了 DeepSeek-V4-Pro-Base，预训练计算量只有一半。\n\n由 xAI 联合创始人 Igor Babuschkin 创立的 River AI 刚刚发布了 River-1-Base。该团队使用 2,304 个 NVIDIA GB300 GPU 对 15.42 万亿个令牌进行了训练，估计计算成本为 750 万美元。\n\n🔥 最酷的部分是：每个代币只有 52.8B 个参数处于活动状态。每层有 1,536 个路由专家，但一次只能选择 16 个。\n\n他们甚至用 Rust 和 CUDA 构建了自己的训练堆栈，以从 GPU 中获得更多性能。\n\n与DeepSeek-V4-Pro-Base相比：\n- SWE 基准验证功能：59.9% vs 44.4%\n- 数学：82.2% vs 71.2%\n- GPQA 钻石级：57.1% vs 51.5%\n\n它支持原生 1M 代币上下文，所有 5.32 TB 的权重都位于 Hugging Face 上。\n\n结果仍然需要独立验证，但请记住，这只是基本模型。他们已经完成了训练后并准备进行更大规模的训练。\n\n对于美国开放重量级人工智能来说，2027 年的开局真是太棒了！ 🥂\n\n技术报告：https://river.ai/river-1-base\n权重：https://huggingface.co/riverai-org/River-1-Base",
+          "event_context_en": "2.66T US-based open-weight model 🇺🇸❤️ And it took just 4 people roughly 60 days to build it from scratch. In their own tests, it's already beating DeepSeek-V4-Pro-Base on coding and math with HALF the pretraining compute. River AI, founded by xAI co-founder Igor Babuschkin, just released River-1-Base. The team trained it on 15.42 trillion tokens using 2,304 NVIDIA GB300 GPUs, at an estimated compute cost of $7.5M. 🔥 Here's the cool part: only 52.8B parameters are active per token. Each layer has 1,536 routed experts, but only 16 are selected at a time. They even built their own training stack in Rust and CUDA to squeeze more performance out of the GPUs. Compared to DeepSeek-V4-Pro-Base:\n- SWE-bench Verified Func: 59.9% vs 44.4%\n- MATH: 82.2% vs 71.2%\n- GPQA Diamond: 57.1% vs 51.5% It supports a native 1M-token context, and all 5.32 TB of weights are on Hugging Face. The results still need independent verification, but remember, this is just the base model. They're already finishing post-training and preparing a bigger training run. What a banging start to 2027 for American open-weight AI! 🥂 Technical report: https://river.ai/river-1-base\nWeights: https://huggingface.co/riverai-org/River-1-Base",
           "quote_zh": "2.66T美系开放重量车型🇺🇸❤️\n\n从头开始建造它只用了 4 个人大约 60 天的时间。\n\n在他们自己的测试中，它已经在编码和数学方面击败了 DeepSeek-V4-Pro-Base，预训练计算量只有一半。\n\n由 xAI 联合创始人 Igor Babuschkin 创立的 River AI 刚刚发布了 River-1-Base。该团队使用 2,304 个 NVIDIA GB300 GPU 对 15.42 万亿个令牌进行了训练，估计计算成本为 750 万美元。\n\n🔥 最酷的部分是：每个代币只有 52.8B 个参数处于活动状态。每层有 1,536 个路由专家，但一次只能选择 16 个。\n\n他们甚至用 Rust 和 CUDA 构建了自己的训练堆栈，以从 GPU 中获得更多性能。\n\n与DeepSeek-V4-Pro-Base相比：\n- SWE 基准验证功能：59.9% vs 44.4%\n- 数学：82.2% vs 71.2%\n- GPQA 钻石级：57.1% vs 51.5%\n\n它支持原生 1M 代币上下文，所有 5.32 TB 的权重都位于 Hugging Face 上。\n\n结果仍然需要独立验证，但请记住，这只是基本模型。他们已经完成了训练后并准备进行更大规模的训练。\n\n对于美国开放重量级人工智能来说，2027 年的开局真是太棒了！ 🥂\n\n技术报告：https://river.ai/river-1-base\n权重：https://huggingface.co/riverai-org/River-1-Base",
           "quote_en": "2.66T US-based open-weight model 🇺🇸❤️\n\nAnd it took just 4 people roughly 60 days to build it from scratch.\n\nIn their own tests, it's already beating DeepSeek-V4-Pro-Base on coding and math with HALF the pretraining compute.\n\nRiver AI, founded by xAI co-founder Igor Babuschkin, just released River-1-Base. The team trained it on 15.42 trillion tokens using 2,304 NVIDIA GB300 GPUs, at an estimated compute cost of $7.5M.\n\n🔥 Here's the cool part: only 52.8B parameters are active per token. Each layer has 1,536 routed experts, but only 16 are selected at a time.\n\nThey even built their own training stack in Rust and CUDA to squeeze more performance out of the GPUs.\n\nCompared to DeepSeek-V4-Pro-Base:\n- SWE-bench Verified Func: 59.9% vs 44.4%\n- MATH: 82.2% vs 71.2%\n- GPQA Diamond: 57.1% vs 51.5%\n\nIt supports a native 1M-token context, and all 5.32 TB of weights are on Hugging Face.\n\nThe results still need independent verification, but remember, this is just the base model. They're already finishing post-training and preparing a bigger training run.\n\nWhat a banging start to 2027 for American open-weight AI! 🥂\n\nTechnical report: https://river.ai/river-1-base\nWeights: https://huggingface.co/riverai-org/River-1-Base",
           "thesis_zh": "",
@@ -344,7 +344,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-01 18:20:45 UTC",
+      "updated_at": "2027-01-01 19:20:18 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
