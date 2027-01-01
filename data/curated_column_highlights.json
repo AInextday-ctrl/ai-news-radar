@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-01 20:17:10 UTC",
+  "generated_at": "2027-01-01 21:16:48 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-01 20:17:10 UTC",
+      "updated_at": "2027-01-01 21:16:48 UTC",
       "headline_item": {
-        "id": "e62ebd9f8033b1e7",
+        "id": "64df664ca9cff7e0",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "AI笔记厂商Plaud遭黑客攻击",
-        "title_en": "AI notetaking startup Plaud says an unauthorized actor accessed some customers' recordings, transcriptions, and AI summaries in a breach discovered on Dec. 15",
-        "source": "Engadget",
-        "author": "Engadget",
-        "cover_image": "https://www.engadget.com/img/gallery/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/l-intro-1798821958.jpg",
-        "image_url": "https://www.engadget.com/img/gallery/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/l-intro-1798821958.jpg",
-        "published_at": "2027-01-01T18:01:42+00:00",
-        "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
-        "event_summary_zh": "AI笔记初创公司Plaud于12月15日遭遇数据泄露，未经授权的主体访问了部分客户的录音、转写文本与AI摘要",
-        "event_summary_en": "AI note-taking startup Plaud discovered a data breach on December 15, where an unauthorized actor accessed customer recordings, transcriptions, and AI summaries. Plaud is notifying affected users via email and offering 90 days of free membership as goodwill while investigating the scope of the compromised data.",
+        "title_zh": "Arcee AI发布Neo系列开源基座模型",
+        "title_en": "US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens",
+        "source": "Arcee AI",
+        "author": "Arcee AI",
+        "cover_image": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
+        "image_url": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
+        "published_at": "2027-01-01T20:45:45+00:00",
+        "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+        "event_summary_zh": "Arcee AI发布Neo-Flash与Neo-Lite两款开源基座模型，引入层循环架构与极高专家稀疏度",
+        "event_summary_en": "US-based Arcee AI released its second-generation open-weight base models, Neo-Flash-Base (426B parameters with layer looping) and Neo-Lite-Base (206B parameters trained on 65T tokens). Both models leverage extreme expert sparsity (144x and 128x respectively) and native long-context optimization to achieve breakthrough performance in reasoning and agentic coding.",
         "core_facts_zh": [
-          "【核心事件】AI笔记初创公司 Plaud在企业云端与客户工作区：未经授权的主体访问了部分客户的音频录音、转写文本与AI摘要",
-          "【起因与机理】系统遭受外部安全漏洞或未授权入侵导致数据外泄",
-          "【关键数据与实测】企业向受影响用户提供90天免费会员补偿并排查受影响文件。",
-          "【各方立场与态度】部分客户的音频录音、转写文本及AI摘要遭泄露。"
+          "【核心事件】Arcee AI在美国人工智能技术研发领域：发布Neo-Flash（426B参数）与Neo-Lite（206B参数）两款开源基座模型，采用层循环与极高稀疏度技术",
+          "【起因与机理】探索大模型预训练效率极限，优化超长上下文与智能体编码能力",
+          "【关键数据与实测】Arcee AI推出Neo-Flash（426B）与Neo-Lite（206B）两款第二代开源基座模型。",
+          "【各方立场与态度】针对超长上下文与智能体编码进行专项训练，优化算力成本与推理性能。"
         ],
         "core_facts_en": [
-          "[Core Event] AI note-taking startup Plaud: Unauthorized access to customer audio recordings, transcriptions, and AI summaries",
-          "[Root Cause & Mechanism] Security breach or unauthorized intrusion into user data storage",
-          "[Key Fact Detail] Plaud suffered unauthorized access incident on Dec 15.",
-          "[Industry Impact & Outlook] Company offering 90 days free membership and investigating impacted files."
+          "[Core Event] Arcee AI (US AI R&D sector): Released Neo-Flash (426B) and Neo-Lite (206B) open-weight base models utilizing layer looping and extreme sparsity",
+          "[Root Cause & Mechanism] To push pre-training efficiency limits and enhance native long-context and agentic coding capabilities",
+          "[Key Metrics] Arcee AI launched Neo-Flash (426B) and Neo-Lite (206B) open-weight base models.",
+          "[Key Position & Outlook] Targeted native long-context and agentic coding to optimize compute cost and inference performance."
         ],
-        "industry_impact_zh": "消费级AI硬件与云端转写服务在处理高度隐私的音频资产时，正在面临严峻的合规与信任大考。供应链与终端厂商若无法建立端到端的数据隔离及严格访问审计，隐私漏洞将直接引发灾难性的用户流失与法律诉讼。",
-        "industry_impact_en": "Consumer AI hardware and transcription services face severe trust and compliance tests when handling highly private audio assets. Failure to enforce end-to-end data isolation and strict access auditing will inevitably trigger catastrophic churn and legal liabilities."
+        "industry_impact_zh": "层循环架构与超高专家稀疏度的结合，反映出业界正通过算法创新在有限算力下压榨模型深度与参数效率。这种设计在降低激活参数的同时大幅提升推理吞吐，标志着开源大模型正加速向高效率、原生超长上下文的实用化阶段演进。",
+        "industry_impact_en": "The combination of layer looping and extreme expert sparsity demonstrates how algorithmic innovation is being used to maximize depth and parameter efficiency under compute constraints. This design reduces active parameters while boosting throughput, signaling that open-weight models are accelerating toward highly efficient, native long-context commercial readiness."
       },
       "headlines": [
+        {
+          "id": "64df664ca9cff7e0",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "Arcee AI发布Neo系列开源基座模型",
+          "title_en": "US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens",
+          "source": "Arcee AI",
+          "author": "Arcee AI",
+          "cover_image": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
+          "image_url": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
+          "published_at": "2027-01-01T20:45:45+00:00",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+          "event_summary_zh": "Arcee AI发布Neo-Flash与Neo-Lite两款开源基座模型，引入层循环架构与极高专家稀疏度",
+          "event_summary_en": "US-based Arcee AI released its second-generation open-weight base models, Neo-Flash-Base (426B parameters with layer looping) and Neo-Lite-Base (206B parameters trained on 65T tokens). Both models leverage extreme expert sparsity (144x and 128x respectively) and native long-context optimization to achieve breakthrough performance in reasoning and agentic coding.",
+          "core_facts_zh": [
+            "【核心事件】Arcee AI在美国人工智能技术研发领域：发布Neo-Flash（426B参数）与Neo-Lite（206B参数）两款开源基座模型，采用层循环与极高稀疏度技术",
+            "【起因与机理】探索大模型预训练效率极限，优化超长上下文与智能体编码能力",
+            "【关键数据与实测】Arcee AI推出Neo-Flash（426B）与Neo-Lite（206B）两款第二代开源基座模型。",
+            "【各方立场与态度】针对超长上下文与智能体编码进行专项训练，优化算力成本与推理性能。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Arcee AI (US AI R&D sector): Released Neo-Flash (426B) and Neo-Lite (206B) open-weight base models utilizing layer looping and extreme sparsity",
+            "[Root Cause & Mechanism] To push pre-training efficiency limits and enhance native long-context and agentic coding capabilities",
+            "[Key Metrics] Arcee AI launched Neo-Flash (426B) and Neo-Lite (206B) open-weight base models.",
+            "[Key Position & Outlook] Targeted native long-context and agentic coding to optimize compute cost and inference performance."
+          ],
+          "industry_impact_zh": "层循环架构与超高专家稀疏度的结合，反映出业界正通过算法创新在有限算力下压榨模型深度与参数效率。这种设计在降低激活参数的同时大幅提升推理吞吐，标志着开源大模型正加速向高效率、原生超长上下文的实用化阶段演进。",
+          "industry_impact_en": "The combination of layer looping and extreme expert sparsity demonstrates how algorithmic innovation is being used to maximize depth and parameter efficiency under compute constraints. This design reduces active parameters while boosting throughput, signaling that open-weight models are accelerating toward highly efficient, native long-context commercial readiness."
+        },
         {
           "id": "e62ebd9f8033b1e7",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "大模型厂商在将用户交互数据与第三方安全或营销SDK进行管道集成时，暴露出严重的数据治理盲区。此事件不仅将引发监管机构对其企业级数据安全承诺的实质性质询，也迫使整个生成式AI行业重构对第三方API与供应商管道的合规审计框架。",
           "industry_impact_en": "Large language model vendors exposing user interaction data to third-party security SDKs reveals severe data governance blind spots. This incident will trigger regulatory scrutiny regarding enterprise data security promises and force the generative AI industry to overhaul compliance auditing for third-party vendor pipelines."
-        },
-        {
-          "id": "3807928d8339e4fd",
-          "tag_zh": "⚡ 职场提效",
-          "tag_en": "⚡ Workplace AI",
-          "title_zh": "假日期间AI自动化网络攻击频发",
-          "title_en": "Hackers had a busy holiday season as AI made cyberattacks cheaper and easier to automate",
-          "source": "THE DECODER",
-          "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_683567c5a80e0249.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_683567c5a80e0249.jpg",
-          "published_at": "2027-01-01T17:12:50+00:00",
-          "url": "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/",
-          "event_summary_zh": "多起针对全球企业与政府机构的网络攻击在圣诞与新年假期爆发，凸显AI技术正使网络攻击成本大幅降低且实现高度自动化",
-          "event_summary_en": "Dozens of businesses and government agencies worldwide faced cyberattacks during the Christmas and New Year holidays, highlighting how autonomous AI agents drastically lower the cost and execution barrier of sophisticated cyber threats. In one recorded instance, a master AI agent coordinated 14 sub-agents to scan for administrative privileges on a target site within 33 minutes.",
-          "core_facts_zh": [
-            "【核心事件】全球黑客攻击团伙与受害企业/政府机构在全球数字基础设施与企业网络边界：利用AI代理在假期发起高自动化、低成本的密集网络渗透与提权攻击",
-            "【起因与机理】生成式AI与多代理协同架构大幅提升了网络攻击的吞吐量与效率",
-            "【关键数据与实测】安全观察显示，攻击者越来越多地利用自主AI代理（AI Agents）代替人工进行漏洞探测与提权规划，例如在特定攻击案例中，单个主控AI代理在33分钟内自动指挥14个子代理协同寻找目标网站的最高行政权限，大幅拉低了复杂网络攻击的技术门槛与执行成本。",
-            "【各方立场与态度】多代理协同攻击大幅压低了高级网络威胁的执行时间和成本。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Global cyberattack syndicates and targeted enterprises/agencies: Executing high-throughput, automated cyber infiltration using AI agents over the holidays",
-            "[Root Cause & Mechanism] Generative AI and multi-agent coordination architectures drastically increase attack velocity",
-            "[Key Fact Detail] Global enterprises and agencies hit by cyberattacks over the holidays.",
-            "[Official Stance & Demand] Multi-agent coordination drastically lowers execution time and cost for advanced threats."
-          ],
-          "industry_impact_zh": "AI代理从概念验证走向多端协同攻击，标志着网络攻防战正式进入‘机器对机器’的毫秒级不对称对抗时代。传统基于特征码与人工响应的安全防御体系在面对具备自主规划能力的攻击代理集群时将彻底失效，倒逼企业加速部署零信任与AI驱动的实时免疫架构。",
-          "industry_impact_en": "The evolution of AI agents into coordinated attack swarms marks the entry into a machine-to-machine asymmetrical warfare era. Traditional signature-based security defenses will completely fail against autonomous attack clusters, forcing enterprises to rapidly deploy zero-trust and AI-driven real-time immune systems."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-01 20:17:14 UTC",
+      "updated_at": "2027-01-01 21:16:52 UTC",
       "author": "@wesbos",
       "author_handle": "@wesbos",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +160,7 @@
           "topic_en": "@wesbos",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.74,
+          "value_score": 161.04,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.53,
+          "value_score": 152.83,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg"
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 149.38,
+          "value_score": 148.68,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg"
@@ -272,7 +272,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 142.53,
+          "value_score": 142.34,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138998748147863553/img/EZZUxznSQV8V7jzm.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138998748147863553/img/EZZUxznSQV8V7jzm.jpg"
@@ -288,8 +288,8 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "13.5k",
-            "likes": "288",
+            "views": "14.8k",
+            "likes": "316",
             "comments": "34",
             "retweets": "32",
             "platform": "x",
@@ -309,7 +309,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 138.76,
+          "value_score": 138.07,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139012353052291073/img/Fi2KPtCC4nEOap2t.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2139012353052291073/img/Fi2KPtCC4nEOap2t.jpg"
@@ -339,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-01 20:17:14 UTC",
+      "updated_at": "2027-01-01 21:16:52 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
