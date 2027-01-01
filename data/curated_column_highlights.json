@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-01 21:16:48 UTC",
+  "generated_at": "2027-01-01 22:18:57 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-01 21:16:48 UTC",
+      "updated_at": "2027-01-01 22:18:57 UTC",
       "headline_item": {
-        "id": "64df664ca9cff7e0",
+        "id": "51777a6b118c9520",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Arcee AI发布Neo系列开源基座模型",
-        "title_en": "US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens",
-        "source": "Arcee AI",
-        "author": "Arcee AI",
-        "cover_image": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
-        "image_url": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
-        "published_at": "2027-01-01T20:45:45+00:00",
-        "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
-        "event_summary_zh": "Arcee AI发布Neo-Flash与Neo-Lite两款开源基座模型，引入层循环架构与极高专家稀疏度",
-        "event_summary_en": "US-based Arcee AI released its second-generation open-weight base models, Neo-Flash-Base (426B parameters with layer looping) and Neo-Lite-Base (206B parameters trained on 65T tokens). Both models leverage extreme expert sparsity (144x and 128x respectively) and native long-context optimization to achieve breakthrough performance in reasoning and agentic coding.",
+        "title_zh": "语音AI厂商Plaud遭遇数据泄露",
+        "title_en": "Plaud says a hacker may have accessed your private recordings and conversations",
+        "source": "The Verge",
+        "author": "Sean Hollister",
+        "cover_image": "https://ainewsradar.xyz/images/verge_2d96de29792ee548.png",
+        "image_url": "https://ainewsradar.xyz/images/verge_2d96de29792ee548.png",
+        "published_at": "2027-01-01T21:08:31+00:00",
+        "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+        "event_summary_zh": "AI语音记录仪厂商Plaud披露发生网络安全事件，部分客户的录音、转写及AI摘要遭到黑客非法访问",
+        "event_summary_en": "AI voice hardware maker Plaud detected a cybersecurity incident on December 15th, where unauthorized actors accessed a subset of customer recordings, transcriptions, and AI summaries. The company declined to disclose the exact number of affected users, stating that it has shut down the unauthorized access, notified law enforcement, and engaged independent cybersecurity experts.",
         "core_facts_zh": [
-          "【核心事件】Arcee AI在美国人工智能技术研发领域：发布Neo-Flash（426B参数）与Neo-Lite（206B参数）两款开源基座模型，采用层循环与极高稀疏度技术",
-          "【起因与机理】探索大模型预训练效率极限，优化超长上下文与智能体编码能力",
-          "【关键数据与实测】Arcee AI推出Neo-Flash（426B）与Neo-Lite（206B）两款第二代开源基座模型。",
-          "【各方立场与态度】针对超长上下文与智能体编码进行专项训练，优化算力成本与推理性能。"
+          "【核心事件】Plaud（AI语音录音设备及服务提供商）在企业云端与客户端数据管理系统：发生数据泄露事件，黑客非法获取了部分客户的录音、转写和AI摘要文件",
+          "【起因与机理】网络安全防护漏洞与云端数据访问权限遭未授权渗透",
+          "【核心事实细节】Plaud遭遇网络安全事件，部分客户录音与AI摘要遭黑客非法访问。",
+          "【各方立场与态度】事件暴露出消费级AI语音设备在云端数据存储与隐私保护方面的重大合规隐患。"
         ],
         "core_facts_en": [
-          "[Core Event] Arcee AI (US AI R&D sector): Released Neo-Flash (426B) and Neo-Lite (206B) open-weight base models utilizing layer looping and extreme sparsity",
-          "[Root Cause & Mechanism] To push pre-training efficiency limits and enhance native long-context and agentic coding capabilities",
-          "[Key Metrics] Arcee AI launched Neo-Flash (426B) and Neo-Lite (206B) open-weight base models.",
-          "[Key Position & Outlook] Targeted native long-context and agentic coding to optimize compute cost and inference performance."
+          "[Core Event] Plaud (AI voice recorder and software provider): Experienced a data breach where unauthorized actors accessed customer audio recordings, transcripts, and AI summaries",
+          "[Root Cause & Mechanism] Vulnerability in cloud security and unauthorized access to customer data subset",
+          "[Regulatory & Investigation Focus] Plaud suffered a cybersecurity breach compromising customer audio files and AI summaries.",
+          "[Key Position & Outlook] The breach exposes severe compliance and privacy vulnerabilities in cloud-backed consumer AI hardware."
         ],
-        "industry_impact_zh": "层循环架构与超高专家稀疏度的结合，反映出业界正通过算法创新在有限算力下压榨模型深度与参数效率。这种设计在降低激活参数的同时大幅提升推理吞吐，标志着开源大模型正加速向高效率、原生超长上下文的实用化阶段演进。",
-        "industry_impact_en": "The combination of layer looping and extreme expert sparsity demonstrates how algorithmic innovation is being used to maximize depth and parameter efficiency under compute constraints. This design reduces active parameters while boosting throughput, signaling that open-weight models are accelerating toward highly efficient, native long-context commercial readiness."
+        "industry_impact_zh": "伴随AI硬件向全天候常态化录音与端云协同演进，隐私数据的高度集中正将硬件厂商推向合规与安全风暴眼。此次事件凸显了消费级AI终端在数据全生命周期加密和零信任架构上的严重短板，未来针对智能硬件的隐私监管与集体诉讼风险将急剧攀升。",
+        "industry_impact_en": "The integration of continuous ambient recording and cloud-based AI processing concentrates high-value private data, exposing hardware makers to severe compliance and security vulnerabilities. This incident highlights the critical lack of zero-trust architecture and end-to-end encryption in consumer AI gadgets, foreshadowing heightened regulatory scrutiny and legal liabilities."
       },
       "headlines": [
+        {
+          "id": "51777a6b118c9520",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "语音AI厂商Plaud遭遇数据泄露",
+          "title_en": "Plaud says a hacker may have accessed your private recordings and conversations",
+          "source": "The Verge",
+          "author": "Sean Hollister",
+          "cover_image": "https://ainewsradar.xyz/images/verge_2d96de29792ee548.png",
+          "image_url": "https://ainewsradar.xyz/images/verge_2d96de29792ee548.png",
+          "published_at": "2027-01-01T21:08:31+00:00",
+          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+          "event_summary_zh": "AI语音记录仪厂商Plaud披露发生网络安全事件，部分客户的录音、转写及AI摘要遭到黑客非法访问",
+          "event_summary_en": "AI voice hardware maker Plaud detected a cybersecurity incident on December 15th, where unauthorized actors accessed a subset of customer recordings, transcriptions, and AI summaries. The company declined to disclose the exact number of affected users, stating that it has shut down the unauthorized access, notified law enforcement, and engaged independent cybersecurity experts.",
+          "core_facts_zh": [
+            "【核心事件】Plaud（AI语音录音设备及服务提供商）在企业云端与客户端数据管理系统：发生数据泄露事件，黑客非法获取了部分客户的录音、转写和AI摘要文件",
+            "【起因与机理】网络安全防护漏洞与云端数据访问权限遭未授权渗透",
+            "【核心事实细节】Plaud遭遇网络安全事件，部分客户录音与AI摘要遭黑客非法访问。",
+            "【各方立场与态度】事件暴露出消费级AI语音设备在云端数据存储与隐私保护方面的重大合规隐患。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Plaud (AI voice recorder and software provider): Experienced a data breach where unauthorized actors accessed customer audio recordings, transcripts, and AI summaries",
+            "[Root Cause & Mechanism] Vulnerability in cloud security and unauthorized access to customer data subset",
+            "[Regulatory & Investigation Focus] Plaud suffered a cybersecurity breach compromising customer audio files and AI summaries.",
+            "[Key Position & Outlook] The breach exposes severe compliance and privacy vulnerabilities in cloud-backed consumer AI hardware."
+          ],
+          "industry_impact_zh": "伴随AI硬件向全天候常态化录音与端云协同演进，隐私数据的高度集中正将硬件厂商推向合规与安全风暴眼。此次事件凸显了消费级AI终端在数据全生命周期加密和零信任架构上的严重短板，未来针对智能硬件的隐私监管与集体诉讼风险将急剧攀升。",
+          "industry_impact_en": "The integration of continuous ambient recording and cloud-based AI processing concentrates high-value private data, exposing hardware makers to severe compliance and security vulnerabilities. This incident highlights the critical lack of zero-trust architecture and end-to-end encryption in consumer AI gadgets, foreshadowing heightened regulatory scrutiny and legal liabilities."
+        },
         {
           "id": "64df664ca9cff7e0",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "消费级AI硬件与云端转写服务在处理高度隐私的音频资产时，正在面临严峻的合规与信任大考。供应链与终端厂商若无法建立端到端的数据隔离及严格访问审计，隐私漏洞将直接引发灾难性的用户流失与法律诉讼。",
           "industry_impact_en": "Consumer AI hardware and transcription services face severe trust and compliance tests when handling highly private audio assets. Failure to enforce end-to-end data isolation and strict access auditing will inevitably trigger catastrophic churn and legal liabilities."
-        },
-        {
-          "id": "df72ea69b7ba9d04",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic承认误传用户数据至第三方",
-          "title_en": "Chat titles and location data erroneously shared with our fraud prevention provider",
-          "source": "Anthropic",
-          "author": "Claude Support",
-          "cover_image": "https://ainewsradar.xyz/images/anthropic_d9253488dd2a3e3a.jpg",
-          "image_url": "https://ainewsradar.xyz/images/anthropic_d9253488dd2a3e3a.jpg",
-          "published_at": "2027-01-01T17:35:01+00:00",
-          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
-          "event_summary_zh": "Anthropic承认在长达两年多的时间里，无意间将Claude用户的聊天标题、网页地址及部分定位数据共享给了反欺诈供应商Sift",
-          "event_summary_en": "Anthropic admitted that it unintentionally transmitted Claude chat titles, webpage addresses, and limited mobile location data to third-party fraud prevention vendor Sift from June 2024 to December 2026. Anthropic stated that Sift did not use the data for model training, and both companies are working to delete the data, while CTO Rahul Patil announced a comprehensive privacy audit.",
-          "core_facts_zh": [
-            "【核心事件】人工智能企业 Anthropic 及其首席技术官 Rahul Patil：无意间将用户聊天标题、网页地址与定位数据传输给第三方防欺诈供应商",
-            "【起因与机理】内部反欺诈系统数据流转配置出现疏漏与违规过度采集",
-            "【核心事实细节】Anthropic无意间将Claude聊天标题及位置数据传输给第三方Sift长达两年。",
-            "【各方立场与态度】CTO宣布将发布隐私新规并全面排查供应商数据流转合规性。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI company Anthropic and CTO Rahul Patil: Unintentionally shared chat titles, page addresses, and location data with a third-party vendor",
-            "[Root Cause & Mechanism] Internal system configuration oversight and over-collection of telemetry data",
-            "[Key Fact Detail] Anthropic unintentionally shared Claude chat titles and location data with Sift for over two years.",
-            "[Key Position & Outlook] CTO announced new privacy principles and comprehensive vendor pipeline audits."
-          ],
-          "industry_impact_zh": "大模型厂商在将用户交互数据与第三方安全或营销SDK进行管道集成时，暴露出严重的数据治理盲区。此事件不仅将引发监管机构对其企业级数据安全承诺的实质性质询，也迫使整个生成式AI行业重构对第三方API与供应商管道的合规审计框架。",
-          "industry_impact_en": "Large language model vendors exposing user interaction data to third-party security SDKs reveals severe data governance blind spots. This incident will trigger regulatory scrutiny regarding enterprise data security promises and force the generative AI industry to overhaul compliance auditing for third-party vendor pipelines."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-01 21:16:52 UTC",
+      "updated_at": "2027-01-01 22:19:02 UTC",
       "author": "@wesbos",
       "author_handle": "@wesbos",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +160,7 @@
           "topic_en": "@wesbos",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.04,
+          "value_score": 160.31,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.83,
+          "value_score": 152.11,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg"
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.68,
+          "value_score": 147.96,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg"
@@ -262,6 +262,43 @@
           "url": "https://x.com/harshdeeprapal/status/2138915708495077430"
         },
         {
+          "id": "viral_b1807615afc6f482",
+          "name": "TheAngryPit",
+          "handle": "@TheAngryPit",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/2038640668449361920/xatWbFuZ_200x200.jpg",
+          "topic_zh": "智能体实战",
+          "topic_en": "Agentic Workflows",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 143.06,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138827916385398784/img/jrykT3OD4F0csK79.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/amplify_video_thumb/2138827916385398784/img/jrykT3OD4F0csK79.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2138827916385398784/vid/avc1/1280x720/35E_BCv9aGV1r6Zu.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "你教一位人工智能代理你喜欢如何工作。\n\n然后你再打开一个。\n并重新教一遍。\n我们厌倦了这样做。\n\n来认识一下 TheHiveComb，这是一个为您的 AI 代理提供的共享本地技能库。\n\n血腥的贝塔。 @openclaw @OpenAIDevs @NousResearch @ClaudeDevs 但适用于任何其他\nhttps://github.com/TheAngryPit/TheHiveComb",
+          "quote_en": "You teach one AI agent how you like to work.\n\nThen you open another one.\nAnd teach it all over again.\nWe got tired of doing that.\n\nMeet TheHiveComb, a shared local skill library for your AI agents.\n\nThe Bloody Beta. @openclaw @OpenAIDevs @NousResearch @ClaudeDevs but works on any other\nhttps://github.com/TheAngryPit/TheHiveComb",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "33.5k",
+            "likes": "2.4k",
+            "comments": "32",
+            "retweets": "45",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2027-01-01T02:41:42+00:00",
+          "url": "https://x.com/TheAngryPit/status/2138827977920028680"
+        },
+        {
           "id": "2de9db68fb27dbeb",
           "name": "vLLM Project",
           "handle": "@vllm_project",
@@ -272,7 +309,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 142.34,
+          "value_score": 142.23,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138998748147863553/img/EZZUxznSQV8V7jzm.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138998748147863553/img/EZZUxznSQV8V7jzm.jpg"
@@ -288,58 +325,21 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "14.8k",
-            "likes": "316",
-            "comments": "34",
-            "retweets": "32",
+            "views": "16.5k",
+            "likes": "341",
+            "comments": "38",
+            "retweets": "38",
             "platform": "x",
             "verified": true
           },
           "published_at": "2027-01-01T14:01:02+00:00",
           "url": "https://x.com/vllm_project/status/2138998941517853176"
-        },
-        {
-          "id": "viral_43654b8571380482",
-          "name": "ai_for_success",
-          "handle": "@ai_for_success",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1687401026805256192/uQ1o2wVQ_200x200.jpg",
-          "topic_zh": "算力与规模化",
-          "topic_en": "Scaling & Compute",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 138.07,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2139012353052291073/img/Fi2KPtCC4nEOap2t.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2139012353052291073/img/Fi2KPtCC4nEOap2t.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2139012353052291073/vid/avc1/1920x1080/WjWGTMyu6g4_e29G.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
-          "quote_zh": "我和妻子终于完成了《最后的曙光》，这是我们几天前开始制作的 3D 动作冒险皮划艇游戏。\n\n第二章来了！它完全使用 Perplexity 计算机、OpenAI Astra 6.3 和 Magnific MCP 构建。",
-          "quote_en": "My wife and I finally completed Last Light, the 3D action-adventure kayak game we started building just a few days ago.\n\nChapter 2 is here! It's fully built using Perplexity Computer, OpenAI Astra 6.3, and Magnific MCP.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "43.5k",
-            "likes": "4.6k",
-            "comments": "69",
-            "retweets": "158",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2027-01-01T14:58:59+00:00",
-          "url": "https://x.com/ai_for_success/status/2139013521958690997"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-01 21:16:52 UTC",
+      "updated_at": "2027-01-01 22:19:02 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
