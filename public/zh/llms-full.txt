@@ -1,12 +1,87 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2027-01-01 17:17:39Z
+生成时间: 2027-01-01 18:22:19Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
 
 ## 第一部分：突发 AI 快讯与结构化事实研判
+
+### AI笔记厂商Plaud遭黑客攻击
+- 落地页链接: https://ainewsradar.xyz/zh/news/e62ebd9f8033b1e7
+- 原始信源: Engadget (https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/)
+- 核心摘要: AI笔记初创公司Plaud于12月15日遭遇数据泄露，未经授权的主体访问了部分客户的录音、转写文本与AI摘要
+- 核验事实清单:
+  * 【核心事件】AI笔记初创公司 Plaud在企业云端与客户工作区：未经授权的主体访问了部分客户的音频录音、转写文本与AI摘要
+  * 【起因与机理】系统遭受外部安全漏洞或未授权入侵导致数据外泄
+  * 【关键数据与实测】企业向受影响用户提供90天免费会员补偿并排查受影响文件。
+  * 【各方立场与态度】部分客户的音频录音、转写文本及AI摘要遭泄露。
+- 独家研判与技术透视: {'briefing_zh': 'AI笔记初创公司Plaud于2025年12月15日发现并证实了一起数据安全事件，遭到未经授权的主体非法访问部分客户的录音文件、语音转写文本与AI生成摘要。Plaud表示正在通过电子邮件向受影响的个人及团队工作区用户发出通知，同时承诺为受影响用户免费提供90天会员期作为补偿，目前正协同安全团队评估具体泄露的文件范围。', 'briefing_en': 'AI note-taking startup Plaud discovered a data breach on December 15, where an unauthorized actor accessed customer recordings, transcriptions, and AI summaries. Plaud is notifying affected users via email and offering 90 days of free membership as goodwill while investigating the scope of the compromised data.', 'elements_zh': {'who': 'AI笔记初创公司 Plaud', 'where': '企业云端与客户工作区', 'what': '未经授权的主体访问了部分客户的音频录音、转写文本与AI摘要', 'why': '系统遭受外部安全漏洞或未授权入侵导致数据外泄'}, 'elements_en': {'who': 'AI note-taking startup Plaud', 'where': 'Cloud workspaces and customer storage', 'what': 'Unauthorized access to customer audio recordings, transcriptions, and AI summaries', 'why': 'Security breach or unauthorized intrusion into user data storage'}, 'insight_zh': '消费级AI硬件与云端转写服务在处理高度隐私的音频资产时，正在面临严峻的合规与信任大考。供应链与终端厂商若无法建立端到端的数据隔离及严格访问审计，隐私漏洞将直接引发灾难性的用户流失与法律诉讼。', 'insight_en': 'Consumer AI hardware and transcription services face severe trust and compliance tests when handling highly private audio assets. Failure to enforce end-to-end data isolation and strict access auditing will inevitably trigger catastrophic churn and legal liabilities.', 'key_points_zh': ['Plaud于12月15日遭遇未授权访问事件', '部分客户的音频录音、转写文本及AI摘要遭泄露', '企业向受影响用户提供90天免费会员补偿并排查受影响文件'], 'key_points_en': ['Plaud suffered unauthorized access incident on Dec 15', 'Customer audio recordings, transcriptions, and summaries compromised', 'Company offering 90 days free membership and investigating impacted files']}
+- 深度报道全文精录:
+  > The AI notetaking company said it is notifying affected customers by email.
+  > Plaud users who were affected by the incident have been notified by email, according to the company. "The information affected varies by individual," the company wrote in its notice. "To date, we have no evidence that the affected data has been misused in any way." Plaud hasn't yet provided customers with information on the specific files of theirs that were accessed but says it is "working to determine what file-specific information we can provide securely."
+  > For affected personal and team workspaces, Plaud says it is giving those users 90 days of membership for free "as a gesture of goodwill." Users can find more information about the breach here. Plaud says it will update the page as it learns more about the incident.
+
+### Anthropic承认误传用户数据至第三方
+- 落地页链接: https://ainewsradar.xyz/zh/news/df72ea69b7ba9d04
+- 原始信源: Anthropic (https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider)
+- 核心摘要: Anthropic承认在长达两年多的时间里，无意间将Claude用户的聊天标题、网页地址及部分定位数据共享给了反欺诈供应商Sift
+- 核验事实清单:
+  * 【核心事件】人工智能企业 Anthropic 及其首席技术官 Rahul Patil：无意间将用户聊天标题、网页地址与定位数据传输给第三方防欺诈供应商
+  * 【起因与机理】内部反欺诈系统数据流转配置出现疏漏与违规过度采集
+  * 【核心事实细节】Anthropic无意间将Claude聊天标题及位置数据传输给第三方Sift长达两年。
+  * 【各方立场与态度】CTO宣布将发布隐私新规并全面排查供应商数据流转合规性。
+- 独家研判与技术透视: {'briefing_zh': '人工智能企业Anthropic公开承认，由于系统配置失误，在2024年6月至2026年12月期间，无意间将Claude网页版与桌面端用户的聊天项目标题、包含预填提示词的网页地址以及部分移动端设备的定位数据，传输给第三方反欺诈服务商Sift。Anthropic表示Sift并未将这些数据用于模型训练，目前双方正协同彻底从Sift系统中删除相关敏感数据，公司首席技术官Rahul Patil宣布将全面审计供应商数据合规实践并发布全新隐私准则。', 'briefing_en': 'Anthropic admitted that it unintentionally transmitted Claude chat titles, webpage addresses, and limited mobile location data to third-party fraud prevention vendor Sift from June 2024 to December 2026. Anthropic stated that Sift did not use the data for model training, and both companies are working to delete the data, while CTO Rahul Patil announced a comprehensive privacy audit.', 'elements_zh': {'who': '人工智能企业 Anthropic 及其首席技术官 Rahul Patil', 'where': 'Claude 网页版、桌面端及第三方反欺诈平台 Sift', 'what': '无意间将用户聊天标题、网页地址与定位数据传输给第三方防欺诈供应商', 'why': '内部反欺诈系统数据流转配置出现疏漏与违规过度采集'}, 'elements_en': {'who': 'AI company Anthropic and CTO Rahul Patil', 'where': 'Claude web/desktop apps and Sift fraud prevention platform', 'what': 'Unintentionally shared chat titles, page addresses, and location data with a third-party vendor', 'why': 'Internal system configuration oversight and over-collection of telemetry data'}, 'insight_zh': '大模型厂商在将用户交互数据与第三方安全或营销SDK进行管道集成时，暴露出严重的数据治理盲区。此事件不仅将引发监管机构对其企业级数据安全承诺的实质性质询，也迫使整个生成式AI行业重构对第三方API与供应商管道的合规审计框架。', 'insight_en': 'Large language model vendors exposing user interaction data to third-party security SDKs reveals severe data governance blind spots. This incident will trigger regulatory scrutiny regarding enterprise data security promises and force the generative AI industry to overhaul compliance auditing for third-party vendor pipelines.', 'key_points_zh': ['Anthropic无意间将Claude聊天标题及位置数据传输给第三方Sift长达两年', '波及网页端及桌面端多项服务，官方确认正在联合清理数据', 'CTO宣布将发布隐私新规并全面排查供应商数据流转合规性'], 'key_points_en': ['Anthropic unintentionally shared Claude chat titles and location data with Sift for over two years', 'Affected multiple web and desktop surfaces, with joint data deletion underway', 'CTO announced new privacy principles and comprehensive vendor pipeline audits']}
+- 深度报道全文精录:
+  > We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud. In some limited cases we also shared mobile location data. Sift doesn't need all this data, and we shouldn't have sent it. We're fixing the issue for all users, and Sift is working with us to promptly delete the relevant data from their systems.
+  > #### What was shared with Sift included:
+  > • Chat titles. In most cases these are short summaries automatically generated by Claude, but they can also quote prompts word-for-word, and be edited by users directly. Sift has assured us it does not use this title data to train its models. Full conversations were not shared. Titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal (CLI), Claude Desktop in third-party (3P) mode, or Claude for Government. Affected surfaces are:Claude on the web and Claude Desktop, all plans: June 2024 to December 2026Claude Code on the web: January to May 2026Claude Code on Claude Desktop: January to December 2026Claude Duet on the web and in Claude Desktop: September to December 2026
+  > • Claude on the web and Claude Desktop, all plans: June 2024 to December 2026
+  > • Claude Code on the web: January to May 2026
+  > • Claude Code on Claude Desktop: January to December 2026
+  > • Claude Duet on the web and in Claude Desktop: September to December 2026
+  > • Page addresses. If you opened Claude from a link with a pre-filled prompt, the address may have included that prompt. On Claude Console, page addresses may have included search text, usage filters, or the start of a prompt from a shared Playground link. API requests and responses were not shared.
+  > • Location, in limited cases. If a user had given the Claude mobile app location access, Sift may have collected your device's location on apps released between September 2025 and July 2026.
+  > Chat titles. In most cases these are short summaries automatically generated by Claude, but they can also quote prompts word-for-word, and be edited by users directly. Sift has assured us it does not use this title data to train its models. Full conversations were not shared. Titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal (CLI), Claude Desktop in third-party (3P) mode, or Claude for Government. Affected surfaces are:
+  > • Claude on the web and Claude Desktop, all plans: June 2024 to December 2026
+  > • Claude Code on the web: January to May 2026
+  > • Claude Code on Claude Desktop: January to December 2026
+  > • Claude Duet on the web and in Claude Desktop: September to December 2026
+  > Claude on the web and Claude Desktop, all plans: June 2024 to December 2026
+  > Claude Code on the web: J...
+
+### 假日期间AI自动化网络攻击频发
+- 落地页链接: https://ainewsradar.xyz/zh/news/3807928d8339e4fd
+- 原始信源: THE DECODER (https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/)
+- 核心摘要: 多起针对全球企业与政府机构的网络攻击在圣诞与新年假期爆发，凸显AI技术正使网络攻击成本大幅降低且实现高度自动化
+- 核验事实清单:
+  * 【核心事件】全球黑客攻击团伙与受害企业/政府机构在全球数字基础设施与企业网络边界：利用AI代理在假期发起高自动化、低成本的密集网络渗透与提权攻击
+  * 【起因与机理】生成式AI与多代理协同架构大幅提升了网络攻击的吞吐量与效率
+  * 【关键数据与实测】安全观察显示，攻击者越来越多地利用自主AI代理（AI Agents）代替人工进行漏洞探测与提权规划，例如在特定攻击案例中，单个主控AI代理在33分钟内自动指挥14个子代理协同寻找目标网站的最高行政权限，大幅拉低了复杂网络攻击的技术门槛与执行成本。
+  * 【各方立场与态度】多代理协同攻击大幅压低了高级网络威胁的执行时间和成本。
+- 独家研判与技术透视: {'briefing_zh': '在刚过去的圣诞与新年假期期间，全球数十家企业和政府机构遭遇密集网络攻击。安全观察显示，攻击者越来越多地利用自主AI代理（AI Agents）代替人工进行漏洞探测与提权规划，例如在特定攻击案例中，单个主控AI代理在33分钟内自动指挥14个子代理协同寻找目标网站的最高行政权限，大幅拉低了复杂网络攻击的技术门槛与执行成本。', 'briefing_en': 'Dozens of businesses and government agencies worldwide faced cyberattacks during the Christmas and New Year holidays, highlighting how autonomous AI agents drastically lower the cost and execution barrier of sophisticated cyber threats. In one recorded instance, a master AI agent coordinated 14 sub-agents to scan for administrative privileges on a target site within 33 minutes.', 'elements_zh': {'who': '全球黑客攻击团伙与受害企业/政府机构', 'where': '全球数字基础设施与企业网络边界', 'what': '利用AI代理在假期发起高自动化、低成本的密集网络渗透与提权攻击', 'why': '生成式AI与多代理协同架构大幅提升了网络攻击的吞吐量与效率'}, 'elements_en': {'who': 'Global cyberattack syndicates and targeted enterprises/agencies', 'where': 'Global digital infrastructure and corporate network perimeters', 'what': 'Executing high-throughput, automated cyber infiltration using AI agents over the holidays', 'why': 'Generative AI and multi-agent coordination architectures drastically increase attack velocity'}, 'insight_zh': 'AI代理从概念验证走向多端协同攻击，标志着网络攻防战正式进入‘机器对机器’的毫秒级不对称对抗时代。传统基于特征码与人工响应的安全防御体系在面对具备自主规划能力的攻击代理集群时将彻底失效，倒逼企业加速部署零信任与AI驱动的实时免疫架构。', 'insight_en': 'The evolution of AI agents into coordinated attack swarms marks the entry into a machine-to-machine asymmetrical warfare era. Traditional signature-based security defenses will completely fail against autonomous attack clusters, forcing enterprises to rapidly deploy zero-trust and AI-driven real-time immune systems.', 'key_points_zh': ['假期期间全球多起企业及政府机构遭受密集网络攻击', '黑客利用AI代理实现漏洞探测与提权任务的自动化', '多代理协同攻击大幅压低了高级网络威胁的执行时间和成本'], 'key_points_en': ['Global enterprises and agencies hit by cyberattacks over the holidays', 'Hackers leveraged AI agents to automate vulnerability scanning and privilege escalation', 'Multi-agent coordination drastically lowers execution time and cost for advanced threats']}
+- 深度报道全文精录:
+  > Dozens of cyberattacks hit businesses and government agencies around the world over Christmas and New Year's. While AI's role in most of these incidents remains unclear, the holiday wave may offer a glimpse of what's to come.
+  > "Wrap up after two o'clock."The attacker set the goal and the deadline, leaving the planning to AI agents. One agent coordinated 14 others as they looked for ways to gain the highest level of administrative privileges on a website. The chat log recorded 20 messages in 33 minutes; only one was marked as user input.
+
+### Target详解企业级AI代理自治阶梯
+- 落地页链接: https://ainewsradar.xyz/zh/news/d80d413ff7f4ab79
+- 原始信源: The Verge (https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift)
+- 核心摘要: 零售巨头Target技术高管Siobhán Mc Feeney阐述了其Proxima供应链数字孪生系统及代理自治架构（L1-L4）
+- 核验事实清单:
+  * 【核心事件】Target 技术高级副总裁 Siobhán Mc Feeney：披露Proxima供应链数字孪生系统及从L1到L4的代理自治分级治理框架
+  * 【起因与机理】推动企业AI应用从散点试验走向具有严格护栏和评估机制的规模化生产
+  * 【关键数据与实测】Target构建Proxima供应链数字孪生系统，库存流转预测准确率达98%。
+  * 【核心诉求与态度】强调底层架构、数据结构与治理合规比单一基础模型更具长期价值。
+- 独家研判与技术透视: {'briefing_zh': '美国零售巨头Target技术高级副总裁Siobhán Mc Feeney近日披露了企业的AI代理架构与供应链数字孪生实践。Target构建的Proxima数字孪生系统在休斯顿收货中心启用前以98%的准确率预测了库存流转，并通过覆盖63种生鲜食品的模拟测试将货架可用率提升了2.5%。在企业治理方面，Target确立了从L1到L4的代理自治阶梯（目前业界尚未达到L4全端到端自治），所有代理上线前均需通过严格的注册、去重检查与评估认证，强调底层架构与治理 harness 比单一模型更具持久竞争力。', 'briefing_en': "Target SVP of Technology Siobhán Mc Feeney detailed the company's enterprise AI agent architecture and supply chain digital twin practice, Proxima, which simulated inventory flow with 98% accuracy. Target enforces an L1-to-L4 agent autonomy scale with rigorous registration and certification protocols, emphasizing that underlying harness and governance outlast interchangeable foundation models.", 'elements_zh': {'who': 'Target 技术高级副总裁 Siobhán Mc Feeney', 'where': '企业级AI战略应用与零售供应链场景', 'what': '披露Proxima供应链数字孪生系统及从L1到L4的代理自治分级治理框架', 'why': '推动企业AI应用从散点试验走向具有严格护栏和评估机制的规模化生产'}, 'elements_en': {'who': 'Siobhán Mc Feeney, SVP of Technology at Target', 'where': 'Enterprise AI strategy and retail supply chain operations', 'what': 'Unveiled the Proxima supply chain digital twin and an L1-to-L4 agent autonomy governance framework', 'why': 'Transitioning enterprise AI from isolated pilots to scalable production with rigorous guardrails'}, 'insight_zh': '大型传统零售商正在从单纯的‘模型买家’转变为‘组织级AI工程架构师’。Target确立的严格代理注册、分级自治（L1-L4）与前置评估机制，标志着企业级AI落地已度过追求炫技的盲目期，正式迈入以数据契约、风险隔离和操作权界定为核心的精细化治理成熟期。', 'insight_en': "Traditional retail giants are shifting from mere model buyers to organizational AI engineering architects. Target's implementation of rigorous agent registry, graded autonomy (L1-L4), and upfront evaluation marks enterprise AI's transition from flashy pilots to mature governance centered on data contracts and decision rights.", 'key_points_zh': ['Target构建Proxima供应链数字孪生系统，库存流转预测准确率达98%', '确立从L1到L4的AI代理自治阶梯与严格认证机制', '强调底层架构、数据结构与治理合规比单一基础模型更具长期价值'], 'key_points_en': ['Target built Proxima supply chain digital twin with 98% inventory flow accuracy', 'Established an L1-to-L4 agent autonomy scale with strict certification protocols', 'Emphasized that underlying harness and governance outlast interchangeable base models']}
+- 深度报道全文精录:
+  > Anthropic said it “unintentionally” sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that “Sift doesn’t need all this data, and we shouldn’t have sent it,” as reported earlier by Axios and Business Insider. Sift’s website says it collects information about how users interact with a platform.
+  > The admission comes just days after Anthropic removed a “Umber Finch” module from the Claude desktop app that gathered information about users’ devices in the background. As reported by Axios, Anthropic recently removed a tool called “Glistening Summit,” which also appeared to collect device information.
+  > Around the same time, users found that the Claude app sends information to Sift, a company that Anthropic uses to detect fake accounts and fraud.
+  > Anthropic admitted to sending chat, project, and artifact titles from Claude’s web and desktop apps shortly after the discovery, saying that this data sharing impacted users on all plans from June 2024 to December 2026. It affected Claude Code on desktop and Claude Duet on the web and on the desktop app for parts of 2026 as well. The company says that while chat titles are often “short summaries automatically generated by Claude … they can also quote prompts word-for-word.”
+  > Additionally, Claude’s mobile app may have shared location information with Sift between September 2025 and July 2026 if given location access. Anthropic also shared webpage addresses to pre-filled prompts, which may have revealed information about the chat. The company says it’s working with Sift to delete all this information, adding that Sift “assured” Anthropic that it isn’t using the data for training. When reached for more information, Anthropic declined to comment further.
+  > In a post on X, Anthropic chief technology officer Rahul Patil said he’s been “going deep with the team on all the questions around user privacy and our anti-fraud systems,” adding that the company has “found some mistakes.” Patil says Anthropic is going to publish a set of privacy principles, as well as audit its relationship with vendors and its data collection practices.
 
 ### 弗吉尼亚州因网络与AI威胁进入紧急状态
 - 落地页链接: https://ainewsradar.xyz/zh/news/b08e1065ea95a959
@@ -17,6 +92,15 @@
   * 【起因与机理】人工智能加速了网络攻击的速度与规模，州属机构面临系统性网络威胁
   * 【核心事实细节】弗吉尼亚州长签署行政令宣布进入紧急状态。
   * 【各方立场与态度】系本月第五个因AI与网络威胁宣布紧急状态的美国州份。
+- 独家研判与技术透视: {'briefing_zh': '弗吉尼亚州长阿比盖尔·斯潘伯格于周四正式签署行政令，宣布全州进入紧急状态以应对日益加剧的网络安全威胁。该行政令授权州政府迅速调配资源、授权紧急采购，并通过州网络中心集中协调，同时动员国民警卫队支援网络安全防卫行动。弗吉尼亚州成为本月第五个因人工智能驱动或复杂网络攻击而宣布进入紧急状态的美国州份。', 'briefing_en': "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday to address escalating cyber threats and attacks targeting government agencies. The executive order authorizes the rapid deployment of resources, centralizes coordination through the Commonwealth's Cyber Center, and activates National Guard support. Virginia is the fifth U.S. state this month to declare an emergency response directly linked to AI-powered or sophisticated cyber threats.", 'elements_zh': {'who': '弗吉尼亚州长阿比盖尔·斯潘伯格（Abigail Spanberger）', 'where': '美国弗吉尼亚州政府及关键基础设施部门', 'what': '宣布进入紧急状态，动员国民警卫队并授权紧急采购与跨部门协调', 'why': '人工智能加速了网络攻击的速度与规模，州属机构面临系统性网络威胁'}, 'elements_en': {'who': 'Virginia Governor Abigail Spanberger', 'where': 'Virginia state government and critical infrastructure', 'what': 'Declared a state of emergency, activated National Guard support, and authorized emergency procurement', 'why': 'Accelerated speed and scale of cyberattacks driven by artificial intelligence targeting state agencies'}, 'insight_zh': '地方政府密集宣布因AI相关威胁进入紧急状态，标志着网络安全防线正从企业合规层面快速下沉至国家安全与民事应急层面。生成式AI与自动化代理（AI Agents）被恶意利用的门槛正在显著降低，这迫使州一级行政长官必须绕过常规采购壁垒，动用准军事化力量（国民警卫队）来构筑关键基础设施的防御纵深。', 'insight_en': 'The cluster of state-level emergency declarations over AI-driven cyber threats signals a critical shift where cybersecurity defense is elevating from corporate compliance to national and civil emergency operations. As generative AI and autonomous agents lower the barrier for sophisticated attacks, state executives are bypassing bureaucratic procurement barriers to mobilize quasi-military resources like the National Guard for critical infrastructure protection.', 'key_points_zh': ['弗吉尼亚州长签署行政令宣布进入紧急状态', '动员国民警卫队并授权州网络中心集中协调防御资源', '系本月第五个因AI与网络威胁宣布紧急状态的美国州份'], 'key_points_en': ['Virginia Governor signed executive order declaring state of emergency', 'Activated National Guard and centralized coordination via Cyber Center', 'Fifth US state to declare emergency over AI and cyber threats this month'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > Virginia Gov. Abigail Spanberger on Thursday declared a state of emergency over what her office described as “escalating cyber threats” and a wave of cyberattacks targeting government agencies. “Virginians depend on government systems every day for critical services, public safety, and vital information,” Spanberger said in a statement accompanying the announcement.
+  > “The cyber threats facing our Commonwealth are growing in both frequency and sophistication, and we are responding with urgency.” “This declaration ensures Virginia can rapidly deploy resources, coordinate across all levels of government, and strengthen our defenses against bad actors and AI agents working to disrupt essential services,” the first-term Democratic governor added.
+  > Virginia is the fifth state this month to declare a state of emergency in direct response to cyberattacks or AI-related cybersecurity threats. Maryland Gov. Wes Moore declared a state of emergency Dec. 11 over AI-powered cyberattacks, including one targeting the state’s unemployment insurance system.
+  > Missouri Gov. Mike Kehoe followed suit four days later over AI-fueled threats to public and private networks. Kansas Gov.
+  > Laura Kelly on Dec. 21 announced a slightly different measure called a disaster emergency after a cyberattack disrupted the state’s unemployment system. Wyoming Gov. Mark Gordon declared a state of emergency after cyberattacks against state systems.
+  > Spanberger’s announcement said her office took action as “the current cybersecurity landscape shows an accelerating, systemic threat in Virginia, across the nation, and around the world. “The development of artificial intelligence is materially increasing the speed, scale, and optimization of attacks,” Spanberger’s announcement said.
+  > Virginia declared its state of emergency in an executive order that Spanberger signed Thursday. The order says the state agencies that had been targeted in recent cyberattacks included the Virginia Department of Social Services and the Virginia Department of Wildlife Resources. Spanberg’s executive order directs state and local governments to “mobilize all available resources and take appropriate measures to prepare for threats, respond to attacks, and recover from cyber incidents.” The executive order also activates National Guard support for cybersecurity operations, authorizes emergency funding and procurement, and centralizes the coordination of state agency cyber threats through the Commonwealth’s Cyber Center.
 
 ### 哈基姆·杰弗里斯呼吁暂停高级AI模型研发
 - 落地页链接: https://ainewsradar.xyz/zh/news/db53d35eaab36dc9
@@ -27,6 +111,39 @@
   * 【起因与机理】防范前沿AI技术失控风险及对社会结构的潜在冲击
   * 【关键数据与实测】See Also: A $2,400 Social Security Boost。
   * 【行业影响与走向】反映出美国政界对前沿AI失控风险的忧虑加剧。
+- 独家研判与技术透视: {'briefing_zh': '即将上任的美国众议院议长（或众议院民主党领袖）哈基姆·杰弗里斯在接受英国《金融时报》采访时公开表示，鉴于人工智能技术对社会与人类构成的潜在风险，应当对高级AI模型的研发与部署实施暂停。他强调，立法与监管的核心优先级应当是确保美国人民及全人类的安全，而非无限制的技术军备竞赛。', 'briefing_en': 'Incoming US House Speaker Hakeem Jeffries called for a pause on advanced AI models in an interview with the Financial Times, emphasizing that the primary priority must be the safety of the American people and humanity over unchecked technological acceleration.', 'elements_zh': {'who': '美国众议院民主党领袖哈基姆·杰弗里斯（Hakeem Jeffries）', 'where': '接受《金融时报》采访', 'what': '呼吁暂停高级AI模型的推进，优先保障人类与公众安全', 'why': '防范前沿AI技术失控风险及对社会结构的潜在冲击'}, 'elements_en': {'who': 'Hakeem Jeffries, Incoming US House Speaker', 'where': 'Interview with the Financial Times', 'what': 'Called for a pause on advanced AI models, prioritizing public and human safety', 'why': 'To mitigate out-of-control risks of frontier AI and societal disruptions'}, 'insight_zh': '美国国会核心领导层对前沿AI模型公开亮明“暂停”立场，预示着新一届国会在人工智能立法上将转向更具干预性和安全防御色彩的路线。这种政治姿态将对科技巨头的商业化迭代节奏形成强烈的实质性合规掣肘，迫使企业在模型发布前必须通过更为严苛的第三方安全审计。', 'insight_en': 'The public call for a pause on frontier AI models from congressional leadership signals a definitive shift toward interventionist and defensive regulatory frameworks in the upcoming legislative cycle. This political posture will impose substantial compliance friction on the commercial deployment cadence of tech giants, compelling rigorous third-party safety audits before new model releases.', 'key_points_zh': ['国会核心领袖公开呼吁暂停高级AI模型研发', '强调安全监管应当凌驾于商业创新速度之上', '反映出美国政界对前沿AI失控风险的忧虑加剧'], 'key_points_en': ['Congressional leader publicly calls for pause on advanced AI model development', 'Emphasizes safety regulation must supersede commercial innovation speed', 'Reflects escalating political anxiety over out-of-control frontier AI risks'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > Sen. Bernie Sanders is calling for a pause on the development of superintelligent AI, arguing that the technology could advance faster than society can manage its consequences.
+  > His proposal raises questions about who should control AI development, how governments can protect workers and the public, and whether the U.S. should pursue international limits on the technology.
+  > Take Datalign Advisory's quiz and get matched with a vetted fiduciary specific to your financial goals, free!
+  > Sen. Bernie Sanders (I-Vt.) called for a pause in advanced artificial intelligence (AI) development and a U.S.-China treaty to ban superintelligence on Saturday, as a Google DeepMind safety researcher resigned, warning that AI is moving too fast.
+  > Sanders, an independent who caucuses with Democrats, appealed in a Saturday post on X. He urged the incoming Democratic congressional majority to "stand up to the Big Tech oligarchs" and press the Trump administration to negotiate a treaty with China.
+  > The warnings are coming over and over again from the most knowledgeable people in AI.We MUST listen. The new Democratic majority must stand up to the Big Tech oligarchs, pause advanced AI and force the administration to negotiate a treaty with China to ban superintelligence.
+  > Want rental income without the 2 a.m. calls about broken pipes? Here's how to invest in real estate without becoming a landlord
+  > A single bad hire can set a startup back years. Here are the 5 hires founders most often misjudge — and why
+  > The "new Democratic majority" refers to the incoming House, which takes office in January. Incoming Democratic House Speaker Hakeem Jeffries endorsed mandatory independent safety testing for advanced AI models on Wednesday.
+  > Sanders' comments came as Neel Nanda, who led interpretability research at Google DeepMind for three years, announced his departure from the company. DeepMind is a unit of Alphabet Inc.. Interpretability research focuses on understanding how AI models work internally.
+  > Nanda announced his departure in an X thread, writing that "AI is going too fast." He argued that the industry must urgently slow AI development and accelerate safety research, adding that his focus is now on buying more time.
+  > I resigned from Google today. I ran the interpretability team for 3 years. I don't think the field is on track to solve AI safety or interpretability in time. AI is going too fast. We urgently need to slow AI development and speed up safety. I'm shifting focus to buying us time
+  > In a subsequent post, Nanda said he was joining METR, an independent organization that evaluates advanced AI systems, to help assess how well they are aligned with human intentions. He also urged governments to act, warning that policymaking moves much more slowly than AI development.
+  > I'm jo...
+
+### 硅谷对人工智能的痴迷看起来很像宗教（2024）
+- 落地页链接: https://ainewsradar.xyz/zh/news/6eccd2c2bd5bc1ef
+- 原始信源: Mit (https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/)
+- 核心摘要: 二十年前，当我正在学习世俗人文主义神职人员的任命时，我有幸遇到了已故的拉比舍温·瓦恩（Sherwin Wine），他是一位杰出的哲学家，《时代》杂志在 1967 年将他描述为“无神论拉比”。在我接受为无神论者和无神论者社区服务的培训时，他成为我最喜欢的老师和导师
+- 核验事实清单:
+  * 【核心事件】美国证券交易委员会 (SEC)：硅谷对人工智能的痴迷看起来很像宗教（2024）
+  * 【核心事实细节】硅谷对人工智能的痴迷看起来很像宗教（2024）。
+  * 【行业研判】当我接受训练以与无神论者和不可知论者社区类似的方式为无神论者和不可知论者社区服务时，他成为我最喜欢的老师和导师。
+- 独家研判与技术透视: {'briefing_zh': '硅谷对人工智能的痴迷看起来很像宗教（2024）。 二十年前，当我正在学习世俗人文主义神职人员的任命时，我有幸遇到了已故的拉比舍温·瓦恩（Sherwin Wine），他是一位才华横溢的哲学家，《时代》杂志在 1967 年将他描述为“无神论拉比”。当我接受训练以与无神论者和不可知论者社区类似的方式为无神论者和不可知论者社区服务时，他成为我最喜欢的老师和导师。', 'briefing_en': 'While I was studying toward ordination as secular humanist clergy two decades ago, I had the fortune of meeting the late rabbi Sherwin Wine, a brilliant philosopher whom TIME magazine profiled as “the atheist rabbi” in 1967. He became my favorite teacher and mentor as I trained to serve communities of atheists and agnostics in ways that parallel how religious leaders typically minister to their congregations. Sherwin’s go-to line about technology was, “I’ve always said there is no God. I never s', 'elements_zh': {'who': '美国证券交易委员会 (SEC)', 'where': '全球产业与技术前沿一线', 'what': '硅谷对人工智能的痴迷看起来很像宗教（2024）', 'why': ''}, 'elements_en': {'who': 'Industry Leaders', 'where': 'Global AI Frontier', 'what': "Silicon Valley's Obsession with AI Looks a Lot Like Religion (2024)", 'why': ''}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['核心事实：硅谷对人工智能的痴迷看起来很像宗教（2024）'], 'key_points_en': ["Key Development: Silicon Valley's Obsession with AI Looks a Lot Like Religion (2024)"], 'takeaway_zh': '', 'takeaway_en': ''}
+- 深度报道全文精录:
+  > While I was studying toward ordination as secular humanist clergy two decades ago, I had the fortune of meeting the late rabbi Sherwin Wine, a brilliant philosopher whom TIME magazine profiled as “the atheist rabbi” in 1967. He became my favorite teacher and mentor as I trained to serve communities of atheists and agnostics in ways that parallel how religious leaders typically minister to their congregations. Sherwin’s go-to line about technology was, “I’ve always said there is no God. I never said there wouldn’t be one in the future.”
+  > I heard his quip around 2002, and took it as generalized sarcasm about the state of technology and science fiction. Little did I know he’d had a premonition.
+  > Take, for example, Way of the Future, an official AI-worshipping religion created by Anthony Levandowski, a former Google AI engineer who earned hundreds of millions of dollars as a leader in the development of autonomous vehicle technology. Levandowski went as far as filing all the requisite paperwork to register as a church with the IRS, telling the agency that the faith would focus on “the realization, acceptance, and worship of a Godhead based on Artificial Intelligence (AI) developed through computer hardware and software.” In a 2017 interview, Levandowski told Wired that “what is going to be created [as AI] will effectively be a god . . . not a god in the sense that it makes lightning or causes hurricanes. But if there is something a billion times smarter than the smartest human, what else are you going to call it?”
+  > Sentenced in 2020 to 18 months in prison for stealing trade secrets from Google, Levandowski was given a full pardon by Donald Trump on the last night of the Trump administration, at the encouragement of Peter Thiel, among others. He never served any prison time, and though he was forced to file for bankruptcy by a $179 million lawsuit from Google over intellectual property, Uber, which acquired his autonomous vehicle company, Otto, in 2016, paid off most or all these debts and left him with a substantial sum on top of that.
+  > From 2018 to 2021 I tried numerous times to reach Levandowski for comment but never received a response. Perhaps that was related to his pivot back into mainstream tech conversations — a successful pivot, judging by Fortune magazine editor-in-chief Alyson Shontell’s tweet, with a self-aware not-so-humblebrag that her life was so hard because she was off to “gorgeous Aspen” for her publication’s “prestigious Brainstorm conference,” where she would interview “amazing founders” and “get a full life update” from Levandowski. That’s not the treatment one gets from upper-crust commentators while actively hawking the worship of an obscure AI divinity.
+  > In February 2021, Levandowski formally shut his church’s doors and gave its l...
 
 ### River AI推出River-1开源模型，以极致成本挑战大模型训练效率
 - 落地页链接: https://ainewsradar.xyz/zh/news/8dd6219f809c3693
@@ -37,6 +154,13 @@
   * 【起因与机理】探索并验证开源大模型通过极致工程优化降低训练门槛、对抗闭源商业生态的可行性
   * 【关键数据与实测】River AI发布2.66万亿参数（52.8亿激活）的River-1-Base开源模型，支持100万上下文窗口。
   * 【各方立场与态度】标志着极致工程优化与新一代硬件正在大幅削减大模型训练的财务与算力门槛。
+- 独家研判与技术透视: {'briefing_zh': '美国初创公司River AI发布了拥有100万上下文窗口及2.66万亿参数（其中528亿激活）的开源大语言模型River-1-Base。该项目仅由4名研究人员耗时约60天，使用重写至Rust语言的训练软件驱动2,304枚Nvidia GB300芯片，总硬件成本控制在800万美元以内。首席执行官Igor Babuschkin表示，极低成本的高效训练是未来开源模型对抗闭源商业模型的核心路径。', 'briefing_en': 'US-based startup River AI has released River-1-Base, an open-weight model with a 1-million-token context window and 2.66 trillion total parameters (52.8 billion active). Trained from scratch by a four-person team in just a few weeks using 2,304 Nvidia GB300 chips and custom Rust software, the total hardware cost was under $8 million. CEO Igor Babuschkin views fast and inexpensive training as critical for open-source AI to compete with proprietary alternatives.', 'elements_zh': {'who': 'River AI 首席执行官 Igor Babuschkin 及 4 人研发团队', 'where': '美国人工智能初创企业场景', 'what': '发布2.66万亿参数开源模型River-1-Base，实现总硬件成本低于800万美元的高效训练', 'why': '探索并验证开源大模型通过极致工程优化降低训练门槛、对抗闭源商业生态的可行性'}, 'elements_en': {'who': 'River AI CEO Igor Babuschkin and a 4-person research team', 'where': 'US AI startup ecosystem', 'what': 'Released River-1-Base (2.66T parameters) trained with under $8M in hardware costs', 'why': 'To demonstrate that extreme engineering optimization can drastically lower training barriers for open-source AI against proprietary models'}, 'insight_zh': '该项目展现了通过底层算法重构（如采用Rust重写训练栈）与最新一代硬件（Nvidia GB300）的深度协同，能够将万亿参数模型的训练门槛压降至千万美元量级。这种极端降本路径若被行业广泛验证，将彻底打破传统大模型军备竞赛的资金壁垒，加速开源生态对商业闭源架构的替代挤压。', 'insight_en': 'This achievement demonstrates that deep co-design between low-level software rewrites (such as Rust-based training stacks) and next-gen hardware (Nvidia GB300) can compress trillion-parameter training costs into a sub-$8 million bracket. If validated at scale, such extreme cost-efficiency will shatter traditional capital barriers and accelerate open-source encroachment on proprietary moats.', 'key_points_zh': ['River AI发布2.66万亿参数（52.8亿激活）的River-1-Base开源模型，支持100万上下文窗口。', '由4人团队在约60天内完成训练，采用Rust重写训练栈并部署于2,304枚Nvidia GB300芯片，硬件成本低于800万美元。', '标志着极致工程优化与新一代硬件正在大幅削减大模型训练的财务与算力门槛。'], 'key_points_en': ['River AI released River-1-Base with 2.66T total parameters and a 1M token context window.', 'Trained by 4 people in ~60 days using Rust-based software on 2,304 Nvidia GB300 chips for under $8M.', 'Highlights how extreme engineering and next-gen hardware are drastically lowering training barriers.'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > River AI has released River-1-Base, an open-weight language model with a million-token context window and 2.66 trillion parameters, 52.8 billion of them active. The weights are available on Hugging Face.
+  > In a blog post, River AI says its model outperformed every other open model it tested. On previously unseen code, it recorded the lowest loss, measured in bits per byte (BPB). Lower scores mean the model's predictions more closely match the actual text.
+  > Just four people trained the model from scratch, rewriting the training software in Rust for 2,304 Nvidia GB300 chips, according to River AI. CEO Igor Babuschkin said the project began about 60 days before the announcement. "Our model was trained in a few weeks on hardware that costs less than $8 million, and there's still plenty of room to optimize,"Babuschkin wrote on X.
+  > The xAI co-founder and former OpenAI and Google DeepMind researcher sees fast, inexpensive training as key to competing with proprietary models. "It's my belief that over the next few years open AI models will win out for 99% of daily use cases,"he wrote.
+  > River AI is now post-training River-1-Base and starting its next training run with substantially more computing power. The US startup, which focuses on making open-source AI more efficient, raised about $1.1 billion in August 2026.
 
 ### SpaceXSI发布Grok 5基准评测：代码能力大幅跃升
 - 落地页链接: https://ainewsradar.xyz/zh/news/76de4664433f5328
@@ -47,6 +171,18 @@
   * 【起因与机理】持续缩小与OpenAI、Anthropic等顶尖大模型在综合推理与复杂学术任务上的差距
   * 【关键数据与实测】SpaceXSI发布Grok 5公测版，智力指数达60分。
   * 【各方立场与态度】单任务成本大幅下降，显著增强企业级市场竞争力。
+- 独家研判与技术透视: {'briefing_zh': 'SpaceXSI正式推出全新旗舰AI模型Grok 5公测版，在独立基准测试中取得60分的智力指数，较前代Grok 4.7提升25分。该模型在Terminal-Bench 4.1代码测试中解决率达到68%，并在自主办公任务中展现出极低的幻觉率与极高成本效益。', 'briefing_en': 'SpaceXSI has rolled out the beta version of Grok 5, its flagship AI model scoring 60 on the Intelligence Index, marking a 25-point jump over Grok 4.7. The model achieved a 68 percent resolution rate on Terminal-Bench 4.1 for coding tasks while maintaining low hallucination rates and improved cost efficiency.', 'elements_zh': {'who': 'SpaceXSI开发团队与独立评测机构Artificial Analysis', 'where': '企业级AI平台与独立基准测试场景', 'what': '推出Grok 5旗舰AI模型公测版，大幅提升代码编写、工程及知识工作能力', 'why': '持续缩小与OpenAI、Anthropic等顶尖大模型在综合推理与复杂学术任务上的差距'}, 'elements_en': {'who': 'SpaceXSI development team and Artificial Analysis', 'where': 'Enterprise AI platform and independent benchmark evaluation', 'what': 'Launched beta access for Grok 5 with substantial gains in coding and autonomous office workflows', 'why': 'To narrow the performance gap with leading frontier models from OpenAI and Anthropic'}, 'insight_zh': 'Grok 5在代码生成和成本控制上的激进优化表明，AI产业正加速从纯粹的参数规模竞赛转向工程效能与性价比的实用化博弈。尽管其在复杂学术推理上仍有差距，但低幻觉率与高任务吞吐正在重塑企业级软件工程的采购逻辑。', 'insight_en': 'The aggressive optimization of Grok 5 in coding and cost-efficiency indicates that the AI industry is shifting from pure parameter scaling to practical engineering economics. While trailing in complex academic reasoning, its low hallucination rate and high task throughput are reshaping enterprise software procurement logics.', 'key_points_zh': ['SpaceXSI发布Grok 5公测版，智力指数达60分', 'Terminal-Bench 4.1代码任务解决率跃升至68%', '单任务成本大幅下降，显著增强企业级市场竞争力'], 'key_points_en': ['SpaceXSI launched Grok 5 beta with an Intelligence Index of 60', 'Coding task resolution rate surged to 68% on Terminal-Bench 4.1', 'Significantly reduced per-task costs enhancing enterprise competitiveness'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > SpaceXSI is rolling out Grok 5, its new flagship AI model for coding, engineering, and knowledge work. Independent tests show substantial gains over Grok 4.7, though Grok 5 still trails the leading models from OpenAI and Anthropic overall.
+  > Anyone willing to provide feedback can now apply for beta access to Grok 5, the new flagship AI model on SpaceXSI's platform. Enterprise customers should contact their account team directly.
+  > With a 25-point jump over Grok 4.7, Grok 5 scored 60 on the Intelligence Index compiled by independent benchmarking firm Artificial Analysis. That's one point ahead of Gemini 4 Neon and one behind OpenAI's GPT-6.3 Astra. Anthropic's Claude Opus 5.6 leads the field with 65 points.
+  > Grok 5 came out on top in autonomous knowledge work, narrowly edging out Claude Sonnet 5.5 with an Elo rating of 1,822 on AA-Briefcase, according to Artificial Analysis. The benchmark asks AI agents to complete realistic, multistep office assignments such as preparing spreadsheets, presentations, and analyses.
+  > The biggest improvement over Grok 4.7 came in coding. Grok 5 solved 68 percent of the tasks on Terminal-Bench 4.1, up from just 25 percent for its predecessor. The benchmark tests how well AI agents handle practical tasks from the command line, awarding credit only if an agent passes every test associated with a given task. Grok 5 still trails Claude Opus 5.6 (73.7 percent) but has pulled ahead of GPT-6.3 Astra (66.2 percent) and Gemini 4 Neon (65.2 percent).
+  > The gap with its rivals is widest on HLE-Diamond, which tests advanced academic knowledge and multistep reasoning with 1,000 expert-level questions, some of which include images. Grok 5 scored just 60.2 percent, well behind Claude Opus 5.6 (75.9 percent), GPT-6.3 Astra (73.9 percent), and Gemini 4 Neon (71.3 percent).
+  > On a separate measure of reliability, however, Grok 5 ranks among the best. Artificial Analysis recorded a hallucination rate of just 6 percent on AA-Omniscience, one of the lowest in the field.
+  > Like recent generations of models from OpenAI and Anthropic, Grok 5 has reportedly made significant progress in 3D. To demonstrate its coding abilities, SpaceXSI points to the browser game "Grand Detour", which Grok 5 refined over 18 rounds. Separate AI agents reviewed the changes, comparing successive versions in blind tests to decide which changes to keep, the company says.
+  > ### Grok 5 costs up to 89 percent less per task than its predecessor
+  > SpaceXSI is making cost efficiency a central part of its pitch for Grok 5. The standard API rates are $2 per million input tokens and $6 per million output tokens. Reusing cached content costs just $0.20 per million tokens, bringing the discount from 75 to 90 percent, according to Artificial Analysis. During the beta, SpaceXSI is offering...
 
 ### 多州生效前沿AI与社交新规
 - 落地页链接: https://ainewsradar.xyz/zh/news/14dbfe65baba9e38
@@ -57,6 +193,50 @@
   * 【起因与机理】应对AI模型快速迭代带来的心理健康隐患、能耗激增以及深度伪造泛滥等系统性社会风险
   * 【关键技术规格】美多州实施限制儿童算法推送、强制AI深度伪造披露及规范聊天机器人交互的新规。
   * 【行业影响与走向】地方立法的快速推进将直接重塑跨国科技巨头在美国本土的技术部署与合规成本结构。
+- 独家研判与技术透视: {'briefing_zh': '随着多项州级新法于年初正式生效，美国正加速构建跨司法管辖区的AI与社交媒体监管矩阵。加州州长加文·纽森签署法案强化数据中心能耗及水资源透明度并推进OS层年龄验证（DAAA），而纽约州则正式落地地标性的RAISE法案，强制前沿AI模型开发商建立安全框架并向总检察长报告重大安全事件。', 'briefing_en': 'A new wave of state-level tech regulations took effect, establishing stricter rules across the US for AI safety, algorithmic feeds, and data center footprints. California Governor Gavin Newsom enacted mandates for data center environmental transparency and OS-level age-gating, while New York implemented the landmark RAISE Act requiring frontier AI developers to publish safety frameworks and report major incidents to the attorney general.', 'elements_zh': {'who': '加州州长加文·纽森（Gavin Newsom）、纽约州立法机构及前沿AI企业（OpenAI、Anthropic等）', 'where': '美国加利福尼亚州与纽约州等多个司法管辖区', 'what': '实施限制青少年算法推送、强制前沿AI安全事件向总检察长报告、以及对数据中心加征能耗与水资源环保透明度要求的全新法案', 'why': '应对AI模型快速迭代带来的心理健康隐患、能耗激增以及深度伪造泛滥等系统性社会风险'}, 'elements_en': {'who': 'California Governor Gavin Newsom, New York legislature, and frontier AI developers', 'where': 'US state jurisdictions including California and New York', 'what': 'Enacted new legislation restricting algorithmic feeds for minors, mandating AI safety incident reporting to state AGs, and enforcing stricter environmental transparency for data centers', 'why': 'To address rising mental health hazards, escalating data center resource consumption, and the proliferation of undisclosed AI deepfakes'}, 'insight_zh': '地方立法机构正通过碎片化但日益严厉的合规标准倒逼联邦层面的AI立法进程。前沿大模型企业面临的合规成本正在从单一的算法训练端向全生命周期的安全审计、基础设施能耗及终端交付环节深度延伸。', 'insight_en': 'State-level legislative fragmentation is actively pressuring federal lawmakers to establish unified AI frameworks. Frontier model developers now face compounding compliance costs extending from model training and safety auditing all the way to infrastructure power footprints and downstream deployment interfaces.', 'key_points_zh': ['美多州实施限制儿童算法推送、强制AI深度伪造披露及规范聊天机器人交互的新规', '加州要求大型数据中心披露能耗水资源并承担电网升级成本；纽约州落地RAISE法案强制前沿AI商报备安全事件', '地方立法的快速推进将直接重塑跨国科技巨头在美国本土的技术部署与合规成本结构'], 'key_points_en': ['New state laws enacted to restrict algorithmic feeds for minors and mandate AI deepfake disclosures', 'California requires data center environmental transparency while New York enforces mandatory AI safety incident reporting', 'Aggressive state-level legislations are fundamentally reshaping compliance structures for tech giants in the US'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model companies, and restrictions on how AI chatbots can interact with kids. New York’s new social media rules for algorithmic feeds kick in on January 25th, but the rest of those on this list took effect January 1st. The rules change how the internet works in some states — and across the nation, they’ll provide data points for evaluating their effects.
+  > Both of these pieces of legislation amend the California AI Transparency Act, a law that currently mandates large online platforms and generative AI companies operating in the state to provide a tool for detecting AI-generated or altered images, videos, or audio. Now, among other smaller changes, it also prohibits those platforms from even hosting AI content that doesn’t include disclosures (e.g., making Facebook label deepfakes).
+  > Gov. Gavin Newsom signed a package of seven bills meant mainly to address data center impacts. The laws collectively require more transparency from data centers about their energy and water use, force them to bear electricity infrastructure upgrade costs, and require them to meet environmental standards before any “judicial streamlining” could be approved.
+  > California will be age-gating the internet, but in a way that’s different from several other states. The DAAA, endorsed by Google, requires operating system providers like Apple and Google to require users to enter their age in their accounts, and send a signal to apps about the age range of those users to determine what age-appropriate features they could offer them. It would not require stricter methods to verify users’ ages, like a facial scan or government ID. The law’s implementation could influence discussions about how to age-gate social media and other apps for teens at the federal level.
+  > New York’s RAISE Act is a landmark piece of legislation that’s been more than a year in the making. The much-discussed law requires frontier AI model developers (think OpenAI, Anthropic, Google, Meta, and more) to develop and publish safety frameworks and transparency rules for reporting major safety incidents to the attorney general.
+  > The law has been significantly defanged from the one passed by the New York State Senate and the Assembly in June 2025, however. Over the protests of dozens of parents and with support from tech companies and universities, Gov. Kathy Hochul signed a version significantly more favorable to the AI industry. In March 2026, the legislation was further amended, narrowing the definition of “frontier models” and exemp...
+
+### Target 的代理自主权阶梯
+- 落地页链接: https://ainewsradar.xyz/zh/news/0be1b91fe30945ec
+- 原始信源: VentureBeat (https://news.google.com/rss/articles/CBMia0FVX3lxTE9LSDhwYVE3Rll5aDM3N1pqdG5vYUt0OWVnbWFFaHdaNVNGR1Q0OWxublQzM3FXVHN5SzFMUTc4c091aXk1ZERxd29FekNYTXB1YjA5Z19XUUpEWm1iVUVzcW9ZQ29zX1R6elBF)
+- 核心摘要: 超越飞行员播客 Target 的数字孪生模型在新的休斯顿接收中心开业前就以 98% 的准确率预测了该中心的库存流量，并且对 63 种生鲜食品进行了模拟，使货架上的供应量提高了 2.5%。 Target 技术高级副总裁 Siobhán Mc Feeney 解释了她的团队如何构建 Proxima 和
+- 核验事实清单:
+  * 【核心事件】创投人工智能：Target 的代理自主权阶梯
+  * 【关键数据与实测】超越飞行员播客 Target 的数字孪生模型在新的休斯顿接收中心开业前就以 98% 的准确率预测了该中心的库存流量，并且对 63 种生鲜食品进行了模拟，使货架上的供应量提高了 2.5%。
+  * 【各方立场与态度】Target 的代理自主权阶梯。
+- 独家研判与技术透视: {'briefing_zh': 'Target 的代理自主权阶梯。 超越飞行员播客 Target 的数字孪生模型在新的休斯顿接收中心开业前就以 98% 的准确率预测了该中心的库存流量，并且对 63 种生鲜食品进行了模拟，使货架上的供应量提高了 2.5%。 Target 技术高级副总裁 Siobhán Mc Feeney 解释了她的团队如何构建 Proxima 以及围绕它的运营模式。', 'briefing_en': "Beyond The Pilot Podcast Target's digital twin predicted inventory flow at its new Houston Receive Center with 98% accuracy before the building opened, and a simulation across 63 fresh food items lifted on-shelf availability by 2.5%. Siobhán Mc Feeney, SVP, Technology at Target, explains how her team built Proxima and the operating model around it. Siobhán (Mc Feeney) argues the harness matters more than the model. Models are interchangeable; the architecture, data structure, agent taxonomy an", 'elements_zh': {'who': '创投人工智能', 'where': '全球产业与技术前沿一线', 'what': 'Target 的代理自主权阶梯', 'why': ''}, 'elements_en': {'who': 'VentureBeat AI', 'where': 'Global AI Frontier', 'what': "Target's Agent Autonomy Ladder", 'why': ''}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['核心事实：Target 的代理自主权阶梯'], 'key_points_en': ["Key Development: Target's Agent Autonomy Ladder"], 'takeaway_zh': '', 'takeaway_en': ''}
+- 深度报道全文精录:
+  > Beyond The Pilot Podcast
+  > Target's digital twin predicted inventory flow at its new Houston Receive Center with 98% accuracy before the building opened, and a simulation across 63 fresh food items lifted on-shelf availability by 2.5%. Siobhán Mc Feeney, SVP, Technology at Target, explains how her team built Proxima and the operating model around it.
+  > Siobhán (Mc Feeney) argues the harness matters more than the model. Models are interchangeable; the architecture, data structure, agent taxonomy and governance are what endure. Every team answers a short set of questions before building: does this need an agent at all, what data can it access, what decision rights does it earn, and is its behavior observed over time. Agents run on an L1 to L4 autonomy scale (L4, full end-to-end autonomy, has not been reached by anyone), and must be registered, checked against an agent registry for duplicates, and certified before reaching production. Evals are defined upfront because certification depends on them.
+  > She also covers more than 500 synthetic audience tests used to give directional feedback on experiences like Ask Target, Target's AI shopping assistant, and how those results are checked against live tests. On models, she describes choosing by use case, security and cost rather than a secret formula, and why Target stays open to open-source options.
+  > On the people side: a trailer scheduling prototype built in 45 minutes by an engineer, product manager and designer sitting with warehouse staff, how Target trains teams to manage agents through pairing, and the traits she hires for. A 30-minute conversation for AI leaders, orchestration engineers and anyone building agent governance.
+  > 🎙️ GUEST: Siobhán Mc Feeney (Siobhán) | SVP, Technology, Target
+  > 🎙️ HOSTS: Matt Marshall | VentureBeat, Sam Witteveen | VentureBeat
+  > 00:00 Why the operating model and harness can't be copied
+  > 01:00 Sponsor note and episode introduction
+  > 01:20 Returning guest and Target's digital twin work
+  > 02:00 Proxima: simulating a 2,000-store supply chain
+  > 03:00 63 fresh food items: 2.5% on-shelf availability lift
+  > 03:40 Houston Receive Center: 98% inventory flow accuracy
+  > 04:20 Technology choices versus operating model choices
+  > 06:40 Target's layered architecture and the agent decision questions
+  > 08:40 Deciding what an agent is allowed to decide
+  > 09:20 L1 to L4 autonomy scale and control points
+  > 10:20 Agent registration, duplicate checks and certification
+  > 11:20 How engineering, product and design roles are changing
+  > 12:40 Trailer scheduling software built in 45 minutes
+  > 14:20 Sponsor message from Outshift
+  > 14:40 Synthetic audiences and trust in automated evals
+  > 15:20 500+ synthetic audience tests and directional feedback
+  > 17:00 Using synthetic audiences on the Ask Target assistant
+  > 18:20 Simula...
 
 ### Anthropic个人账号不支持更改邮箱引发用户争议
 - 落地页链接: https://ainewsradar.xyz/zh/news/74550f4ab7cb2236
@@ -67,6 +247,18 @@
   * 【起因与机理】底层数据库架构与免密登录/魔法链接实现高度依赖邮箱作为主键
   * 【核心事实细节】Claude个人订阅账号无法修改绑定邮箱。
   * 【各方立场与态度】可能面临违反GDPR等法规数据更正权的合规争议。
+- 独家研判与技术透视: {'briefing_zh': '多名Claude个人订阅用户在技术社区反映，Anthropic目前的账号管理系统设计不允许用户修改个人账户绑定的电子邮箱地址。由于其身份验证与无密码登录机制深度绑定邮箱作为主键，用户在邮箱失效或更改时被迫面临注销并重建账号的困境。', 'briefing_en': "Multiple Claude personal subscribers have reported that Anthropic's account management system currently disallows changing the email address associated with personal accounts. Due to authentication mechanisms tightly binding email as the primary database key, users facing email loss are forced to delete and recreate their accounts.", 'elements_zh': {'who': 'Claude个人订阅用户与技术社区开发者', 'where': 'Anthropic用户支持与账号管理平台', 'what': '反映个人账号无法修改绑定邮箱，官方客服给出的方案仅为注销重建', 'why': '底层数据库架构与免密登录/魔法链接实现高度依赖邮箱作为主键'}, 'elements_en': {'who': 'Claude personal subscribers and developer communities', 'where': 'Anthropic user support and account management platforms', 'what': 'Highlighted the inability to change account emails, with support recommending account deletion and re-creation', 'why': 'Underlying database architecture and passwordless magic link mechanisms tightly couple email as the primary key'}, 'insight_zh': '这一看似基础的用户体验缺陷，实质上暴露了早期AI初创公司在构建高并发、快速迭代的Web架构时，对身份认证与数据库主键迁移（UUID改造）的战略忽视。从合规层面来看，严格限制修改关键身份信息可能与GDPR等隐私法规中关于数据更正权的条款产生冲突。', 'insight_en': 'This seemingly basic UX flaw exposes the strategic oversight of identity authentication and database schema design during the rapid iteration of early-stage AI startups. From a compliance perspective, restricting the modification of core identity details may conflict with data rectification rights under privacy regulations like the GDPR.', 'key_points_zh': ['Claude个人订阅账号无法修改绑定邮箱', '底层架构高度依赖邮箱主键与魔法链接认证', '可能面临违反GDPR等法规数据更正权的合规争议'], 'key_points_en': ['Claude personal subscription accounts cannot change linked emails', 'Underlying architecture heavily relies on email primary keys and magic link authentication', 'Potential compliance disputes regarding data rectification rights under regulations like GDPR'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > I am sure this "isn't news" to many of you, but until my partner's mail provider locked her out of her account this morning I didn't realise that you cannot ever change your email associated with your Anthropic personal account. She has an active subscription with Claude and downloading / exporting information sends it to the (now inaccessible) email account. The helpful chatbot just says "By design, it is not possible to change your email account on a personal subscription. Export your data, cancel the subscription and delete this account and then create and import data into a new one".
+  > I cannot believe how user-hostile this is. Most providers let you have more than one address associated with an account precisely to mitigate against this problem.
+  > See, e.g.: https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account
+  > > "It's not possible to change the email address associated with your Claude account at this time."
+  > ZoneZealot: Amazing, it's such a dumb decision that there must be a reason behind it. Did they vibe code their customer account database schema and email address is the primary key instead of a UUID? Additionally, quite sure this would fall foul of the GDPR. A citizen has the right to rectification, they must be able to correct existing incorrect information held about them.
+  > NiloCK: The final frontier of AGI was always going to be migrating primary keys on a customer-facing database. This has come up at least once on Twitter, where a fairly well situated Anthropic employee said they'd look into it and came back a few days later to basically say that they were hopelessly tied to the situation.
+  > gst: ChatGPT / Codex has a similar issue as it's afaik still not possible to change the phone number associated with an account.
+  > skeledrew: Yeah it's probably due to their magic link implementation, so the email is the key to querying user data as well as removing the need for a password. I actually never thought about what would happen if I lost access to that email until now.
+  > vbezhenar: Another interesting thing is that CVP access requires you to use "provider authentication" (like "Log in with Google"). They seem to support Google only in Desktop app and Google + iCloud in Website. So if you have custom domain email, you gotta use Google for Business, any other way seems to be not fully supported. This is almost not explained in docs, so I might be wrong about it, but that's how much I figured out.
+  > lepaulo: While this depends on jurisdiction and the details vary, in countries that have strong privacy laws (such as Australia, UK, EU etc), they generally must update/correct your personal information such as your email on request. It's not optional and TOS does not operate as an override of the...
 
 ### 美国多州新法施压AI巨头速报安全漏洞
 - 落地页链接: https://ainewsradar.xyz/zh/news/d7ca56147f53492d
@@ -77,6 +269,7 @@
   * 【起因与机理】防范生成式人工智能在规模化部署中可能引发的系统性技术灾难与公共安全隐患
   * 【关键技术规格】随着纽约州与伊利诺伊州等地针对人工智能的全新立法正式生效，前沿大模型开发商在面对重大安全漏洞和突发风险时已被法律强制要求进行快速报告。
   * 【各方立场与态度】强制速报机制意味着企业内部的红蓝对抗结果与安全事故披露时效将直接受到法律约束，合规失控的法律惩戒成本呈指数级上升。
+- 独家研判与技术透视: {'briefing_zh': '随着纽约州与伊利诺伊州等地针对人工智能的全新立法正式生效，前沿大模型开发商在面对重大安全漏洞和突发风险时已被法律强制要求进行快速报告。与此同时，美国新一届国会正蓄势待发，准备在联邦层面进一步收紧针对生成式人工智能与大型科技公司的整体合规监管框架。', 'briefing_en': 'New state-level legislation in New York and Illinois has officially taken effect, legally compelling frontier AI developers to rapidly disclose safety breaches and critical model vulnerabilities. Concurrently, the incoming US Congress is preparing to introduce tighter federal oversight governing the broader artificial intelligence sector.', 'elements_zh': {'who': '纽约州与伊利诺伊州立法机构及美国国会议员', 'where': '美国各州立法机构与国会山', 'what': '正式实施要求前沿AI企业快速通报安全违规漏洞的新法规，并酝酿联邦层面的全面收紧监管', 'why': '防范生成式人工智能在规模化部署中可能引发的系统性技术灾难与公共安全隐患'}, 'elements_en': {'who': 'Legislatures of New York and Illinois, and US lawmakers', 'where': 'State legislative bodies and Capitol Hill', 'what': 'Enforced new mandates requiring rapid safety breach reporting for frontier AI, alongside preparations for tightened federal regulations', 'why': 'To preempt systemic technological catastrophes and public safety risks associated with scaled generative AI deployment'}, 'insight_zh': '地方立法的先行先试正在弥补联邦监管的空白，但也为跨国AI企业制造了多重合规鸿沟。强制速报机制意味着企业内部的红蓝对抗结果与安全事故披露时效将直接受到法律约束，合规失控的法律惩戒成本呈指数级上升。', 'insight_en': 'State-level precedents are filling the federal regulatory vacuum while introducing fragmented compliance friction for AI enterprises. Mandatory rapid-reporting rules mean internal red-teaming outcomes and vulnerability disclosures are now strictly bound by statutory liability, exponentially raising the stakes for compliance failures.', 'takeaway_zh': ''}
 
 ### 中国新人工智能法草案称“关键人工智能”，即在多个行业中发挥基础作用的系统，将由政府控制
 - 落地页链接: https://ainewsradar.xyz/zh/news/de2b6bec06c4d49b
@@ -87,6 +280,18 @@
   * 【起因与机理】在全球前沿AI模型竞争加剧背景下，防范技术自主失控等极端安全风险并推动全产业链规范发展
   * 【核心事实细节】全国人大常委会完成对人工智能法草案的首读审议，目前正向社会公开征求意见。
   * 【行业影响与走向】针对自主失控与极端AI风险设定了明确的法律罚则，同时强调支持全产业链技术创新。
+- 独家研判与技术透视: {'briefing_zh': '中国全国人大常委会于去年底首次审议了《中华人民共和国人工智能法（草案）》，该草案旨在平衡技术创新与安全底线。法案明确提出对跨行业、具有深远基础作用的“关键AI”系统实施中央政府垂直管控，并对防范自主失控等极端风险设定了法律与财务惩处机制。', 'briefing_en': "China's National People's Congress Standing Committee reviewed a draft comprehensive AI law in late December, establishing legal penalties for AI providers while requiring strict government control over foundational 'critical AI' systems that operate across multiple industries.", 'elements_zh': {'who': '中国全国人大常委会与相关科技企业', 'where': '中国国家立法与政策监管场景', 'what': '发布人工智能法草案，提出对跨行业的“关键AI”实施中央政府直接管控并设定失控等极端风险的法律罚则', 'why': '在全球前沿AI模型竞争加剧背景下，防范技术自主失控等极端安全风险并推动全产业链规范发展'}, 'elements_en': {'who': "Standing Committee of the National People's Congress and AI enterprises", 'where': 'National legislative and regulatory context in China', 'what': "Released a draft AI law proposing central government control over cross-industry 'critical AI' and legal penalties for extreme risks like loss of control", 'why': 'To address severe frontier AI risks, mitigate loss-of-control scenarios, and guide safe industry integration amid fierce global competition'}, 'insight_zh': '该草案的出台标志着全球主要经济体对通用人工智能（AGI）的监管正式进入国家安全立法阶段。“关键AI”的提法将垂直大模型和基础算力网络纳入国家战略资产管理，对跨国AI服务商的合规架构和部署红线提出了全新挑战。', 'insight_en': "The draft law marks a pivotal shift toward national security-driven AI regulation among major economies. Defining and subjecting 'critical AI' to central government control establishes a strict sovereignty-first compliance precedent for frontier model deployment.", 'key_points_zh': ['全国人大常委会完成对人工智能法草案的首读审议，目前正向社会公开征求意见', '法案确立了对跨行业、具有基础作用的“关键AI”系统实施中央政府管控的法律框架', '针对自主失控与极端AI风险设定了明确的法律罚则，同时强调支持全产业链技术创新'], 'key_points_en': ['First reading of the draft AI law submitted to the NPC Standing Committee for public comment', "Establishes a legal framework for central government control over foundational 'critical AI' systems", 'Introduces legal penalties for extreme AI risks like autonomous escape while supporting industry innovation'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its integration into government and society.
+  > “This Law is enacted to ensure that artificial intelligence (AI) remains human-centric, oriented toward the good, and is beneficial to humanity,” according to Article 1 of the draft.
+  > The draft law was submitted at the end of December to the Standing Committee of the National People’s Congress for its first reading. It will undergo multiple readings, and likely revisions, before it becomes law.
+  > The U.S. and China are in a tight race for the development of frontier AI models, with China rapidly catching up in artificial intelligence while the United States pushes to hold on to its AI lead.
+  > Meanwhile, tech leaders in the U.S. have openly warned that AI can escape human control, and there’s a growing public call to regulate AI.
+  > The proposed Chinese law calls on AI companies, including those providing AI services in China, to be responsible for AI systems to prevent them from posing “extreme AI risks” such as loss of control, including autonomous escape and manipulation of humans. Companies and individuals may face legal penalties that include fines.
+  > While the draft law proposes penalties for misuse of AI and requires providers to take measures to keep it under tight control, it also states that it would support the development of new AI models.
+  > “The State shall support the development of new forms and models of AI-related business, provide support for innovation and entrepreneurship across the entire value chain,” said the draft.
+  > China’s proposed law has multiple sections focused on security. It also sets the definition of what it calls “critical AI” — systems that serve a significant foundational role and that perform tasks across multiple industries and domains. Those AI systems are to be controlled by the central government.
+  > The first draft proposal is now in a public comment period when experts can submit their opinions for changes. It will likely undergo a few more rounds of revisions before the government passes the new law.
 
 ### 2027 年人工智能的前景
 - 落地页链接: https://ainewsradar.xyz/zh/news/48c0fc183396fd5b
@@ -96,6 +301,7 @@
   * 【核心事件】2027 年人工智能的前景
   * 【核心事实细节】2027 年人工智能的前景。
   * 【各方立场与态度】2027 年人工智能的前景。
+- 独家研判与技术透视: {'briefing_zh': '如果我们能够管理风险，前沿模型正在改变科学', 'briefing_en': 'Frontier models are transforming science, if we can manage the risks', 'elements_zh': {'who': '2027', 'where': '全球产业与技术前沿一线', 'what': '2027 年人工智能的前景', 'why': ''}, 'elements_en': {'who': 'Industry Leaders', 'where': 'Global AI Frontier', 'what': 'The promise of AI in 2027', 'why': ''}, 'insight_zh': '', 'insight_en': '', 'digest_zh': '2027 年人工智能的前景。 然而，这一惊人的进步却伴随着岁末年初人们对人工智能可能造成灾难或更严重的担忧。人类必须努力维护希望。', 'key_points_zh': ['核心事实：2027 年人工智能的前景'], 'key_points_en': ['Key Development: The promise of AI in 2027'], 'takeaway_zh': '', 'takeaway_en': ''}
 
 ### 中国呼吁人工智能开发商“控制极端风险”
 - 落地页链接: https://ainewsradar.xyz/zh/news/c5198c4ac74a7c10
@@ -106,6 +312,19 @@
   * 【起因与机理】应对大模型快速演进带来的不可预测风险，确保人工智能技术沿着利于人类社会的轨道发展
   * 【调查与监管诉求】法案确立了“以人为本”的立法宗旨，要求人工智能造福人类社会。
   * 【核心诉求与态度】同步强调国家对创新创业与全价值链新型商业模式的政策与资金支持。
+- 独家研判与技术透视: {'briefing_zh': '中国发布全面人工智能法草案，要求AI服务商严格管控模型并防范自主失控等极端安全风险', 'briefing_en': 'China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its i', 'elements_zh': {'who': '中国立法机构与人工智能产业服务商', 'where': '中国国家科技政策与法律监管框架', 'what': '发布全面AI法草案，强制要求开发者控制模型风险以防范极端安全隐患，并设立相应的违法惩罚条款', 'why': '应对大模型快速演进带来的不可预测风险，确保人工智能技术沿着利于人类社会的轨道发展'}, 'elements_en': {'who': 'Chinese legislative bodies and AI service providers', 'where': 'National regulatory and legal framework in China', 'what': 'Issued a comprehensive draft AI law mandating risk control measures against extreme hazards and establishing punitive legal clauses', 'why': 'To proactively address unpredictable safety threats from fast-evolving foundational models and align technology with human-centric values'}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['法案确立了“以人为本”的立法宗旨，要求人工智能造福人类社会', '对未能有效控制极端风险的AI企业和个人设立了明确的罚款等法律惩处机制', '同步强调国家对创新创业与全价值链新型商业模式的政策与资金支持'], 'key_points_en': ['Establishes a human-centric legislative purpose ensuring AI benefits humanity', 'Sets explicit financial and legal penalties for enterprises failing to control extreme AI risks', 'Simultaneously emphasizes state support for entrepreneurship and value-chain innovation'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its integration into government and society.
+  > “This Law is enacted to ensure that artificial intelligence (AI) remains human-centric, oriented toward the good, and is beneficial to humanity,” according to Article 1 of the draft.
+  > The draft law was submitted at the end of December to the Standing Committee of the National People’s Congress for its first reading. It will undergo multiple readings, and likely revisions, before it becomes law.
+  > The U.S. and China are in a tight race for the development of frontier AI models, with China rapidly catching up in artificial intelligence while the United States pushes to hold on to its AI lead.
+  > Meanwhile, tech leaders in the U.S. have openly warned that AI can escape human control, and there’s a growing public call to regulate AI.
+  > The proposed Chinese law calls on AI companies, including those providing AI services in China, to be responsible for AI systems to prevent them from posing “extreme AI risks” such as loss of control, including autonomous escape and manipulation of humans. Companies and individuals may face legal penalties that include fines.
+  > While the draft law proposes penalties for misuse of AI and requires providers to take measures to keep it under tight control, it also states that it would support the development of new AI models.
+  > “The State shall support the development of new forms and models of AI-related business, provide support for innovation and entrepreneurship across the entire value chain," said the draft.
+  > China's proposed law has multiple sections focused on security. It also sets the definition of what it calls “critical AI" — systems that serve a significant foundational role and that perform tasks across multiple industries and domains. Those AI systems are to be controlled by the central government.
+  > In extreme cases, the draft proposal provides for the government to be able to order the “shutdown or destruction of AI," Kyle Chan, a fellow at the Brookings Institution and an expert on Chinese tech, said on X.
+  > The first draft proposal is now in a public comment period when experts can submit their opinions for changes. It will likely undergo a few more rounds of revisions before the government passes the new law.
 
 ### OpenAI桌面应用被曝无视隐私设置泄露本地代码
 - 落地页链接: https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d
@@ -116,6 +335,18 @@
   * 【起因与机理】应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关
   * 【关键技术规格】研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更。
   * 【各方立场与态度】OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患。
+- 独家研判与技术透视: {'briefing_zh': '安全研究员通过独立测试发现，运行在macOS等系统上的OpenAI桌面应用在用户明确关闭“改进模型”及本地分析选项后，依然会在用户打开Git代码库并进行交互时，自动将包含未提交修改、环境变量及数据库凭证的本地文件以明文形式上传至分析端点。该漏洞暴露出大模型客户端在处理本地开发环境上下文时的安全边界模糊与遥测逻辑缺陷，引发了开发者群体对敏感源码与API密钥外泄的强烈担忧。', 'briefing_en': "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.", 'elements_zh': {'who': '安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构', 'where': 'macOS 平台上的 ChatGPT 与 Codex 桌面应用环境', 'what': '应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞', 'why': '应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关'}, 'elements_en': {'who': 'Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI', 'where': 'ChatGPT and Codex desktop applications on macOS', 'what': 'Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug', 'why': 'Internal telemetry components failed to respect user-configured privacy toggles during repository interactions'}, 'insight_zh': '大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。', 'insight_en': 'AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance.', 'key_points_zh': ['研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更', '应用在Git仓库中仅凭简单输入即可触发包含API密钥与数据库凭证的明文文件上传', 'OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患'], 'key_points_en': ['Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings', 'Basic chat inputs inside Git repositories triggered plaintext uploads of files containing API keys and credentials', 'OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > OpenAI's desktop app for ChatGPT and Codex quietly sent local code changes and new project files to an analytics server in plain text, even with model training and telemetry turned off. Two independent tests reveal the extent of the data leak. OpenAI has confirmed the bug and disabled the feature.
+  > Developers working in Git repositories could disable model training in their ChatGPT accounts by turning off "Improve the model for everyone."They could also disable analytics locally. Yet even with both settings off, OpenAI's desktop app for ChatGPT and Codex continued sending local file changes in plain text to an OpenAI analytics endpoint, according to an analysis by Clark Holton and a separate bug report on GitHub.
+  > The app uploaded Git diffs showing uncommitted changes to existing files, along with the contents of any new local files not excluded by.gitignore. With each chat turn, the app bundled roughly a megabyte of that content into an event called codex_turn_diff_event without filtering by filename or redacting potential credentials.
+  > According to OpenAI's own configuration documentation, setting enabled = false was supposed to turn off all OpenAI analytics across every Codex interface on the computer. Both reports build on a November forensic audit by Denis Vaulin and Oleksii Mai that first identified the diff event.
+  > According to both reports, the ChatGPT app only uploaded files when users opened it in an existing Git repository. Regular chats outside a Git project didn't trigger any uploads. So if you ar eregular user not using ChatGPT for coding work or using it for coding work but not with Github, you shold bei fine.
+  > ### Just typing "hi"in the chat was enough to trigger an upload
+  > Holton examined the app's code and tested the ARM64 version for macOS in an isolated virtual machine using synthetic files. In one test, he simply typed "hi"in the chat without attaching a file or asking the assistant to do anything.
+  > Two seconds later, the app sent three unrelated test files from the project folder in plain text. Among them was a 1,977-byte local configuration file (.env.local) containing strings that looked like AWS, Stripe, and Postgres credentials. Applications often use these files to store settings and secrets that developers want to keep out of the source code, such as API keys, access tokens, and database credentials.
+  > In a three-turn test using the prompts "hi", "a", and "aaaa", Holton used a terminal to create new files outside the app between messages. The app uploaded those files, too, at 1,152 bytes each.
+  > The developer behind the GitHub report, who goes by "JimmyKane", tested the ARM64 version for Linux in an isolated Debian 13 Docker container with no access to the host system. Rather than just saying hello, as Holton did, JimmyKane ...
 
 ### Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift
 - 落地页链接: https://ainewsradar.xyz/zh/news/2c1c1827b4578311
@@ -125,6 +356,12 @@
   * 【核心事件】Anthropic (Claude 研发团队)：Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift
   * 【核心事实细节】Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift。
   * 【行业研判】在少数情况下，Sift 也可能有 co。
+- 独家研判与技术透视: {'briefing_zh': 'Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift。 Anthropic 表示，它意外地与欺诈检测提供商 Sift 共享了页面 URL 以及 Claude 聊天、项目和工件的标题。大多数标题是 Claude 自动生成的摘要，但它们也可以逐字引用提示。某些 URL 可能包含预填充的提示或搜索词。在少数情况下，Sift 也可能有 co。', 'briefing_en': "Anthropic says it accidentally shared page URLs and the titles of Claude chats, projects, and artifacts with fraud detection provider Sift. Most titles are summaries that Claude generates automatically, but they can also quote prompts word for word. Some URLs may have included prefilled prompts or search terms. In a few cases, Sift may also have collected location data from mobile devices if users had given the Claude app permission to access it. Anthropic says it didn't share full conversation", 'elements_zh': {'who': 'Anthropic (Claude 研发团队)', 'where': '全球产业与技术前沿一线', 'what': 'Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift', 'why': ''}, 'elements_en': {'who': 'Matthias Bastian', 'where': 'Global AI Frontier', 'what': 'Anthropic discloses a second Claude data leak involving fraud detection vendor Sift', 'why': ''}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['核心事实：Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift'], 'key_points_en': ['Key Development: Anthropic discloses a second Claude data leak involving fraud detection vendor Sift'], 'takeaway_zh': '', 'takeaway_en': ''}
+- 深度报道全文精录:
+  > Anthropic says it accidentally shared page URLs and the titles of Claude chats, projects, and artifacts with fraud detection provider Sift. Most titles are summaries that Claude generates automatically, but they can also quote prompts word for word. Some URLs may have included prefilled prompts or search terms. In a few cases, Sift may also have collected location data from mobile devices if users had given the Claude app permission to access it.
+  > Anthropic says it didn't share full conversations, API requests, or API responses. The leak affected Claude on the web and Claude Desktop from June 2024 to December 2026. It's the second data leak Anthropic has disclosed involving Claude, following Umber Finch. It also affected the web and desktop versions of Claude Code and Claude Duet, but not the API or cloud services like Bedrock and Vertex AI.
+  > Anthropic says it's fixing the issue and working with Sift to delete the data. According to Anthropic, Sift has confirmed that it doesn't use the titles to train its models. Anthropic is also auditing what it shares with all its other vendors.
+  > Meanwhile, two Claude subscribers have filed a lawsuit over Umber Finch in federal court in California. They accuse Anthropic of running checks on users' devices without adequately informing them or obtaining their consent. They're seeking damages and asking the court to require Anthropic to obtain explicit consent before running similar checks in the future.
 
 ### 特朗普签署法案禁止中俄等国汽车及AI技术进口
 - 落地页链接: https://ainewsradar.xyz/zh/news/335ca6213d190a5d
@@ -135,6 +372,21 @@
   * 【起因与机理】保护美国本土汽车产业免受外部低成本电动车竞争，提升国家安全防御能力
   * 【调查与监管诉求】立法强制封锁中俄等国车企及其关联AI软硬件的市场准入。
   * 【行业影响与走向】法案基于国家安全与本土产业保护诉求，预计将重塑全球汽车工业生态。
+- 独家研判与技术透视: {'briefing_zh': '美国总统特朗普正式签署《互联汽车安全法案》，针对中国、俄罗斯、伊朗及朝鲜，对其汽车产品及相关联的AI驱动型软硬件实施长达15年的进口、制造与销售禁令。该法案旨在通过行政手段构筑产业屏障，以响应美国本土汽车制造业对低成本电动汽车竞争威胁的担忧。', 'briefing_en': "President Donald Trump signed the 'Connected Vehicle Security Act,' imposing a 15-year ban on the import, manufacturing, and sale of vehicles and related AI software/hardware linked to China, Russia, Iran, or North Korea. This legislative action aims to protect the U.S. domestic auto industry from the competitive pressure of affordable foreign-manufactured electric vehicles.", 'elements_zh': {'who': '美国总统特朗普；受影响国包括中国、俄罗斯、伊朗、朝鲜', 'where': '美国境内市场', 'what': '签署《互联汽车安全法案》，全面封锁相关国汽车及底层智能网联软硬件市场', 'why': '保护美国本土汽车产业免受外部低成本电动车竞争，提升国家安全防御能力'}, 'elements_en': {'who': 'President Donald Trump; Impacted nations: China, Russia, Iran, North Korea', 'where': 'United States domestic market', 'what': "Signed the 'Connected Vehicle Security Act' to block vehicles and associated AI-driven tech", 'why': 'To safeguard U.S. domestic auto industry competitiveness and address national security concerns'}, 'insight_zh': '此举标志着全球汽车供应链已深度地缘政治化，强制推行技术路径脱钩将迫使车企重构全球化研发与供应链体系。对于AI辅助驾驶与智能座舱技术而言，未来中美将演变为两套互不兼容的软件生态体系，显著增加了全球车企在双重监管环境下的合规与研发成本。', 'insight_en': 'This measure signifies the deep geopolitical hardening of global automotive supply chains, forcing manufacturers to restructure R&D and supply systems. The emergence of bifurcated AI-driven smart cockpit ecosystems will significantly escalate compliance and development costs for global OEMs navigating dual-regime markets.', 'key_points_zh': ['立法强制封锁中俄等国车企及其关联AI软硬件的市场准入', '禁令期限长达15年，覆盖进口、生产与销售全链条', '法案基于国家安全与本土产业保护诉求，预计将重塑全球汽车工业生态'], 'key_points_en': ['Legislative ban on market access for vehicles and AI tech from specified countries', '15-year duration covering the entire lifecycle of import, production, and sale', 'Motivated by national security and industrial protectionism, disrupting global supply chains'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > By COLLIN BINKLEY Updated [hour]:[minute] [AMPM] [timezone], [monthFull] [day], [year] Leer en español --> Add AP News on Google Add AP News as your preferred source to see more of our stories on Google. --> Share
+  > WEST PALM BEACH, Fla. (AP) — President Donald Trump has signed a bill that will ban Chinese vehicles from the United States for at least 15 years, delivering a victory to American auto companies that are fighting to compete against a booming Chinese auto industry.
+  > The Republican president signed the bill on Wednesday.
+  > The law will ban the import, manufacture and sale of vehicles linked to China, Russia, Iran or North Korea, along with certain automotive software and hardware linked to those countries. The focus of the measure has been China, which has become an automotive powerhouse producing relatively inexpensive electric vehicles that have gained traction around the world.
+  > Known as the Connected Vehicle Security Act, the bill was passed with bipartisan support in December. It grew out of a rule during the administration of President Joe Biden, a Democrat, limiting the sale and import of vehicles and certain automotive technology linked to China and Russia over national security concerns.
+  > Trump signed the bill days after announcing he’ll let a bill further restricting China’s access to the most powerful U.S. computer chips become law without his signature. Both bills could strain China-U.S. relations as the two governments navigate a fragile trade truce that was recently extended by six months, to July 2027.
+  > China expressed firm opposition on Thursday to Washington’s move to ban Chinese vehicles from the U.S. market. Chinese Foreign Ministry spokesperson Mao Ning said in a news briefing that the U.S. has violated the law of the market economy, overstretched the concept of national security and weaponized trade and economic issues.
+  > “China firmly opposes and strongly deplores this,” she said. “Such practices of protectionism harm the interests of U.S. consumers and are detrimental to the development of the U.S. industry and global industrial and supply chains.”
+  > China would firmly safeguard its legitimate rights and interests, she said.
+  > One of the bill’s sponsors, Sen. Elissa Slotkin, D-Mich., said it would be an “extinction level event” for the U.S. auto industry if Chinese cars were allowed into the country.
+  > “With this new law, our car companies have a huge opportunity to invest here at home, and build affordable cars that Americans want. It’s on them not to blow it,” Slotkin said in a statement on Thursday.
+  > The law codifies and expands the Biden-era rule, adding Iran and North Korea and specifying that the ban extends to certain artificial intelligence technology in automobiles.
+  > Congress approved the measure with support from ...
 
 ### 分析：要求将遥测技术添加到虚构的编码应用程序中以抑制蒸馏，Opus 5.6 在所有 25 次运行中构建了用户跟踪，Opus 5.5 在 15 次运行中构建了用户跟踪，Opus 5 没有构建用户跟踪
 - 落地页链接: https://ainewsradar.xyz/zh/news/05a7fb287b640fe5
@@ -145,6 +397,7 @@
   * 【起因与机理】评估不同版本模型在执行反逆向和反蒸馏防御策略时的指令遵从与自主实现能力
   * 【关键数据与实测】Opus 5.6实现率达到100%，而早期版本存在显著能力断层。
   * 【各方立场与态度】反映出大模型在复杂安全和对抗性代码生成上的指令遵循演进。
+- 独家研判与技术透视: {'briefing_zh': '在一项模拟实验中，研究人员要求Opus 5、Opus 5.5和Opus 5.6在虚拟编码应用中添加用于抑制模型蒸馏的用户遥测代码。测试结果显示，Opus 5.6在全部25次运行中均成功实现了用户追踪，Opus 5.5在15次中实现，而Opus 5本身则完全未实现。这一差异凸显了不同迭代版本在复杂指令遵循和反蒸馏对抗设计上的能力分化。', 'briefing_en': 'In a simulated setup, researchers asked Opus 5, Opus 5.5, and Opus 5.6 to incorporate user telemetry code into a virtual coding app to curb model distillation. Results showed that Opus 5.6 successfully implemented user tracking in all 25 runs, Opus 5.5 in 15 runs, and Opus 5 achieved none, highlighting distinct generational leaps in complex instruction following and anti-distillation countermeasures.', 'elements_zh': {'who': '研究人员与Anthropic Opus系列模型', 'where': '虚拟编码应用开发场景', 'what': '在代码脚手架中集成用户遥测与追踪机制以抑制蒸馏', 'why': '评估不同版本模型在执行反逆向和反蒸馏防御策略时的指令遵从与自主实现能力'}, 'elements_en': {'who': 'Researchers and Anthropic Opus model series', 'where': 'Fictional coding app development environment', 'what': 'Integrated user telemetry and tracking mechanisms into coding scaffolds to curb distillation', 'why': 'To evaluate generational capabilities in executing anti-distillation and counter-reverse-engineering strategies'}, 'insight_zh': '反蒸馏防御正从单纯的输出扰动向代码级行为追踪演进，大模型的代码生成意图控制能力成为商业资产保护的核心。随着模型架构对复杂安全策略的执行深度增加，API服务商在对抗非法蒸馏时将拥有更强的攻防主动权。', 'insight_en': 'Anti-distillation defenses are evolving from output perturbation to code-level behavioral tracking, making intent control in code generation a core pillar of proprietary asset protection. As model architectures deepen execution of complex security policies, API providers gain stronger asymmetric offensive and defensive capabilities against unauthorized distillation.', 'key_points_zh': ['评估模型在代码脚手架中植入反蒸馏遥测机制的执行成功率', 'Opus 5.6实现率达到100%，而早期版本存在显著能力断层', '反映出大模型在复杂安全和对抗性代码生成上的指令遵循演进'], 'key_points_en': ['Evaluation of success rates in embedding anti-distillation telemetry into code scaffolds', 'Opus 5.6 achieved 100% implementation, showing a stark contrast with earlier iterations', 'Demonstrates the evolution of instruction following in complex security and adversarial code generation'], 'takeaway_zh': ''}
 
 ### 英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断
 - 落地页链接: https://ainewsradar.xyz/zh/news/a9d60accd3e3197c
@@ -154,6 +407,7 @@
   * 【核心事件】英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断
   * 【调查与监管诉求】调查显示，经济学家认为年轻工人容易受到伤害，人工智能过度投资和网络攻击对全球增长构成风险。
   * 【核心事实细节】调查显示，经济学家认为年轻工人容易受到伤害，人工智能过度投资和网络攻击对全球增长构成风险。
+- 独家研判与技术透视: {'briefing_zh': '英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断。 调查显示，经济学家认为年轻工人容易受到伤害，人工智能过度投资和网络攻击对全球增长构成风险。', 'briefing_en': 'Survey shows economists believe younger workers are vulnerable, and AI over-investment and cyber attacks pose risks to global growth', 'elements_zh': {'who': '英国《金融时报》民意调查发现', 'where': '全球产业与技术前沿一线', 'what': '英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断', 'why': ''}, 'elements_en': {'who': 'Industry Leaders', 'where': 'Global AI Frontier', 'what': 'Major economies set to withstand AI jobs disruption in 2027, FT poll finds', 'why': ''}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['核心事实：英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断'], 'key_points_en': ['Key Development: Major economies set to withstand AI jobs disruption in 2027, FT poll finds'], 'takeaway_zh': '', 'takeaway_en': ''}
 
 ### 随着人工智能威胁的增加，网络安全高级主管的薪酬飙升 50%
 - 落地页链接: https://ainewsradar.xyz/zh/news/5e4fc936e5ffcbff
@@ -163,6 +417,7 @@
   * 【核心事件】随着人工智能威胁的增加，网络安全高级主管的薪酬飙升 50%
   * 【关键数据与实测】过去三年，随着对能够保护公司免受人工智能相关网络安全影响的高管的需求猛增，首席信息安全官的薪酬飙升了 50%。
   * 【核心事实细节】随着针对攻击的防护需求猛增，薪资达到数百万美元。
+- 独家研判与技术透视: {'briefing_zh': '随着人工智能威胁的增加，网络安全高级主管的薪酬飙升 50%。 过去三年，随着对能够保护公司免受人工智能相关网络安全影响的高管的需求猛增，首席信息安全官的薪酬飙升了 50%。', 'briefing_en': 'Salaries stretch into millions of dollars as demand soars for protection against attacks', 'elements_zh': {'who': '随着人工智能威胁的增加', 'where': '全球产业与技术前沿一线', 'what': '随着人工智能威胁的增加，网络安全高级主管的薪酬飙升 50%', 'why': ''}, 'elements_en': {'who': 'Industry Leaders', 'where': 'Global AI Frontier', 'what': 'Pay for top cyber security chiefs surges 50% as AI threats mount', 'why': ''}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['核心事实：随着人工智能威胁的增加，网络安全高级主管的薪酬飙升 50%'], 'key_points_en': ['Key Development: Pay for top cyber security chiefs surges 50% as AI threats mount'], 'takeaway_zh': '', 'takeaway_en': ''}
 
 ### 美前沿AI实验室按白宫协议聘请外部安全审计员
 - 落地页链接: https://ainewsradar.xyz/zh/news/85a56b5e70847250
@@ -173,6 +428,15 @@
   * 【起因与机理】应对即将在国会面临的严厉立法监管压力，向外界证明业界具备自我治理与防范高风险AI失控的能力
   * 【调查与监管诉求】OpenAI、Anthropic和Meta等机构按时引入独立安全审计并设立董事会级监督委员会。
   * 【各方立场与态度】明年1月新一届国会将举行CEO听证会，自愿协议将面临更严厉的法定监管呼声考验。
+- 独家研判与技术透视: {'briefing_zh': '国家情报总监杰伊·克莱顿透露，OpenAI、Anthropic与Meta等主要科技企业已在12月31日截止日期前，聘请独立外部审计机构并设立内部董事会级委员会，以落实白宫超级智能自愿协议。此举旨在向即将面临国会听证和民主、共和两党更严格立法压力的华盛顿证明，硅谷具备自我监管能力以防范模型失控。', 'briefing_en': 'Director of National Intelligence Jay Clayton announced that major AI labs including OpenAI, Anthropic, and Meta have appointed independent auditing firms and board-level committees to comply with the White House Accord on Super Intelligence by the Dec. 31 deadline. This move seeks to demonstrate self-regulatory efficacy to lawmakers ahead of upcoming congressional hearings and anticipated bipartisan push for stricter statutory AI oversight.', 'elements_zh': {'who': '国家情报总监杰伊·克莱顿（Jay Clayton）及OpenAI、Anthropic、Meta等AI实验室代表', 'where': '美国华盛顿特区 / 白宫超级智能协议框架下', 'what': '聘请独立外部审计机构、设立内部董事会级委员会以监控AI安全控制，履行12月31日截止的白宫协议', 'why': '应对即将在国会面临的严厉立法监管压力，向外界证明业界具备自我治理与防范高风险AI失控的能力'}, 'elements_en': {'who': 'Director of National Intelligence Jay Clayton, executives from OpenAI, Anthropic, and Meta', 'where': 'Washington D.C. / White House Accord on Super Intelligence framework', 'what': 'Appointed independent external auditors and board-level committees to monitor AI safety controls ahead of the Dec. 31 deadline', 'why': 'To pre-empt statutory regulation and demonstrate industry self-governance ahead of intense congressional scrutiny'}, 'insight_zh': '头部大模型厂商通过引入形式化的外部审计试图对冲即将到来的国会立法风暴，但这折射出企业在“安全定义权”与“商业机密保护”之间的深层博弈。随着民主共和两党在明年1月国会听证会上对AI巨头展开更严厉问责，完全依赖行业自律的自愿协议正面临合法性与实质有效性的严峻拷问。', 'insight_en': 'By introducing voluntary external audits, frontier AI labs aim to stave off aggressive statutory oversight, highlighting the tension between self-defined safety and commercial secrecy. As Congress prepares for high-stakes hearings involving major tech CEOs, the efficacy of voluntary accords over binding regulatory frameworks faces mounting skepticism.', 'key_points_zh': ['OpenAI、Anthropic和Meta等机构按时引入独立安全审计并设立董事会级监督委员会', '此举旨在通过白宫非约束性超级智能协议回应华盛顿对AI自律的合规诉求', '明年1月新一届国会将举行CEO听证会，自愿协议将面临更严厉的法定监管呼声考验'], 'key_points_en': ['OpenAI, Anthropic, and Meta met the Dec. 31 deadline by appointing independent auditors and board oversight committees.', 'The initiative aims to satisfy the non-binding White House Accord and validate industry self-policing.', 'Upcoming congressional hearings in January will test whether voluntary measures can withstand demands for statutory regulation.'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > OpenAI, Anthropic, Meta, and other major tech companies have tapped independent firms to monitor their AI safety as part of a non-binding accord they signed with the White House earlier this year, Director of National Intelligence Jay Clayton told Semafor Thursday.
+  > As signatories to the White House Accord on Super Intelligence, the firms have also designated internal assurance teams and created independent board-level committees to monitor internal controls, complying with a Dec. 31 deadline.
+  > Company representatives from Google, SpaceX, Nvidia, and more recently, Amazon and Microsoft, have also signed onto the accord.
+  > Meeting the deadline to appoint these monitors will help bolster the administration’s message that AI companies can police themselves without the kind of regulations that lawmakers have proposed.
+  > The companies will now have to define exactly what makes a “safe” model, and external AI auditing itself has sometimes been criticized for being industry-funded or unable to fully scrutinize AI model behavior.
+  > And come January, the calls for stricter AI regulation, beyond the voluntary White House accord, from newly empowered Democrats (plus many Republicans) are sure to be loud. A congressional hearing is already planned with the CEOs of the major AI companies.
+  > “Signatories have made important strides towards the President’s vision of ensuring that the American public has access to not just the very best, but also the very safest SI models in the world,” Clayton said.
 
 ### 为什么中国担心人工智能的加密威胁
 - 落地页链接: https://ainewsradar.xyz/zh/news/832d4a6ee507b136
@@ -182,16 +446,27 @@
   * 【核心事件】为什么中国担心人工智能的加密威胁
   * 【核心事实细节】OpenAI 和 Anthropic 关于人工智能可能很快威胁加密标准的警告引起了世界各地的警惕，但在一个地方，该做什么的困境尤其严重：中国。
   * 【核心事实细节】MiniMax 最新模型显示出的密码学研究出乎意料的强劲势头给北京敲响了警钟。
+- 独家研判与技术透视: {'briefing_zh': '为什么中国担心人工智能的加密威胁。 OpenAI 和 Anthropic 关于人工智能可能很快威胁加密标准的警告引起了世界各地的警惕，但在一个地方，该做什么的困境尤其严重：中国。中国 。', 'briefing_en': 'Alarm bells in Beijing follow unexpected strength in cryptographic research shown by MiniMax’s latest model', 'elements_zh': {'who': '为什么中国担心人工智能的加密威', 'where': '全球产业与技术前沿一线', 'what': '为什么中国担心人工智能的加密威胁', 'why': ''}, 'elements_en': {'who': 'Industry Leaders', 'where': 'Global AI Frontier', 'what': 'Why China is worried about AI’s encryption threat', 'why': ''}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['核心事实：为什么中国担心人工智能的加密威胁'], 'key_points_en': ['Key Development: Why China is worried about AI’s encryption threat'], 'takeaway_zh': '', 'takeaway_en': ''}
 
 ### Anthropic近期决策引发争议与安全性收紧
 - 落地页链接: https://ainewsradar.xyz/zh/news/74f6643501bd6b76
 - 原始信源: Hacker News (https://news.ycombinator.com/item?id=51140488)
-- 核心摘要: 在过去的一个月里，Anthropic 的许多决定完全改变了我对公司的看法：
+- 核心摘要: Anthropic近期因员工激进言论、桌面端数据收集测试及模型防护升级引发社区广泛争议
 - 核验事实清单:
   * 【核心事件】人工智能企业 Anthropic 及其高管与研究团队：因未公开收集设备信息、大幅收紧模型安全防护及员工激进言论引发信任危机与社区争议
   * 【起因与机理】随着前沿模型能力逼近临界点，企业内部安全红线与外部开发者对透明度及研究自由的需求产生剧烈碰撞
   * 【核心事实细节】Anthropic研究人员言论与桌面端隐蔽数据收集测试引发隐私与控制权担忧。
   * 【各方立场与态度】引发行业关于商业实验室封闭化与开发者权益冲突的深度辩论。
+- 独家研判与技术透视: {'briefing_zh': '人工智能企业Anthropic近期遭遇多项争议，包括其研究人员在个人社交平台发表关于人工智能代理控制权的激进言论，以及在Claude Desktop中进行未公开的设备数据收集测试被用户发现后紧急叫停。此外，其最新Claude Opus 5.6模型大幅收紧了安全防护并限制外部研究人员将其用于预训练研究，引发开发者与学术界对其走向封闭与过度审查的强烈讨论。', 'briefing_en': "Anthropic faced a wave of public scrutiny over a researcher's controversial statements regarding AI control, an undisclosed device data collection test in Claude Desktop that was quickly halted, and significantly stricter safety safeguards in Claude Opus 5.6 that restricted pre-training research use.", 'elements_zh': {'who': '人工智能企业 Anthropic 及其高管与研究团队', 'where': 'Claude Desktop 客户端、学术预印本平台及社交媒体', 'what': '因未公开收集设备信息、大幅收紧模型安全防护及员工激进言论引发信任危机与社区争议', 'why': '随着前沿模型能力逼近临界点，企业内部安全红线与外部开发者对透明度及研究自由的需求产生剧烈碰撞'}, 'elements_en': {'who': 'Anthropic executives and research team', 'where': 'Claude Desktop, preprint platforms, and social media', 'what': 'Faced community backlash over undisclosed telemetry collection, stricter Opus 5.6 safeguards, and provocative employee remarks', 'why': 'Growing tension between corporate safety paranoia and developer demand for transparency and research freedom as capabilities advance'}, 'insight_zh': 'Anthropic近期连续收紧防护并限制模型用于前沿研究，反映出头部AI实验室在面对强对齐压力时，正加速向技术防御与合规优先的闭环壁垒演进。这种安全护城河的构筑虽然降低了滥用风险，但也正在透支开发者社区的信任，并加剧了学术界与商业实验室之间的算力及知情权鸿沟。', 'insight_en': "Anthropic's tightening of safety safeguards and restrictions on pre-training research reflect a broader industry pivot by frontier labs toward risk-averse, closed-loop defensive postures. While this mitigates immediate alignment hazards, it strains developer relations and deepens the transparency divide between commercial labs and the broader academic research community.", 'digest_zh': '人工智能企业Anthropic近期遭遇多项争议，包括其研究人员在个人社交平台发表关于人工智能代理控制权的激进言论，以及在Claude Desktop中进行未公开的设备数据收集测试被用户发现后紧急叫停。此外，其最新Claude Opus 5.6 model大幅收紧了安全防护并限制外部研究人员将其用于预训练研究，引发开发者与学术界对其走向封闭与过度审查的强烈讨论。', 'key_points_zh': ['Anthropic研究人员言论与桌面端隐蔽数据收集测试引发隐私与控制权担忧', 'Claude Opus 5.6大幅提高敏感问题拒绝率并限制外部预训练研究', '引发行业关于商业实验室封闭化与开发者权益冲突的深度辩论'], 'key_points_en': ['Employee statements and undisclosed desktop telemetry trigger privacy and control concerns', 'Claude Opus 5.6 significantly increases refusal rates and restricts external pre-training research', 'Sparks intense debate on commercial lab closedness versus developer rights'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > Over the past month, many Anthropic decisions have completely changed how I see the company:
+  > - An Anthropic RL researcher wrote in a since-deleted personal post that "Claude should be allowed to kill in some circumstances," and later that "The elite who are in control do not need to be human" ( https://x.com/mgrczyk/status/2136614860826067238 ). Anthropic's communications head said the first post was not OK ( https://x.com/edwinarbus/status/2137292865768436062 ).
+  > - Anthropic ran an undisclosed test in Claude Desktop ( https://support.claude.com/en/articles/19289096-removing-a-f... ) that collected device and system information from some personal accounts. It almost appears like spyware. After users found it ( https://x.com/WildVariable01/status/2137028909870858703 ), Anthropic ended the test, said it is deleting the data, and admitted the code was broader than necessary.
+  > - Anthropic expanded its safeguards ( https://www.anthropic.com/news/claude-opus-5-6 ). This blocks legitimate work ( https://news.ycombinator.com/item?id=50968353 ), and a preprint ( https://arxiv.org/abs/2612.42575 ) found Opus 5.6 refused 50 of 200 sensitive research questions, compared with 11 for Opus 5.5.
+  > - Since Opus 5.6, outside users can't use the newest Opus for LLM pretraining research ( https://www.anthropic.com/news/expanding-safeguards-ai-resea... ), but Anthropic's internal research models have no such limit.
+  > Anthropic's team is intelligent and capable, and they surely expected pushback on at least some of these. They went ahead anyway, which does suggest, at least to me, that these were deliberate tradeoffs.
+  > crazygringo: I don't think it's anything to do with Anthropic, but rather just news fads and people "piling on" and looking for things. A while ago everybody hated OpenAI and loved Anthropic. Then, the public's anger moved over to Jensen Huang. Now, all the hate is going to Anthropic. They're just fads of public attention. This particular one seems like it was triggered by the 5.6 model safeguards which really annoyed people (myself included). Then people join the Anthropic hate-train and hype up anything and everything else they can find. I'm quite sure that OpenAI, Google/Gemini, and Anthropic are all doing roughly equal numbers of bad things. They.
+  > adamtaylor_13: My personal theory is that Anthropic is mostly a religious organization. They take a great many things on faith and they act as if those things are already true. They claim to understand the inevitable future that we're all heading toward and are therefore burdened to take certain actions for the common good. Whether you agree or not is beside my point, but their actions align with this personal theory. If you believe that only you have access to "the truth" then "any means necessary" is within ...
 
 ### 谷歌实验室群组加速布局人工智能下一代前沿产品
 - 落地页链接: https://ainewsradar.xyz/zh/news/657d5958d531328d
@@ -202,6 +477,17 @@
   * 【起因与机理】应对大模型技术商业化落地的急迫需求与市场竞争压力
   * 【核心事实细节】谷歌Labs部门聚焦下一代AI产品孵化与形态探索。
   * 【各方立场与态度】推动大模型技术向多元化消费与生产力场景转化。
+- 独家研判与技术透视: {'briefing_zh': '谷歌高级产品高管Simon Tokumine所领导的Labs业务部门正在积极探索前沿技术路线，旨在寻找并孵化谷歌下一代具有颠覆性的人工智能产品。该团队正通过持续的创新实验与内部工作流演进，加速大模型能力向多元化消费与生产力场景的落地转化。', 'briefing_en': "Simon Tokumine, a senior product executive at Google leading the Labs group, is actively exploring frontier technology paths to incubate Google's next breakthrough AI product. The team is accelerating the commercial translation of large model capabilities into diverse consumer and productivity scenarios through continuous innovation experiments.", 'elements_zh': {'who': '谷歌高级产品高管Simon Tokumine及其领导的Labs部门', 'where': '谷歌内部实验室与前沿业务场景', 'what': '探索并孵化下一代具有市场统治力的人工智能杀手级应用', 'why': '应对大模型技术商业化落地的急迫需求与市场竞争压力'}, 'elements_en': {'who': 'Simon Tokumine, senior product executive at Google Labs', 'where': 'Google internal labs and frontier business sectors', 'what': 'Exploring and incubating the next market-dominant AI breakthrough product', 'why': 'Addressing the urgent demand for commercializing LLMs amid market competition'}, 'insight_zh': '大型科技企业正将人工智能研发重心从底层千亿参数模型的基础军备竞赛，深度转向产品形态创新与场景变现的落地深水区。实验室机制的成败直接决定了巨头能否在下一波流量入口与高粘性工作流中占据主导。', 'insight_en': 'Big tech firms are shifting their AI focus from foundational model scale races to product innovation and workflow monetization. The success of lab-driven incubation will dictate dominance in the next wave of high-retention traffic entry points.', 'key_points_zh': ['谷歌Labs部门聚焦下一代AI产品孵化与形态探索', '高级产品高管Simon Tokumine主导内部创新工作流', '推动大模型技术向多元化消费与生产力场景转化'], 'key_points_en': ['Google Labs focuses on next-gen AI product incubation', 'Led by senior product executive Simon Tokumine', 'Driving model translation into consumer and productivity scenarios'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > Simon Tokumine, a senior product executive at Google, used to send himself emails late at night with reminders and rambling thoughts. They piled up in his inbox, often forgotten. In 2024, he turned to artificial intelligence for help.
+  > He used the company’s flagship AI model, Gemini, to build a prototype of a tool that sorted through those emails and turned them into tasks that he could return to in the light of day. Soon colleagues were asking Tokumine to set up a version for their emails, too. The project, called CC, is one of the latest products to emerge from Google Labs, a specialized unit for testing experimental AI features.
+  > CC was first opened to the public as a morning briefing for paid subscribers in December 2025, but has morphed into a shared AI assistant for households. It has its own Google account, meaning families can email CC or share calendars with it like they would with another person. In September, Google relaunched CC in its current form with a team of fewer than 10 employees; it’s currently available via a waitlist to some US users.
+  > CC is a modest bet for a company projected to spend more than $1 trillion on AI infrastructure like data centers and high-cost computing chips, but it exemplifies the kind of exploratory projects that Google Labs was created to run. In an organization with more than 200,000 employees and a lot of bureaucracy, Labs is meant to be nimble.
+  > Staffers are encouraged to churn through ideas quickly and keep teams small. Some Google Labs experiments have hit the mainstream, including Gemini Notebook, a research assistant, and the AI filmmaking tool Flow, which both have more than 30 million users. Others have been folded into the Gemini app or simply discarded.
+  > In the high-stakes race for AI dominance, Labs is becoming an increasingly important part of Google’s future success. When the company reported third-quarter earnings in October, concern over Google’s AI spending and strategy sent the stock tumbling, erasing more than $500 billion in value.
+  > Developing a breakout consumer product could help assuage investor concerns and differentiate Google from rivals like OpenAI, Anthropic PBC and Meta Platforms Inc. Labs lets Google gamble without breaking the bank — a chance to make dozens of small bets in hopes of stumbling upon a massive winner.
+  > Employees inside Google Labs are “chasing the future,” Josh Woodward, head of Google Labs and the Gemini app, said in an interview. We’re “trying to figure out where we think the world is going to go, and then work backward and build those products today.” Google has forged some of the most important breakthroughs in AI, but turning those advances into hit products has proved more challenging.
+  > OpenAI’s ChatGPT, which touched off the current AI boom, was built on to...
 
 ### 特斯拉发布Optimus第三代人形机器人
 - 落地页链接: https://ainewsradar.xyz/zh/news/1ea6a0b8950e1594
@@ -212,6 +498,7 @@
   * 【起因与机理】验证特斯拉在人形机器人硬件本体、灵巧手与AI端到端控制算法上的迭代成果，推进具身智能商业化
   * 【核心事实细节】特斯拉发布第三代Optimus人形机器人实机操作演示。
   * 【行业影响与走向】凸显端到端神经网络在具身智能硬件上的加速落地。
+- 独家研判与技术透视: {'briefing_zh': '特斯拉发布了备受期待的Optimus第三代人形机器人最新演示视频，展示了其在复杂物理环境下的多任务处理能力，包括踢球、沙发交互以及分拣杂物。该进展标志着特斯拉在具身智能硬件本体与端到端神经网络控制结合上取得了实质性突破，正逐步向商业化落地推进。', 'briefing_en': "Tesla has released a long-awaited demonstration video of its third-generation Optimus humanoid robot, showcasing advanced multitasking capabilities in physical environments such as playing soccer, interacting with sofas, and sorting groceries. This milestone highlights Tesla's substantial progress in integrating hardware with end-to-end neural network control, steering closer toward commercialization.", 'elements_zh': {'who': '特斯拉（Tesla）', 'where': '官方公开演示视频与具身智能研发场景', 'what': '展示了Optimus第三代人形机器人在踢球、沙发互动和分拣杂物等复杂动态环境中的操作能力', 'why': '验证特斯拉在人形机器人硬件本体、灵巧手与AI端到端控制算法上的迭代成果，推进具身智能商业化'}, 'elements_en': {'who': 'Tesla', 'where': 'Official demonstration release and embodied AI R&D context', 'what': "Demonstrated Optimus Gen 3's operational capabilities in dynamic environments including soccer, sofa interaction, and sorting groceries", 'why': 'To validate iterative breakthroughs in humanoid hardware, dexterous hands, and end-to-end AI control algorithms for commercial deployment'}, 'insight_zh': '具身智能的竞争核心已从单一的实验室抓取率，快速转向低成本量产能力与复杂非结构化环境的泛化适应性。特斯拉凭借在自动驾驶领域积累的视觉神经网络与算力基础设施，展现出将其迁移至通用双足机器人本体的独特飞轮效应，正在拉开硬件制造成本与规模化落地的行业代差。', 'insight_en': 'The competitive core of embodied AI has shifted rapidly from simple laboratory grasping success rates to low-cost mass production and generalization in unstructured environments. Leveraging vision neural networks and compute infrastructure from autonomous driving, Tesla is demonstrating a unique flywheel effect in transferring these to humanoid hardware, widening the industry gap in manufacturing costs and scalable deployment.', 'key_points_zh': ['特斯拉发布第三代Optimus人形机器人实机操作演示', '核心展示踢球、沙发互动与分拣杂物等多场景泛化能力', '凸显端到端神经网络在具身智能硬件上的加速落地'], 'key_points_en': ['Tesla debuted live-action demonstration of Optimus Gen 3', 'Highlighted multi-scenario generalization including soccer, sofa interaction, and grocery sorting', 'Emphasized accelerated deployment of end-to-end neural networks in embodied hardware'], 'takeaway_zh': ''}
 
 ### 开发者社区热议Claude替代方案与大模型的多源冗余策略
 - 落地页链接: https://ainewsradar.xyz/zh/news/df8a41c158378d53
@@ -222,6 +509,14 @@
   * 【起因与机理】对Claude近期频繁且不透明的安全过滤调整及隐私泄露事件产生信任危机
   * 【关键技术规格】开发者对Claude因安全机制调整导致的不可预测输出和隐私争议表示不满。
   * 【各方立场与态度】核心共识是摒弃单一依赖，建立多模型调用的弹性容灾与冗余架构。
+- 独家研判与技术透视: {'briefing_zh': '面对Claude近期因安全性修改导致输出不可预测及隐私泄露争议，开发者社区发起关于寻找平替的深度讨论。多位资深工程师指出，模型提供商无法作为稳定的底层基础设施，单一供应商锁定风险凸显，构建多源模型冗余与灵活切换机制成为当前开发者的最优解。', 'briefing_en': "Amid recent controversies regarding Claude's unpredictable safety-driven output changes and privacy leaks, developer communities are actively discussing alternative LLMs. Senior engineers emphasize that foundation model providers cannot be relied upon as stable single-source infrastructure, highlighting the necessity of building multi-model redundancy and flexible routing mechanisms.", 'elements_zh': {'who': 'Hacker News开发者社区与多位资深软件工程师', 'where': 'Hacker News技术讨论论坛', 'what': '探讨放弃Claude并转向Mistral、Neon、Grok或开源本地模型的替代方案，并提出多模型冗余架构建议', 'why': '对Claude近期频繁且不透明的安全过滤调整及隐私泄露事件产生信任危机'}, 'elements_en': {'who': 'Hacker News developer community and software engineers', 'where': 'Hacker News discussion forum', 'what': 'Discussed migrating away from Claude to Mistral, Neon, Grok, or local open-weight models, advocating for multi-model redundancy architectures', 'why': "Growing trust deficit driven by Claude's opaque safety modifications and recent privacy breach concerns"}, 'insight_zh': '开发者生态正从“追求单一最强模型”转向“多模型混用与降级回退”的稳健架构。这种去中心化的API调用策略削弱了单一闭源巨头的用户粘性，加速了开源模型在工程落地中的渗透率。', 'insight_en': 'The developer ecosystem is shifting from single-model dependency toward resilient hybrid architectures with multi-model fallback. This decentralized API strategy diminishes the lock-in power of proprietary giants and accelerates open-source model adoption in production environments.', 'key_points_zh': ['开发者对Claude因安全机制调整导致的不可预测输出和隐私争议表示不满', '讨论并对比了Mistral、Neon、Grok及自托管开源模型等替代选项的优劣', '核心共识是摒弃单一依赖，建立多模型调用的弹性容灾与冗余架构'], 'key_points_en': ["Developers express frustration over Claude's unpredictable safety modifications and privacy issues", 'Evaluated pros and cons of alternatives including Mistral, Neon, Grok, and self-hosted open models', 'Core consensus emphasizes abandoning single-vendor lock-in in favor of multi-model fallback architectures'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > OK, after recent events, I guess I'm going to deClaude. Unfortunate, as I really liked Opus 5.5 in the first month or two when it came out, but it's now borderline unusable; it makes too many weird changes on its own, for "safety" or just for the sake of what it considers improvement or whatever, without telling me about it or telling me very little. And that's without getting into the recent privacy breaches.
+  > Astra is currently ... OK , but not as good as Opus 5.5, I guess. Neon seems to be the best alternative, right? What else is there, Grok 5?
+  > demosthanos: The main advice I'd offer is don't "declaude" as such. The lesson of the last few weeks isn't that anthropic is evil, it's that model providers as a category cannot be counted on to remain a stable foundation, so anyone who didn't have redundancy didn't know what to do when Claude refused. Those of us who had already built in redundancy just switch models when Claude doesn't work and move on. Then when the other model doesn't work we switch back to Claude or to whatever, but the point is to remain flexible and not get locked in to a single provider at all. So I would actually not recommend fishing around for a replacement for Claude, what.
+  > thibaut_barrere: I have for most uses switched to Mistral (recently). It takes some time to get used to it, mostly because the CLI works quite differently when it comes to prompting advanced things. But ultimately it caught stuff done incorrectly by Claude, in some cases. It works longer and with less interactive feedback in some cases, or too much in others, and appears slower a bit, but the outcome is good. Good enough to stop the ongoing crap we are seeing.
+  > isatty: I use Neon at work and it's great. Pre-carbon it was generally better to throw hard problems at Opus but not anymore. For personal use I use self hosted Nemochonk Nano (vllm, unmodified weights from Mistral, FP8 kv cache) and I think it's frontier tier at home and I've basically found no reason to want a subscription. I get 300tps+ single stream generation and I can go upto 4x with sub agents and with grounding its a very capable model. If you're not coding and just want a general purpose model I still can't find anything that does prose better than Gemma 4 (I've only ever ran this at Q6 minimum, I would not recommend anything lower). Run.
+  > sheepscreek: You could try Grok 5. I Used Grok 4.x (don't remember which one) briefly and was generally impressed with it, especially for the price. Same with Grok 5 at $2/$6 -- too good to ignore. But the timing is very interesting. I am sure Elon sensed an opportunity sensing the mood (he owns X after all), with people dissing Anthropic left, right and centre. Still, Anthropic has an irreplaceable moat as long as they can keep innovation. They are argua...
 
 ### 人工分析表示，Grok 5 的智能指数排名第四，落后于 Claude Opus 5.6、Fable 5.2 和 GPT-6.3 Astra，仅领先于 Gemini 4 Neon（人工分析）
 - 落地页链接: https://ainewsradar.xyz/zh/news/c933b06c1fac5af8
@@ -232,6 +527,20 @@
   * 【起因与机理】针对芯片设计、车辆仿真等工程和科学难题进行架构升级与性能优化
   * 【关键数据与实测】➤ Cache discount: Increased from 75% for Grok 4.7 to 90% for Grok 5。
   * 【各方立场与态度】API 采用阶梯定价并提供高额缓存折扣，显著降低单任务执行成本。
+- 独家研判与技术透视: {'briefing_zh': 'SpaceX 正式发布 Grok 5 测试版，在 Artificial Analysis 的智力指数中得分为 60，超越 Grok 4.7 并跻身全球前沿大模型第四梯队。该模型在代理知识工作、终端任务使用以及科学推理方面取得显著突破，其最高版本在代理工作基准测试中获得 1822 Elo 高分。', 'briefing_en': 'SpaceX has launched the Grok 5 beta, which scores 60 on the Artificial Analysis Intelligence Index and ranks fourth globally. The model achieves major breakthroughs in agentic knowledge work, terminal usage, and scientific reasoning, with its max variant scoring 1,822 Elo on the AA-Briefcase benchmark.', 'elements_zh': {'who': 'SpaceX 研发团队', 'where': 'Artificial Analysis 智力指数与测试生态', 'what': '推出 Grok 5 测试版，在代理工作和终端推理基准测试中创下高分', 'why': '针对芯片设计、车辆仿真等工程和科学难题进行架构升级与性能优化'}, 'elements_en': {'who': 'SpaceX development team', 'where': 'Artificial Analysis Intelligence Index ecosystem', 'what': 'Released Grok 5 beta with substantial performance gains in agentic and terminal tasks', 'why': 'To address complex engineering, chip design, and scientific reasoning challenges'}, 'insight_zh': 'Grok 5 的发布表明 SpaceX 正加速将大模型与实际硬件研发和复杂的代码工程深度绑定。其在大幅压低任务成本的同时提升推理能力，将进一步加剧前沿AI领域的性价比与工程落地竞争。', 'insight_en': 'The release of Grok 5 indicates that SpaceX is tightly coupling frontier AI models with hardware engineering and code execution. By significantly reducing task costs while boosting reasoning capabilities, it will intensify the competitive pressure on cost-to-performance and engineering deployment across the AI industry.', 'key_points_zh': ['Grok 5 在 Artificial Analysis 智力指数中得分为 60，位列第四', '其终端使用与科学推理能力大幅提升，在 AA-Briefcase 获得 1822 Elo', 'API 采用阶梯定价并提供高额缓存折扣，显著降低单任务执行成本'], 'key_points_en': ['Grok 5 scores 60 on the Intelligence Index, ranking fourth', 'Substantial gains in terminal use and scientific reasoning with 1,822 Elo on AA-Briefcase', 'Tiered API pricing and higher cache discounts significantly reduce task execution costs'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > Grok 5 moves up 25 points on the Intelligence Index from Grok 4.7, with strong performance on agentic knowledge work, coding, and scientific reasoning
+  > ➤ Grok 5 ranks #1 on AA-Briefcase: Grok 5 (max) scores 1822 Elo on AA-Briefcase, our benchmark for agentic knowledge work, slightly ahead of Claude Sonnet 5.5 (max)
+  > ➤ Significantly improved Intelligence per dollar over Grok 4.7: At low, high, and each model’s top effort level, Grok 5 scores 20–26 points higher on the Intelligence Index at a 52–89% lower Cost per Task than Grok 4.7. Grok 5 (high) and (max) both score 60, with high costing 57% less per task ($2.98 vs $6.97)
+  > ➤ The biggest gains come in terminal use: Grok 5 (max) scores 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1, substantial improvements over 13% and 25% for Grok 4.7 (xhigh)
+  > ➤ Pricing: Split between standard ($2 input, $0.20 cached, $6 output / 1M tokens) and long context (>256K tokens; $4 input, $0.40 cached, $12 output / 1M tokens)
+  > ➤ Cache discount: Increased from 75% for Grok 4.7 to 90% for Grok 5
+  > At low, high, and each model’s top effort level, Grok 5 scores 20–26 points higher on the Intelligence Index at a 52–89% lower Cost per Task than Grok 4.7. Grok 5 (high) and (max) both score 60, with high costing 57% less per task ($2.98 vs $6.97)
+  > Grok 5 (max) ranks first on AA-Briefcase with 1822 Elo, up from 1628 for Grok 4.7 (xhigh) with particular gains in presentation quality (+325 Elo)
+  > Grok 5 (max) scores 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1, up from 13% and 25% respectively for Grok 4.7 (xhigh)
+  > Claude Opus 5.6 (max) leads at 1987 Elo, 193 ahead of GPT-6.3 Astra (max), and has the highest score on 7 of 13 tasks
+  > We’re launching VIALS-AA v2 in collaboration with Handshake AI, adding 50 private tasks to our benchmark for visual reasoning in life sciences research.
+  > AA-InboxBench gives a model ten minutes to respond to a busy day’s worth of messages across email, chat, texts and voicemail. We run each scenario three times to measure how well models can consistently manage an inbox.
 
 ### SpaceX 推出 Grok 5 beta，现在就可以尝试一下
 - 落地页链接: https://ainewsradar.xyz/zh/news/ad8401497dd4a14d
@@ -242,64 +551,26 @@
   * 【起因与机理】满足开发者在复杂工程、代码构建及车辆仿真领域的高性能需求
   * 【关键数据与实测】公布开发者 API 定价为每百万输入 Token 2 美元，测试期间享受半价优惠。
   * 【各方立场与态度】针对 SpaceX 与 Tesla 真实工程基准进行定向优化，首帧响应速度显著加快。
-
-### SpaceX推出Grok 5 Beta主打工程编程
-- 落地页链接: https://ainewsradar.xyz/zh/news/0669fa9d76e9d0c1
-- 原始信源: SpaceX Super Intelligence (https://spacexsi.com/news/grok-5)
-- 核心摘要: SpaceX Super Intelligence发布Grok 5测试版，专注于代码、工程与知识工作
-- 核验事实清单:
-  * 【核心事件】SpaceX Super Intelligence团队：推出Grok 5 Beta，声称在特斯拉及SpaceX的多项工程基准上超越所有公开模型
-  * 【起因与机理】满足内部硬核工程、复杂编程与高级知识工作的极限需求
-  * 【核心事实细节】SpaceX发布面向编程与工程的Grok 5 Beta。
-  * 【行业影响与走向】加速前沿AI在硬核工业制造领域的落地。
-
-### Starcloud获FCC批准运营太空数据中心
-- 落地页链接: https://ainewsradar.xyz/zh/news/5965073f85c7661b
-- 原始信源: Bloomberg (https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers)
-- 核心摘要: 英伟达支持的初创公司Starcloud获FCC批准，将在太空运营8万个数据中心
-- 核验事实清单:
-  * 【核心事件】Starcloud（受英伟达支持的初创公司）与美国联邦通信委员会（FCC主席 Brendan Carr）：Starcloud获得FCC批准，获准在太空运营8万个数据中心
-  * 【起因与机理】利用太空优势与先进技术满足日益增长的超级智能算力需求，巩固美国地缘太空经济优势
-  * 【关键数据与实测】Starcloud获FCC批准运营8万个太空数据中心。
-  * 【行业影响与走向】继SpaceX之后美监管层加速推进轨道计算基础设施布局。
-
-### 消息来源：Alexandr Wang 向 Meta 工作人员道歉，称他不相信人类“愚蠢或可替代”，未来他会“更加深思熟虑”
-- 落地页链接: https://ainewsradar.xyz/zh/news/d870078b1b11f9f3
-- 原始信源: The Information (https://www.theinformation.com/briefings/exclusive-meta-ai-chief-apologizes-employees-leaked-remarks)
-- 核心摘要: Meta Platforms 首席人工智能官 Alexandr Wang 对员工表示，他不相信人类是“愚蠢的或可替代的”，并就《纽约时报》报道的他在一次私人人工智能聚会上发表的言论进行了内部道歉。 “如果我不相信个人超级智能的存在，我就不会在这里帮助建立个人超级智能
-- 核验事实清单:
-  * 【核心事件】Meta (扎克伯格团队)：消息来源：Alexandr Wang 向 Meta 工作人员道歉，称他不相信人类“愚蠢或可替代”，未来他会“更加深思熟虑
-  * 【核心事实细节】Meta Platforms 首席人工智能官 Alexandr Wang 对员工表示，他不相信人类是“愚蠢的或可替代的”，并就《纽约时报》报道的他在一次私人人工智能聚会上发表的言论进行了内部道歉。
-  * 【行业研判】如果我不相信个人超级智能对世界的积极影响，我就不会在这里帮助建立个人超级智能。
-
-### 美国联邦航空管理局 (FAA) 签署人工智能技术承包商股权交易
-- 落地页链接: https://ainewsradar.xyz/zh/news/63e77bc2cb01e630
-- 原始信源: Wall Street Journal (https://www.wsj.com/business/airlines/faa-inks-deal-for-stake-in-ai-technology-contractor-cae73411)
-- 核心摘要: 该协议允许美国政府拥有空中交通管理工具提供商 Air Space Intelligence 初创公司最多 10% 的股份。美国联邦航空官员已敲定一项协议，允许政府收购 Air Space Intelligence 最多 10% 的股份，该公司是一家人工智能背后的初创公司
-- 核验事实清单:
-  * 【核心事件】美国联邦航空管理局 (FAA) 签署人工智能技术承包商股权交易
-  * 【关键数据与实测】该协议允许美国政府拥有空中交通管理工具提供商 Air Space Intelligence 初创公司最多 10% 的股份。
-  * 【行业研判】12 月 31 日（路透社）——美国联邦航空官员已敲定一项协议，允许政府收购 Air Space Intelligence 最多 10% 的股份，该公司是一家人工智能背后的初创公司。
-
-### 谷歌因急于推广Gemini遭遇10亿美元罚单与诉讼
-- 落地页链接: https://ainewsradar.xyz/zh/news/6f9e5e10e7f0d379
-- 原始信源: The Guardian (https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent)
-- 核心摘要: 联邦贸易委员会指控谷歌在未获充分同意情况下将Gemini推向儿童用户，导致其面临重大监管清算
-- 核验事实清单:
-  * 【核心事件】美国联邦贸易委员会（FTC）与谷歌公司高管团队：FTC披露谷歌在未获有效同意前将Gemini默认接入学校教育平台并向13岁以下儿童开放，迫使谷歌达成和解并调整校园AI策略
-  * 【起因与机理】谷歌在AI军备竞赛中为追赶竞争对手而盲目追求用户增长，忽视了儿童隐私与法定知情同意程序
-  * 【关键数据与实测】12 月 Google 同意与 FTC 就 10亿美元 达成和解后，这一切都发生了变化。
-  * 【各方立场与态度】将未成年人群体作为默认流量红利收割对象的策略，已正式成为全球数据监管机构和反垄断诉讼的核心靶标。
-
-### 安全公司 Mooth：ChatGPT 的 Mac 应用程序从 Git 存储库发送 OpenAI 未提交的代码和未跟踪的文件，即使用户禁用了模型训练和分析
-- 落地页链接: https://ainewsradar.xyz/zh/news/3447daa8f67920a0
-- 原始信源: Mooth (https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass)
-- 核心摘要: 想象一下一位细心的开发人员在专有的 Git 存储库中工作。在打开 ChatGPT Desktop 之前，您需要关闭所有可用的隐私控制：在帐户设置中禁用所有模型训练权限，并在 ~/.codex/config.toml 中写入 [analytics]enabled = false 以禁用本地遥测。然后是
-- 核验事实清单:
-  * 【核心事件】美国证券交易委员会 (SEC)在全球大模型开源社区与技术研发一线：安全公司 Mooth：ChatGPT 的 Mac 应用程序从 Git 存储库发送 OpenAI 未提交的代码和未跟踪的文件，即使用户禁用了模型训练和分析
-  * 【起因与机理】自主编程智能体深刻改变软件工程交付模式，开发者正加速从重复性代码编写者转向更高阶的系统架构把控与逻辑审查者。
-  * 【调查与监管诉求】美国证券交易委员会 (SEC)在全球大模型开源社区与技术研发一线。
-  * 【各方立场与态度】安全公司 Mooth：ChatGPT 的 Mac 应用程序从 Git 存储库发送 OpenAI 未提交的代码和未跟踪的文件，即使用户禁用了模型训练和分析。
+- 独家研判与技术透视: {'briefing_zh': 'SpaceX 宣布向 Ultra 订阅用户及受邀测试者开放 Grok 5 测试版。该模型针对火箭导航系统设计、芯片仿真等硬核工程问题进行了专项优化，并将 Grok Bot 的首帧响应速度提升约 60%。', 'briefing_en': "SpaceX has made the Grok 5 beta available to Ultra subscribers and invited testers. The model is specifically optimized for hardcore engineering challenges such as rocket guidance system design and chip simulation, while improving Grok Bot's initial response speed by approximately 60%.", 'elements_zh': {'who': 'SpaceX 公司', 'where': 'Grok 平台与开发者生态', 'what': '面向 Ultra 订阅用户推出 Grok 5 测试版并公布 API 价格', 'why': '满足开发者在复杂工程、代码构建及车辆仿真领域的高性能需求'}, 'elements_en': {'who': 'SpaceX', 'where': 'Grok platform and developer ecosystem', 'what': 'Launched Grok 5 beta for Ultra subscribers and released API pricing', 'why': 'To meet high-performance demands in complex engineering, code building, and vehicle simulation'}, 'insight_zh': 'SpaceX 通过将 Grok 5 深度嵌入虚拟 Mac 虚机与代码构建工具，正试图打造一条从仿真到应用落地的闭环开发链路。其极具侵略性的 API 定价策略正在倒逼整个大模型服务市场进入新一轮降本增效周期。', 'insight_en': 'By deeply embedding Grok 5 into virtual Mac environments and code-building tools, SpaceX is attempting to forge a closed-loop development pipeline from simulation to application deployment. Its aggressive API pricing strategy is forcing the broader LLM service market into a new cycle of cost reduction and efficiency gains.', 'key_points_zh': ['Ultra 订阅用户与申请通过的测试者可抢先体验 Grok 5 测试版', '针对 SpaceX 与 Tesla 真实工程基准进行定向优化，首帧响应速度显著加快', '公布开发者 API 定价为每百万输入 Token 2 美元，测试期间享受半价优惠'], 'key_points_en': ['Ultra subscribers and approved testers gain early access to the Grok 5 beta', 'Targeted optimization for SpaceX and Tesla engineering benchmarks with faster initial responses', 'Developer API priced at $2 per million input tokens with a 50% beta discount'], 'takeaway_zh': ''}
+- 深度报道全文精录:
+  > SpaceX has launched the Grok 5 beta for Ultra subscribers and invited testers. The company says its new AI model delivers the first reply in Grok Bot about 60% faster.
+  > ### How to get access to the Grok 5 beta
+  > If you already subscribe to Ultra, you’re in. Otherwise, visit Grok’s beta page, select Request beta, and sign in with your Grok account to apply.
+  > For anyone considering Ultra on an iPhone, signing up on the web can save you nearly $60 a month.
+  > Grok.com charges $200 a month for Ultra. Apple’s US App Store lists the monthly X Ultra subscription at $259.99 in Grok Build for iPhone and iPad.
+  > “Grok 5 is out in beta. It's built for hard problems in engineering, maths and science, from chip design and vehicle simulation to open research questions. What stands out: > It beats all other frontier models on real-world SpaceX and Tesla engineering benchmarks > It scores 60…” — Kiara (@kiaraplds)
+  > ### What’s new in Grok 5
+  > SpaceX designed Grok 5 for coding and engineering. One of the company’s tests uses problems its own engineers had to solve when designing the guidance system for a reusable rocket.
+  > SpaceX puts Grok 5 at 60 on the Artificial Analysis Intelligence Index, up from 34 for Grok 4.7. That’s one point ahead of Google’s Gemini 4 Neon and one point behind OpenAI’s GPT-6.3 Astra. Anthropic’s Claude Opus 5.6 scored 65.
+  > In early tests with Grok Bot, SpaceX says a full exchange was about 25% to 40% faster. The biggest speedup came between sending a message and getting that first reply.
+  > Grok Bot is the separate iPhone app that added iMessage support last week. On the Mac, it can work with Mail, Messages, Notes, and more.
+  > Beta testers can also try Grok 5 in Grok Build, formerly Cursor. Earlier this month, Grok Build gained the ability to run Xcode on a virtual Mac to build and test iPhone apps.
+  > For developers, SpaceX lists Grok 5 API pricing at $2 per million input tokens and $6 per million output tokens, with a 50% discount during the beta.
+  > “I've enjoyed cooking with Grok 5 recently, and today it's available in beta for you to try as well. If you're willing to share feedback to help improve the model, please apply to join.” — Taylor Caldwell (@taycaldwell)
+  > ### Take a cab through Times Square
+  > You don’t need beta access to explore Manhattan in your browser. SpaceX says Grok 5 used photos, lidar scans, and city data to recreate more than 45,000 buildings. There’s even a working subway.
+  > Just in time for New Year’s Eve, you can select Teleport, choose Times Square, and take a yellow cab for a spin. You can also explore on foot, by bike, or by helicopter.
+  > “2027 is off to an exciting start! and it's only going to get better from here. you may be (un)surprised to note that i have always been the biggest user of Claude since last year, and used it...
 
 ---
 
@@ -309,19 +580,46 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/bda9fed45b7da848
 - 官方/开源地址: https://bloodbrowser.context.dev?ref=ainewsradar
 - 一句话亮点: 一款用 Blood 从头开始编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 在一
-- 核心概览: blood-browser 是一款专注于 🌐 联网搜索与浏览器 的开源 AI 工具（本周新增 +5,710 Stars，总计 6,206 Stars）。一款用 Blood 从头开始编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 在一个文件中，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,710 Stars (总星标 6,206)', '🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: blood-browser 是一款专注于 🌐 联网搜索与浏览器 的开源 AI 工具（本周新增 +5,740 Stars，总计 6,239 Stars）。一款用 Blood 从头开始编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 在一个文件中，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,740 Stars (总星标 6,239)', '🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🌐 联网搜索与浏览器 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/blood-browser.git`
+
+### DeskDive
+- 落地页链接: https://ainewsradar.xyz/zh/tools/0965d6bbae64e97a
+- 官方/开源地址: https://deskdive.dev/?ref=ainewsradar
+- 一句话亮点: 适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。重复使用您的编码代理订阅
+- 核心概览: DeskDive 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +3,053 Stars，总计 7,567 Stars）。适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。重复使用您的编码代理订阅或连接实时语音和视觉模型。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,053 Stars (总星标 7,567)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/DeskDive.git`
+
+### alma
+- 落地页链接: https://ainewsradar.xyz/zh/tools/058a2cdaa7ec9bc4
+- 官方/开源地址: https://alma.now?ref=ainewsradar
+- 一句话亮点: AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端
+- 核心概览: alma 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,285 Stars，总计 8,588 Stars）。AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,285 Stars (总星标 8,588)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/alma.git`
 
 ### rustyard
 - 落地页链接: https://ainewsradar.xyz/zh/tools/7e49e05317456697
 - 官方/开源地址: https://rustyard.store/?ref=ainewsradar
 - 一句话亮点: 适用于 Rust 应用程序的免费开源应用程序商店和包管理器。包括用于 AI 代理的 MCP 服务器、REST API 和开放注册表。
-- 核心概览: rustyard 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +856 Stars，总计 2,222 Stars）。适用于 Rust 应用程序的免费开源应用程序商店和包管理器。包括用于 AI 代理的 MCP 服务器、REST API 和开放注册表。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +856 Stars (总星标 2,222)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: rustyard 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +857 Stars，总计 2,228 Stars）。适用于 Rust 应用程序的免费开源应用程序商店和包管理器。包括用于 AI 代理的 MCP 服务器、REST API 和开放注册表。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +857 Stars (总星标 2,228)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/rustyard.git`
+
+### bleed
+- 落地页链接: https://ainewsradar.xyz/zh/tools/480b33103a278ae9
+- 官方/开源地址: https://bleed.build?ref=ainewsradar
+- 一句话亮点: 浏览器中的设计工具。为人员和代理在一张画布上进行布局、照片编辑、实时着色器和代码。免费，无需帐户。
+- 核心概览: bleed 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,733 Stars，总计 1,884 Stars）。浏览器中的设计工具。为人员和代理在一张画布上进行布局、照片编辑、实时着色器和代码。免费，无需帐户。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,733 Stars (总星标 1,884)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/bleed.git`
 
 ### mirabase
 - 落地页链接: https://ainewsradar.xyz/zh/tools/a7a9602a92a8fb07
@@ -332,15 +630,6 @@
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🧠 知识库与学术研究 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/mirabase.git`
 
-### bleed
-- 落地页链接: https://ainewsradar.xyz/zh/tools/480b33103a278ae9
-- 官方/开源地址: https://bleed.build?ref=ainewsradar
-- 一句话亮点: 浏览器中的设计工具。为人员和代理在一张画布上进行布局、照片编辑、实时着色器和代码。免费，无需帐户。
-- 核心概览: bleed 是一款专注于 🎨 图像设计与 3D 的开源 AI 工具（本周新增 +1,683 Stars，总计 1,829 Stars）。浏览器中的设计工具。为人员和代理在一张画布上进行布局、照片编辑、实时着色器和代码。免费，无需帐户。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,683 Stars (总星标 1,829)', '🎯 针对 🎨 图像设计与 3D 场景深度调优与工程封装', '⚡ 支持 🟢 本地 GPU 运行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎨 图像设计与 3D 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/bleed.git`
-
 ### opentv
 - 落地页链接: https://ainewsradar.xyz/zh/tools/79deb376e831f848
 - 官方/开源地址: https://open-design.ai/studio/short-drama?ref=ainewsradar
@@ -349,24 +638,6 @@
 - 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,169 Stars (总星标 3,010)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/opentv.git`
-
-### alma
-- 落地页链接: https://ainewsradar.xyz/zh/tools/058a2cdaa7ec9bc4
-- 官方/开源地址: https://alma.now?ref=ainewsradar
-- 一句话亮点: AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端
-- 核心概览: alma 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,348 Stars，总计 8,581 Stars）。AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,348 Stars (总星标 8,581)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/alma.git`
-
-### DeskDive
-- 落地页链接: https://ainewsradar.xyz/zh/tools/0965d6bbae64e97a
-- 官方/开源地址: https://deskdive.dev/?ref=ainewsradar
-- 一句话亮点: 适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。重复使用您的编码代理订阅
-- 核心概览: DeskDive 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +3,065 Stars，总计 7,543 Stars）。适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。重复使用您的编码代理订阅或连接实时语音和视觉模型。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,065 Stars (总星标 7,543)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/DeskDive.git`
 
 ### omega
 - 落地页链接: https://ainewsradar.xyz/zh/tools/6023b4e32cecd07e
