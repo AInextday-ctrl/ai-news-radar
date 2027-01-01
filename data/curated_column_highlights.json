@@ -1,66 +1,68 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-01 08:18:22 UTC",
+  "generated_at": "2027-01-01 09:16:36 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-01 08:18:22 UTC",
+      "updated_at": "2027-01-01 09:16:36 UTC",
       "headline_item": {
-        "id": "2c1c1827b4578311",
+        "id": "b1f52ba9207d4e0d",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift",
-        "title_en": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+        "title_zh": "OpenAI桌面应用被曝无视隐私设置泄露本地代码",
+        "title_en": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
         "source": "THE DECODER",
         "author": "Matthias Bastian",
-        "cover_image": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
-        "image_url": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
-        "published_at": "2027-01-01T08:01:11+00:00",
-        "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
-        "event_summary_zh": "Anthropic 表示，它意外地与欺诈检测提供商 Sift 共享了页面 URL 以及 Claude 聊天、项目和工件的标题。大多数标题是 Claude 自动生成的摘要，但它们也可以逐字引用提示。某些 URL 可能包含预填充的提示或搜索词",
-        "event_summary_en": "Anthropic says it accidentally shared page URLs and the titles of Claude chats, projects, and artifacts with fraud detection provider Sift. Most titles are summaries that Claude generates automatically, but they can also quote prompts word for word. Some URLs may have included prefilled prompts or search terms. In a few cases, Sift may also have collected location data from mobile devices if users had given the Claude app permission to access it. Anthropic says it didn't share full conversation",
+        "cover_image": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+        "image_url": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+        "published_at": "2027-01-01T09:01:47+00:00",
+        "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+        "event_summary_zh": "OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能",
+        "event_summary_en": "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.",
         "core_facts_zh": [
-          "【核心事件】Anthropic (Claude 研发团队)：Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift",
-          "【核心事实细节】Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift。",
-          "【行业研判】在少数情况下，Sift 也可能有 co。"
+          "【核心事件】安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构：应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞",
+          "【起因与机理】应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关",
+          "【关键技术规格】研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更。",
+          "【各方立场与态度】OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患。"
         ],
         "core_facts_en": [
-          "[Core Event] Matthias Bastian: Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
-          "[Context & Motivation] Anthropic says it accidentally shared page URLs and the titles of Claude chats, projects, and artifacts with fraud detection provider Sift.",
-          "[Regulatory & Investigation Focus] Most titles are summaries that Claude generates automatically, but they can also quote prompts word for word.",
-          "[Industry Analysis] Anthropic says it didn't share full conversation."
+          "[Core Event] Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI: Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug",
+          "[Root Cause & Mechanism] Internal telemetry components failed to respect user-configured privacy toggles during repository interactions",
+          "[Key Technical Spec] Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings.",
+          "[Key Position & Outlook] OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design."
         ],
-        "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-        "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+        "industry_impact_zh": "大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。",
+        "industry_impact_en": "AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance."
       },
       "headlines": [
         {
-          "id": "2c1c1827b4578311",
+          "id": "b1f52ba9207d4e0d",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift",
-          "title_en": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+          "title_zh": "OpenAI桌面应用被曝无视隐私设置泄露本地代码",
+          "title_en": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
           "source": "THE DECODER",
           "author": "Matthias Bastian",
-          "cover_image": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
-          "image_url": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
-          "published_at": "2027-01-01T08:01:11+00:00",
-          "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
-          "event_summary_zh": "Anthropic 表示，它意外地与欺诈检测提供商 Sift 共享了页面 URL 以及 Claude 聊天、项目和工件的标题。大多数标题是 Claude 自动生成的摘要，但它们也可以逐字引用提示。某些 URL 可能包含预填充的提示或搜索词",
-          "event_summary_en": "Anthropic says it accidentally shared page URLs and the titles of Claude chats, projects, and artifacts with fraud detection provider Sift. Most titles are summaries that Claude generates automatically, but they can also quote prompts word for word. Some URLs may have included prefilled prompts or search terms. In a few cases, Sift may also have collected location data from mobile devices if users had given the Claude app permission to access it. Anthropic says it didn't share full conversation",
+          "cover_image": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+          "image_url": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+          "published_at": "2027-01-01T09:01:47+00:00",
+          "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+          "event_summary_zh": "OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能",
+          "event_summary_en": "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.",
           "core_facts_zh": [
-            "【核心事件】Anthropic (Claude 研发团队)：Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift",
-            "【核心事实细节】Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift。",
-            "【行业研判】在少数情况下，Sift 也可能有 co。"
+            "【核心事件】安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构：应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞",
+            "【起因与机理】应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关",
+            "【关键技术规格】研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更。",
+            "【各方立场与态度】OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患。"
           ],
           "core_facts_en": [
-            "[Core Event] Matthias Bastian: Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
-            "[Context & Motivation] Anthropic says it accidentally shared page URLs and the titles of Claude chats, projects, and artifacts with fraud detection provider Sift.",
-            "[Regulatory & Investigation Focus] Most titles are summaries that Claude generates automatically, but they can also quote prompts word for word.",
-            "[Industry Analysis] Anthropic says it didn't share full conversation."
+            "[Core Event] Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI: Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug",
+            "[Root Cause & Mechanism] Internal telemetry components failed to respect user-configured privacy toggles during repository interactions",
+            "[Key Technical Spec] Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings.",
+            "[Key Position & Outlook] OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design."
           ],
-          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
-          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
+          "industry_impact_zh": "大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。",
+          "industry_impact_en": "AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance."
         },
         {
           "id": "54ea937d980350d3",
@@ -123,7 +125,7 @@
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-01 08:18:27 UTC",
+      "updated_at": "2027-01-01 09:16:40 UTC",
       "author": "@river_ai_inc",
       "author_handle": "@river_ai_inc",
       "author_role_zh": "AI 先锋观察者",
@@ -157,7 +159,7 @@
           "topic_en": "@river_ai_inc",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 161.19,
+          "value_score": 160.51,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
@@ -194,7 +196,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.47,
+          "value_score": 153.79,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
@@ -231,7 +233,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.15,
+          "value_score": 151.47,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138711845947236352/img/go-caXtfBVbB9h3r.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138711845947236352/img/go-caXtfBVbB9h3r.jpg"
@@ -258,6 +260,44 @@
           "url": "https://x.com/HermesAgentTips/status/2138711901773377707"
         },
         {
+          "id": "133f0f1ddad29761",
+          "name": "@kimmonismus",
+          "handle": "@kimmonismus",
+          "role_zh": "AI 先锋观察者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_200x200.jpg",
+          "topic_zh": "算力与规模化",
+          "topic_en": "Scaling & Compute",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 151.12,
+          "image_url": "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
+          "media_urls": [
+            "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
+            "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
+          ],
+          "video_url": "https://video.twimg.com/amplify_video/2138698315344859136/vid/avc1/1920x1080/wtlNbf-U7H-69_kM.mp4?tag=29",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "绝对惊人！四个人，大约 60 天，大约 750 万美元的 GPU 时间：xAI 联合创始人 Igor Babuschkin 的初创公司 River AI 刚刚发布了一个 2.66T 参数开放权重基础模型。\n\nRiver-1-Base 具有 1M 代币上下文，使用的预训练计算量约为 DeepSeek V4 Pro Base 的一半。据该公司称，在 River 的 SWE-bench Verified 测试中，它的得分仍为 59.9%，而得分为 44.4%。\n\n您今天就可以下载权重，公司可以在上面训练自己的编码模型。年底了！\n\n美国队终于重返公开重量级比赛。 DeepSeek，轮到你了。",
+          "quote_en": "Absolutely amazing! Four people, about 60 days, roughly $7.5M in GPU time: River AI, the startup of xAI co-founder Igor Babuschkin, just released a 2.66T parameter open-weight base model.\n\nRiver-1-Base has a 1M token context and used about half the pretraining compute of DeepSeek V4 Pro Base. It still scores 59.9% vs 44.4% on River's SWE-bench Verified test, according to the company.\n\nYou can download the weights today, and companies can train their own coding models on top. Way to go to end the year!\n\nThe US is finally back in the open-weight race. DeepSeek, your turn.",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "62.4k",
+            "likes": "1.1k",
+            "comments": "55",
+            "retweets": "45",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2026-12-31T20:16:16+00:00",
+          "url": "https://x.com/kimmonismus/status/2138730982228242836"
+        },
+        {
           "id": "55808ba968da6449",
           "name": "@vishalsingh2972",
           "handle": "@vishalsingh2972",
@@ -268,7 +308,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 151.68,
+          "value_score": 151.1,
           "image_url": "https://pbs.twimg.com/media/Ha4_T6KaoAAqvF2.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Ha4_T6KaoAAqvF2.jpg?name=orig",
@@ -288,8 +328,8 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "17.7k",
-            "likes": "129",
+            "views": "18.0k",
+            "likes": "132",
             "comments": "9",
             "retweets": "15",
             "platform": "x",
@@ -297,50 +337,12 @@
           },
           "published_at": "2026-12-31T19:20:28+00:00",
           "url": "https://x.com/vishalsingh2972/status/2138716939233173886"
-        },
-        {
-          "id": "133f0f1ddad29761",
-          "name": "@kimmonismus",
-          "handle": "@kimmonismus",
-          "role_zh": "AI 先锋观察者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_200x200.jpg",
-          "topic_zh": "算力与规模化",
-          "topic_en": "Scaling & Compute",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 151.42,
-          "image_url": "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
-          "media_urls": [
-            "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
-            "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2138698315344859136/vid/avc1/1920x1080/wtlNbf-U7H-69_kM.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
-          "quote_zh": "绝对惊人！四个人，大约 60 天，大约 750 万美元的 GPU 时间：xAI 联合创始人 Igor Babuschkin 的初创公司 River AI 刚刚发布了一个 2.66T 参数开放权重基础模型。\n\nRiver-1-Base 具有 1M 代币上下文，使用的预训练计算量约为 DeepSeek V4 Pro Base 的一半。据该公司称，在 River 的 SWE-bench Verified 测试中，它的得分仍为 59.9%，而得分为 44.4%。\n\n您今天就可以下载权重，公司可以在上面训练自己的编码模型。年底了！\n\n美国队终于重返公开重量级比赛。 DeepSeek，轮到你了。",
-          "quote_en": "Absolutely amazing! Four people, about 60 days, roughly $7.5M in GPU time: River AI, the startup of xAI co-founder Igor Babuschkin, just released a 2.66T parameter open-weight base model.\n\nRiver-1-Base has a 1M token context and used about half the pretraining compute of DeepSeek V4 Pro Base. It still scores 59.9% vs 44.4% on River's SWE-bench Verified test, according to the company.\n\nYou can download the weights today, and companies can train their own coding models on top. Way to go to end the year!\n\nThe US is finally back in the open-weight race. DeepSeek, your turn.",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "60.2k",
-            "likes": "1.0k",
-            "comments": "54",
-            "retweets": "44",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2026-12-31T20:16:16+00:00",
-          "url": "https://x.com/kimmonismus/status/2138730982228242836"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-01 08:18:27 UTC",
+      "updated_at": "2027-01-01 09:16:40 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {

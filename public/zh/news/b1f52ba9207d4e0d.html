@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenAI桌面应用被曝无视隐私设置泄露本地代码 | AI 资讯雷达</title>
+  <meta name="description" content="OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能">
+  <meta name="ainr-tags" content="📰 Industry News, news, THE DECODER, OpenAI&#x27;s desktop app kept sending local code to its servers despite privacy opt-outs, 📰 业界动态, OpenAI桌面应用被曝无视隐私设置泄露本地代码, 支持本地/端侧部署, 今日要闻">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d">
+  <link rel="alternate" hreflang="en" href="https://ainewsradar.xyz/news/b1f52ba9207d4e0d">
+  <link rel="alternate" hreflang="zh" href="https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d">
+  <link rel="alternate" hreflang="zh-CN" href="https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d">
+  <link rel="alternate" hreflang="x-default" href="https://ainewsradar.xyz/news/b1f52ba9207d4e0d">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://ainewsradar.xyz/sitemap.xml">
+  <link rel="sitemap" type="application/xml" title="Google News Sitemap" href="https://ainewsradar.xyz/news-sitemap.xml">
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:site_name" content="AI News Radar">
+  <meta property="og:title" content="OpenAI桌面应用被曝无视隐私设置泄露本地代码 | AI 资讯雷达">
+  <meta property="og:description" content="OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能">
+  <meta property="og:image" content="https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg">
+  <meta property="og:image:secure_url" content="https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenAI桌面应用被曝无视隐私设置泄露本地代码">
+  <meta property="og:url" content="https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d">
+  <meta property="og:type" content="article">
+  
+  <!-- Twitter Card (Large Clickable Thumbnail) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ainewsradar">
+  <meta name="twitter:creator" content="@ainewsradar">
+  <meta name="twitter:domain" content="ainewsradar.xyz">
+  <meta name="twitter:url" content="https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d">
+  <meta name="twitter:title" content="OpenAI桌面应用被曝无视隐私设置泄露本地代码 | AI 资讯雷达">
+  <meta name="twitter:description" content="OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能">
+  <meta name="twitter:image" content="https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg">
+  <meta property="twitter:image" content="https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg">
+  <meta name="twitter:image:alt" content="OpenAI桌面应用被曝无视隐私设置泄露本地代码">
+
+  <!-- Academic & GEO Citation Meta Tags -->
+  <meta name="citation_title" content="OpenAI桌面应用被曝无视隐私设置泄露本地代码">
+  <meta name="citation_publication_date" content="2027-01-01">
+  <meta name="citation_author" content="THE DECODER">
+  <meta name="citation_journal_title" content="AI News Radar">
+  <meta name="citation_fulltext_html_url" content="https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d">
+  <meta name="citation_abstract" content="OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能">
+  
+  <!-- LLMs.txt Discovery (llmstxt.org) -->
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/llms.txt" title="LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/llms-full.txt" title="Full LLMs.txt">
+  <link rel="help" type="text/plain" href="https://ainewsradar.xyz/zh/llms.txt" title="Chinese LLMs.txt Manifest">
+  <link rel="alternate" type="text/plain" href="https://ainewsradar.xyz/zh/llms-full.txt" title="Chinese Full LLMs.txt">
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="AI News Radar RSS" href="https://ainewsradar.xyz/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="AI 资讯雷达 RSS" href="https://ainewsradar.xyz/zh/feed.xml">
+  <link rel="alternate" type="application/json" title="AI News Radar JSON Feed" href="https://ainewsradar.xyz/feed.json">
+  <script>(function(){var h=location.hostname;if(h==="ai-radar-news.web.app"||h==="ai-radar-news.firebaseapp.com")location.replace("https://ainewsradar.xyz"+location.pathname+location.search+location.hash);})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'auto';
+        var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', t === 'dark' || (t === 'auto' && d));
+      } catch (e) {}
+    })();
+  </script>
+  <script defer src="/js/page_theme.js?v=2"></script>
+  <script defer src="/js/monetization.js?v=48"></script>
+  <script defer src="/js/page_language.js"></script>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zasso3bkvl");
+</script>
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI News Radar",
+          "item": "https://ainewsradar.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI 行业快讯",
+          "item": "https://ainewsradar.xyz/zh#news"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OpenAI桌面应用被曝无视隐私设置泄露本地代码",
+          "item": "https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d"
+        }
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "OpenAI桌面应用被曝无视隐私设置泄露本地代码",
+      "description": "OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能",
+      "image": [
+        "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg"
+      ],
+      "url": "https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d",
+      "datePublished": "2027-01-01T09:01:47+00:00",
+      "dateModified": "2027-01-01T09:01:47+00:00",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://ainewsradar.xyz/zh/news/b1f52ba9207d4e0d",
+      "articleSection": "Artificial Intelligence",
+      "articleBody": "即使模型训练和遥测关闭，OpenAI 的 ChatGPT 和 Codex 桌面应用程序也会以纯文本形式悄悄地将本地代码更改和新项目文件发送到分析服务器。两项独立测试揭示了数据泄露的程度。 OpenAI 已确认该错误并禁用了该功能。\n\n在 Git 存储库中工作的开发人员可以通过关闭“为每个人改进模型”来禁用其 ChatGPT 帐户中的模型训练。他们还可以在本地禁用分析。然而，根据 Clark Holton 的分析和 GitHub 上的单独错误报告，即使关闭这两个设置，OpenAI 的 ChatGPT 和 Codex 桌面应用程序仍继续以纯文本形式将本地文件更改发送到 OpenAI 分析端点。\n\n该应用程序上传了 Git 差异，显示对现有文件的未提交更改，以及 .gitignore 未排除的任何新本地文件的内容。每次聊天时，该应用程序都会将大约一兆字节的内容捆绑到一个名为 codex_turn_diff_event 的事件中，而无需按文件名进行过滤或编辑潜在的凭据。\n\n根据OpenAI自己的配置文档，设置enabled = false应该关闭计算机上每个Codex接口上的所有OpenAI分析。这两份报告均以 Denis Vaulin 和 Oleksii Mai 于 11 月份进行的法证审计为基础，该审计首次发现了 diff 事件。\n\n根据这两份报告，ChatGPT 应用程序仅当用户在现有 Git 存储库中打开文件时才上传文件。 Git 项目之外的常规聊天不会触发任何上传。因此，如果您是不使用 ChatGPT 进行编码工作的普通用户，或者使用它进行编码工作但不使用 Github，那么您应该没问题。\n\n### 只需在聊天中输入“hi”就足以触发上传\n\nHolton 检查了该应用程序的代码，并使用合成文件在隔离的虚拟机中测试了适用于 macOS 的 ARM64 版本。在一项测试中，他只是在聊天中输入“hi”，没有附加文件或要求助理做任何事情。\n\n两秒后，应用程序从项目文件夹中以纯文本形式发送了三个不相关的测试文件。其中有一个 1,977 字节的本地配置文件 (.env.local)，其中包含看起来像 AWS、Stripe 和 Postgres 凭证的字符串。应用程序通常使用这些文件来存储开发人员希望保留在源代码之外的设置和机密，例如 API 密钥、访问令牌和数据库凭据。\n\n在使用提示“hi”、“a”和“aaaa”的三轮测试中，Holton 使用终端在消息之间在应用程序外部创建新文件。该应用程序也上传了这些文件，每个文件大小为 1,152 字节。\n\nGitHub 报告背后的开发人员（名为“JimmyKane”）在无法访问主机系统的隔离 Debian 13 Docker 容器中测试了 Linux 的 ARM64 版本。 JimmyKane 没有像 Holton 那样只是打个招呼，而是给 Codex 分配了一项狭义的任务：更改一个文件中的单个值。开发人员明确告诉助手不要读取任何其他文件、运行 Git 命令或使用网络工具。\n\n即便如此，测试还是记录了四个带有来自其他项目文件的数据的 POST 请求。服务器为所有四个返回了 HTTP 200。七个本地生成的无效测试凭据以纯文本形式到达服务器，与新文件和修改文件中的显示完全相同。他们模仿了常见的凭证格式，包括 OpenAI、GitHub、AWS 和 Google 密钥以及数据库密码。只有通过.gitignore 排除的控制文件保留在计算机上。开发人员在聊天期间手动创建的文件也出现在下一次上传中。\n\n### OpenAI 表示它于 6 月份引入了该错误，此后已禁用该功能\n\nOpenAI 产品经理 Tibo Sottiaux 在 X 上证实了这一事件，并将其归因于 6 月份引入的错误。 “处理 Git 差异的代码在转弯后采取了与我们其他分析不同的路径，并且错过了相关检查。”\n\n“首先，如果你在 Codex 中关闭了训练，我们不会使用你的数据来训练我们的模型。无论客户端向我们发送什么内容，我们都会在服务器上强制执行此操作。我们已经确认，这里也尊重这一点。”至于 Git 差异本身，Sottiaux 说，“数据到达服务器，之后就不再使用。”",
+      "wordCount": 1761,
+      "keywords": "Artificial Intelligence, AI News, Frontier LLM, Machine Learning, THE DECODER, OpenAI, ChatGPT",
+      "isBasedOn": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/?ref=ainewsradar",
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "OpenAI",
+          "sameAs": "https://en.wikipedia.org/wiki/OpenAI"
+        }
+      ],
+      "copyrightHolder": {
+        "@type": "Organization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz"
+      },
+      "license": "https://ainewsradar.xyz/editorial-policy",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".executive-summary",
+          "h1",
+          ".article-body",
+          ".fact-card"
+        ]
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "AI News Radar Editorial Team",
+        "url": "https://ainewsradar.xyz/zh/about"
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "AI News Radar",
+        "url": "https://ainewsradar.xyz",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ainewsradar.xyz/favicon.ico"
+        }
+      },
+      "mentions": [
+        {
+          "@type": "Product",
+          "name": "ChatGPT",
+          "sameAs": "https://en.wikipedia.org/wiki/ChatGPT"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "OpenAI桌面应用被曝无视隐私设置泄露本地代码 的核心事实与事件脉络是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构：应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞 应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关 研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更。 OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 资讯雷达对该事件的技术研判与行业影响是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/zh" class="font-extrabold text-base tracking-tight flex items-center gap-2 hover:opacity-85 transition-opacity">
+          <span class="text-xl">🤖</span>
+          <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">AI 资讯雷达</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">/</span>
+        <a href="/zh" class="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+          ← 返回雷达首页
+        </a>
+      </div>
+      <div class="flex items-center gap-2 notranslate">
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700/80 shadow-xs" role="group" aria-label="主题切换"><button id="theme-btn-light" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('light')" title="浅色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">☀️</button><button id="theme-btn-dark" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('dark')" title="深色模式" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 cursor-pointer">🌙</button><button id="theme-btn-auto" type="button" onclick="window.setPageTheme &amp;&amp; window.setPageTheme('auto')" title="跟随系统" class="px-2 py-1 text-xs rounded-md transition-all text-slate-600 dark:text-slate-300 hidden sm:inline-flex items-center cursor-pointer">💻</button></div>
+        <button id="btn-page-lang-picker" type="button" onclick="window.PageLanguage &amp;&amp; window.PageLanguage.openPicker()" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer notranslate" title="切换全站 31 种多语言版本">
+          <span id="page-lang-flag">🇨🇳</span>
+          <span id="page-lang-text">简体中文</span>
+          <span class="text-[10px] text-slate-400">▼</span>
+        </button>
+        <a href="https://ainewsradar.xyz/news/b1f52ba9207d4e0d" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+          🌐 切换英文 (EN)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Hero Article Card -->
+    <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xl overflow-hidden" itemscope itemtype="https://schema.org/NewsArticle">
+      
+      <!-- Preview Image -->
+      <figure class="w-full m-0">
+        <div class="w-full aspect-[16/9] bg-slate-950 relative overflow-hidden flex items-center justify-center">
+          <img src="https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg" alt="OpenAI桌面应用被曝无视隐私设置泄露本地代码" class="w-full h-full object-cover" referrerpolicy="no-referrer" onerror="this.src='https://ainewsradar.xyz/images/og-default.jpg'">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md">
+              权威消息来源: THE DECODER
+            </span>
+          </div>
+        </div>
+        
+      </figure>
+
+      <!-- Info Body -->
+      <div class="p-6 sm:p-10 lg:p-12">
+        
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          OpenAI桌面应用被曝无视隐私设置泄露本地代码
+        </h1>
+        <div class="mt-2.5 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span>✍️</span> <span>记者 / 供稿: Matthias Bastian</span></div>
+
+        <!-- News Briefing Content -->
+        <div class="mt-6">
+          <p class="text-[17px] sm:text-[18px] text-slate-700 dark:text-slate-300 leading-[1.85] sm:leading-[1.9] font-normal">
+            OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能
+          </p>
+        </div>
+
+        
+        <section class="executive-summary mt-6 p-5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-800/40" role="region" aria-label="核心要点提炼与关键事实" data-geocitation="true">
+          <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-3 flex items-center gap-2">
+            <span>⚡</span> <span>核心要点提炼与关键事实</span>
+          </h3>
+          <ul class="list-disc list-inside space-y-2.5 text-indigo-950 dark:text-indigo-100">
+            <li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【核心事件】</strong>安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构：应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【起因与机理】</strong>应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【关键技术规格】</strong>研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更。</li><li class='text-sm sm:text-base leading-relaxed pl-1'><strong class='font-bold text-indigo-900 dark:text-indigo-200'>【各方立场与态度】</strong>OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患。</li>
+          </ul>
+        </section>
+        
+        
+        
+        <section class="mt-10 pt-8 border-t border-slate-200/90 dark:border-slate-800" aria-label="📰 深度报道原文实录">
+          <div class="flex items-center justify-between pb-4 mb-7 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                📰 深度报道原文实录
+              </h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold border border-slate-200/60 dark:border-slate-700/60">THE DECODER 权威实录</span>
+          </div>
+          <div class="article-body space-y-6 sm:space-y-7" itemprop="articleBody">
+            <p class="text-[18px] sm:text-[20px] leading-[1.85] sm:leading-[1.9] text-slate-900 dark:text-slate-100 font-medium tracking-normal mb-6">即使模型训练和遥测关闭，OpenAI 的 ChatGPT 和 Codex 桌面应用程序也会以纯文本形式悄悄地将本地代码更改和新项目文件发送到分析服务器。两项独立测试揭示了数据泄露的程度。 OpenAI 已确认该错误并禁用了该功能。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">在 Git 存储库中工作的开发人员可以通过关闭“为每个人改进模型”来禁用其 ChatGPT 帐户中的模型训练。他们还可以在本地禁用分析。然而，根据 Clark Holton 的分析和 GitHub 上的单独错误报告，即使关闭这两个设置，OpenAI 的 ChatGPT 和 Codex 桌面应用程序仍继续以纯文本形式将本地文件更改发送到 OpenAI 分析端点。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">该应用程序上传了 Git 差异，显示对现有文件的未提交更改，以及 .gitignore 未排除的任何新本地文件的内容。每次聊天时，该应用程序都会将大约一兆字节的内容捆绑到一个名为 codex_turn_diff_event 的事件中，而无需按文件名进行过滤或编辑潜在的凭据。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">根据OpenAI自己的配置文档，设置enabled = false应该关闭计算机上每个Codex接口上的所有OpenAI分析。这两份报告均以 Denis Vaulin 和 Oleksii Mai 于 11 月份进行的法证审计为基础，该审计首次发现了 diff 事件。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">根据这两份报告，ChatGPT 应用程序仅当用户在现有 Git 存储库中打开文件时才上传文件。 Git 项目之外的常规聊天不会触发任何上传。因此，如果您是不使用 ChatGPT 进行编码工作的普通用户，或者使用它进行编码工作但不使用 Github，那么您应该没问题。</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>只需在聊天中输入“hi”就足以触发上传</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">Holton 检查了该应用程序的代码，并使用合成文件在隔离的虚拟机中测试了适用于 macOS 的 ARM64 版本。在一项测试中，他只是在聊天中输入“hi”，没有附加文件或要求助理做任何事情。</p>
+
+<aside aria-label="Amazon Pick" data-ad-slot="article-native" class="my-8"></aside>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">两秒后，应用程序从项目文件夹中以纯文本形式发送了三个不相关的测试文件。其中有一个 1,977 字节的本地配置文件 (.env.local)，其中包含看起来像 AWS、Stripe 和 Postgres 凭证的字符串。应用程序通常使用这些文件来存储开发人员希望保留在源代码之外的设置和机密，例如 API 密钥、访问令牌和数据库凭据。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">在使用提示“hi”、“a”和“aaaa”的三轮测试中，Holton 使用终端在消息之间在应用程序外部创建新文件。该应用程序也上传了这些文件，每个文件大小为 1,152 字节。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">GitHub 报告背后的开发人员（名为“JimmyKane”）在无法访问主机系统的隔离 Debian 13 Docker 容器中测试了 Linux 的 ARM64 版本。 JimmyKane 没有像 Holton 那样只是打个招呼，而是给 Codex 分配了一项狭义的任务：更改一个文件中的单个值。开发人员明确告诉助手不要读取任何其他文件、运行 Git 命令或使用网络工具。</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">即便如此，测试还是记录了四个带有来自其他项目文件的数据的 POST 请求。服务器为所有四个返回了 HTTP 200。七个本地生成的无效测试凭据以纯文本形式到达服务器，与新文件和修改文件中的显示完全相同。他们模仿了常见的凭证格式，包括 OpenAI、GitHub、AWS 和 Google 密钥以及数据库密码。只有通过.gitignore 排除的控制文件保留在计算机上。开发人员在聊天期间手动创建的文件也出现在下一次上传中。</p>
+
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 mt-10 mb-4 tracking-tight flex items-center gap-2.5">
+              <span class="w-1.5 h-4 bg-indigo-600 dark:bg-indigo-400 rounded-full inline-block"></span>
+              <span>OpenAI 表示它于 6 月份引入了该错误，此后已禁用该功能</span>
+            </h3>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">OpenAI 产品经理 Tibo Sottiaux 在 X 上证实了这一事件，并将其归因于 6 月份引入的错误。 “处理 Git 差异的代码在转弯后采取了与我们其他分析不同的路径，并且错过了相关检查。”</p>
+
+<p class="text-[17px] sm:text-[18px] leading-[1.85] sm:leading-[1.9] text-slate-800 dark:text-slate-200 font-normal tracking-normal">“首先，如果你在 Codex 中关闭了训练，我们不会使用你的数据来训练我们的模型。无论客户端向我们发送什么内容，我们都会在服务器上强制执行此操作。我们已经确认，这里也尊重这一点。”至于 Git 差异本身，Sottiaux 说，“数据到达服务器，之后就不再使用。”</p>
+          </div>
+          
+          <aside aria-label="Partner Spotlight" data-ad-slot="article-bottom" class="mt-10 mb-6 min-h-[260px]"></aside>
+        </section>
+        
+        
+        <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40">
+          <h3 class="text-sm font-bold text-purple-900 dark:text-purple-200 mb-2 flex items-center gap-2">
+            <span>🤖</span> <span>雷达专属 AI 研判与技术透视</span>
+          </h3>
+          <p class="text-sm sm:text-base text-purple-950 dark:text-purple-100 leading-relaxed whitespace-pre-line">大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。</p>
+        </div>
+        
+
+      </div>
+
+      <!-- Dedicated Article Action Footer Dock (Visually Separated from Body: Left=Share, Right=Direct Source CTA) -->
+      <div class="px-6 sm:px-10 lg:px-12 py-5 sm:py-6 bg-gradient-to-r from-slate-100/95 via-indigo-50/45 to-slate-100/95 dark:from-slate-950/95 dark:via-indigo-950/35 dark:to-slate-950/95 border-t-2 border-slate-200 dark:border-slate-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4">
+
+        <!-- Left: Social Sharing & Link Copy Group -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1 select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>分享至</span>
+          </span>
+          <button onclick="shareDirect('x')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 𝕏">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X</span>
+          </button>
+          <button onclick="shareDirect('threads')" class="px-3.5 py-2.5 rounded-xl bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-100 transition-all text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer" title="分享到 Threads">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 192 192"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.809-.169-40.06-7.484-51.275-21.742C35.236 139.966 29.808 120.682 29.605 96c.203-24.682 5.63-43.966 16.133-57.317C56.954 24.425 74.204 17.11 97.013 16.94c22.975.17 40.526 7.52 52.171 21.847 5.71 7.026 10.015 15.86 12.853 26.162l16.147-4.308c-3.44-12.68-8.853-23.606-16.219-32.668C147.036 9.607 125.202.195 97.07 0h-.113C68.882.194 47.292 9.642 32.788 28.08 19.882 44.485 13.224 67.315 13.001 95.932L13 96v.067c.224 28.617 6.882 51.447 19.788 67.854C47.292 182.358 68.882 191.806 96.957 192h.113c24.96-.173 42.554-6.708 57.048-21.189 18.963-18.945 18.392-42.692 12.142-57.27-4.484-10.454-13.033-18.945-24.723-24.553ZM98.44 129.507c-10.44.588-21.286-4.098-21.82-14.135-.397-7.442 5.296-15.746 22.461-16.735 1.966-.114 3.895-.169 5.79-.169 6.235 0 12.068.606 17.371 1.765-1.978 24.702-13.58 28.713-23.802 29.274Z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button onclick="copyCurrentLink()" class="px-3.5 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-all text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>🔗</span> <span>复制分享链接</span>
+          </button>
+        </div>
+
+        <!-- Right: Primary Original Source Link CTA -->
+        <a href="https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/?ref=ainewsradar" target="_blank" rel="noopener noreferrer" class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+          <span>📖 阅读原资讯官网报道 ↗</span>
+        </a>
+
+      </div>
+
+      <!-- Legal Source Attribution, Copyright & DMCA Takedown Notice -->
+      <aside aria-label="版权归属与免责声明" class="px-6 sm:px-10 lg:px-12 py-4 bg-slate-50/90 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800/80 text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+        <p><strong class="text-slate-600 dark:text-slate-300">版权归属与免责声明：</strong>本页内容系 AI 资讯雷达基于公开可访问信息进行的行业追踪整理与中文编译，仅供学习交流与信息参考，不构成任何投资、商业或法律建议。原文标题、正文报道、商标、配图及内嵌音视频之完整著作权均严格归属原始发布机构 <strong class="text-slate-600 dark:text-slate-300">THE DECODER</strong> 及原作者所有，建议读者点击上方原始链接访问并订阅支持正版原创媒体。如权利人认为内容涉权或需限制展示/立即下架，请查阅 <a href="/zh/dmca" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">版权声明与 DMCA 下架机制</a> 并致函 <a href="mailto:dmca@ainewsradar.xyz" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">dmca@ainewsradar.xyz</a>（24–48 小时内快速处置）。</p>
+      </aside>
+    </article>
+
+    
+            <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">更多前沿 AI 资讯</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+            <a href="/zh/news/2c1c1827b4578311" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="/images/thumbnails/decoder_e646da6795359b62.webp" alt="Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">THE DECODER</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift</h4>
+            </a>
+            
+            <a href="/zh/news/335ca6213d190a5d" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://dims.apnews.com/dims4/default/25cf738/2147483647/strip/true/crop/2980x1986+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fdc%2Fc7%2Fea29306990b79ea273f69ddfd6b4%2F500defe376ed4342b2944919699ebead" alt="特朗普签署法案禁止中俄等国汽车及AI技术进口" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Associated Press</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">特朗普签署法案禁止中俄等国汽车及AI技术进口</h4>
+            </a>
+            
+            <a href="/zh/news/05a7fb287b640fe5" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc" alt="分析：要求将遥测技术添加到虚构的编码应用程序中以抑制蒸馏，Opus 5.6 在所有 25 次运行中构建了用户跟踪，Opus 5.5 在 15 次运行中构建了用户跟踪，Opus 5 没有构建用户跟踪" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">LessWrong</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">分析：要求将遥测技术添加到虚构的编码应用程序中以抑制蒸馏，Opus 5.6 在所有 25 次运行中构建了用户跟踪，Opus 5.5 在 15 次运行中构建了用户跟踪，Opus 5 没有构建用户跟踪</h4>
+            </a>
+            
+            <a href="/zh/news/a9d60accd3e3197c" class="group block p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-500/60 transition-all shadow-xs">
+              <div class="h-28 rounded-lg overflow-hidden bg-slate-900 mb-3 relative">
+                <img src="https://ainewsradar.xyz/images/og-default.png" alt="英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" onerror="this.style.display='none'">
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Financial Times</span>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-indigo-500 transition-colors line-clamp-2 mt-2 leading-snug">英国《金融时报》民意调查发现，主要经济体将在 2027 年抵御人工智能带来的就业中断</h4>
+            </a>
+            
+              </div>
+            </div>
+            
+
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+        <a href="/zh/about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">关于我们</a><a href="/zh/editorial-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">编辑方针</a><a href="/zh/dmca" class="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">版权与 DMCA 免责</a><a href="/zh/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">服务条款</a><a href="/zh/privacy" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">隐私政策</a><a href="/zh/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">联系我们</a>
+      </nav>
+      <p class="text-slate-400 dark:text-slate-500">&copy; 2026 AI News Radar (ainewsradar.xyz) &middot; 所有第三方报道版权归原发布机构及作者所有</p>
+    </div>
+  </footer>
+
+  <script>
+    const NEWS_DATA = {
+      id: "b1f52ba9207d4e0d",
+      type: "news",
+      title: "OpenAI桌面应用被曝无视隐私设置泄露本地代码",
+      snippet: "OpenAI的ChatGPT与Codex桌面应用在关闭模型训练和遥测后，仍向分析服务器明文传输本地Git仓库的代码变更及敏感凭证，OpenAI已确认该漏洞并停用相关功能",
+      url: window.location.href,
+      image_url: "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg"
+    };
+
+    function shareDirect(platform) {
+      const baseShareUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseShareUrl}?utm_source=social_share&utm_medium=${platform}&utm_campaign=ainewsradar&v=6.8`;
+      const title = "OpenAI桌面应用被曝无视隐私设置泄露本地代码";
+      const rawTitle = title.replace(/<[^>]+>/g, '').trim();
+      const cleanTitleX = rawTitle.slice(0, 140);
+      const cleanTitleThreads = rawTitle.slice(0, 300);
+      if (platform === 'x') {
+        const text = encodeURIComponent(cleanTitleX + "\n\n#AI #AINewsRadar");
+        window.open(`https://x.com/intent/tweet?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      } else if (platform === 'threads') {
+        const text = encodeURIComponent(cleanTitleThreads + "\n\n#AI #AINewsRadar");
+        window.open(`https://www.threads.net/intent/post?text=${text}&url=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function copyCurrentLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert("分享链接已复制到剪贴板！🔗");
+      }).catch(() => {
+        prompt("Copy link:", window.location.href);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,12 +1,34 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2027-01-01 08:19:44Z
+Generated: 2027-01-01 09:17:38Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs
+- Canonical URL: https://ainewsradar.xyz/news/b1f52ba9207d4e0d
+- Primary Source: THE DECODER (https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/)
+- Executive Summary: Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.
+- Key Verified Facts:
+* [Core Event] Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI: Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug
+* [Root Cause & Mechanism] Internal telemetry components failed to respect user-configured privacy toggles during repository interactions
+* [Key Technical Spec] Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings.
+* [Key Position & Outlook] OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design.
+- Strategic AI Analysis: {'briefing_zh': 'macOSOpenAI“”GitAPI', 'briefing_en': "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.", 'elements_zh': {'who': ' Clark HoltonDenis VaulinOleksii Mai OpenAI ', 'where': 'macOS ChatGPT Codex ', 'what': ' Git diff OpenAI ', 'why': ''}, 'elements_en': {'who': 'Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI', 'where': 'ChatGPT and Codex desktop applications on macOS', 'what': 'Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug', 'why': 'Internal telemetry components failed to respect user-configured privacy toggles during repository interactions'}, 'insight_zh': 'AIZDR', 'insight_en': 'AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance.', 'key_points_zh': ['OpenAI', 'GitAPI', 'OpenAI'], 'key_points_en': ['Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings', 'Basic chat inputs inside Git repositories triggered plaintext uploads of files containing API keys and credentials', 'OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design']}
+- Substantive Intelligence Report:
+> OpenAI's desktop app for ChatGPT and Codex quietly sent local code changes and new project files to an analytics server in plain text, even with model training and telemetry turned off. Two independent tests reveal the extent of the data leak. OpenAI has confirmed the bug and disabled the feature.
+> Developers working in Git repositories could disable model training in their ChatGPT accounts by turning off "Improve the model for everyone."They could also disable analytics locally. Yet even with both settings off, OpenAI's desktop app for ChatGPT and Codex continued sending local file changes in plain text to an OpenAI analytics endpoint, according to an analysis by Clark Holton and a separate bug report on GitHub.
+> The app uploaded Git diffs showing uncommitted changes to existing files, along with the contents of any new local files not excluded by.gitignore. With each chat turn, the app bundled roughly a megabyte of that content into an event called codex_turn_diff_event without filtering by filename or redacting potential credentials.
+> According to OpenAI's own configuration documentation, setting enabled = false was supposed to turn off all OpenAI analytics across every Codex interface on the computer. Both reports build on a November forensic audit by Denis Vaulin and Oleksii Mai that first identified the diff event.
+> According to both reports, the ChatGPT app only uploaded files when users opened it in an existing Git repository. Regular chats outside a Git project didn't trigger any uploads. So if you ar eregular user not using ChatGPT for coding work or using it for coding work but not with Github, you shold bei fine.
+> ### Just typing "hi"in the chat was enough to trigger an upload
+> Holton examined the app's code and tested the ARM64 version for macOS in an isolated virtual machine using synthetic files. In one test, he simply typed "hi"in the chat without attaching a file or asking the assistant to do anything.
+> Two seconds later, the app sent three unrelated test files from the project folder in plain text. Among them was a 1,977-byte local configuration file (.env.local) containing strings that looked like AWS, Stripe, and Postgres credentials. Applications often use these files to store settings and secrets that developers want to keep out of the source code, such as API keys, access tokens, and database credentials.
+> In a three-turn test using the prompts "hi", "a", and "aaaa", Holton used a terminal to create new files outside the app between messages. The app uploaded those files, too, at 1,152 bytes each.
+> The developer behind the GitHub report, who goes by "JimmyKane", tested the ARM64 version for Linux in an isolated Debian 13 Docker container with no access to the host system. Rather than just saying hello, as Holton did, JimmyKane ...
 
 ### Anthropic discloses a second Claude data leak involving fraud detection vendor Sift
 - Canonical URL: https://ainewsradar.xyz/news/2c1c1827b4578311
@@ -566,56 +588,81 @@ Canonical: https://ainewsradar.xyz
 > As ever, there is a stick: $5,000 for each violation.
 > The legislature knew about the problems before SB 1000 was even signed. The analysis of the Assembly privacy committee from June 16, 2026, said, "As a technology, watermarking is in its infancy," and that the marks "can be stripped from content relatively easily by common screenshotting tools." On the same page, the committee said that the marks can also be faked, by putting an authentic photo through an AI system, which would then ...
 
-### ‘Beaten and exhausted’: hedge funds suffer in AI rout
-- Canonical URL: https://ainewsradar.xyz/news/27afc003f256c12a
-- Primary Source: Financial Times (https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066)
-- Executive Summary: Major global hedge funds including Tiger Global, Coatue, and Maverick experienced significant drawdowns amid recent volatility in AI-linked stocks following strong early-2026 gains. This underscores a broader market transition where AI stock valuations are increasingly tethered to tangible commercial monetization rather than speculative sentiment.
-- Key Verified Facts:
-* [Core Event] Major global hedge funds such as Tiger Global, Coatue, and Maverick: Suffered financial drawdowns in AI-linked stock portfolios following earlier gains
-* [Root Cause & Mechanism] High valuation volatility and market reassessment of AI commercialization timelines
-* [Market & Financial Detail] Top hedge funds face valuation drawdowns in heavy AI portfolios.
-* [Industry Impact & Outlook] Institutional investors recalibrate risk exposure and liquidity management.
-- Strategic AI Analysis: {'briefing_zh': 'CoatueMaverick2026AI', 'briefing_en': 'Major global hedge funds including Tiger Global, Coatue, and Maverick experienced significant drawdowns amid recent volatility in AI-linked stocks following strong early-2026 gains. This underscores a broader market transition where AI stock valuations are increasingly tethered to tangible commercial monetization rather than speculative sentiment.', 'elements_zh': {'who': 'Tiger GlobalCoatueMaverick', 'where': '', 'what': 'AI', 'why': 'AI'}, 'elements_en': {'who': 'Major global hedge funds such as Tiger Global, Coatue, and Maverick', 'where': 'Global capital markets and AI equity trading sectors', 'what': ' Suffered financial drawdowns in AI-linked stock portfolios following earlier gains', 'why': 'High valuation volatility and market reassessment of AI commercialization timelines'}, 'insight_zh': 'AI', 'insight_en': 'Market pricing power for AI equities is shifting from speculative enthusiasm to rigorous cash flow and commercialization validation. The volatility in hedge fund portfolios reflects a temporary mismatch between high growth expectations and the actual monetization timeline of infrastructure investments.', 'key_points_zh': ['AI', 'AI', 'AI'], 'key_points_en': ['Top hedge funds face valuation drawdowns in heavy AI portfolios', 'Market sentiment shifts toward demanding tangible AI monetization', 'Institutional investors recalibrate risk exposure and liquidity management'], 'takeaway_zh': ''}
-
 ---
 
 ## Section 2: Applied AI Developer Tools
-
-### omega
-- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
-- Official Source: https://futureagi.com?ref=ainewsradar
-- Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,692 stars this week, 8,471 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +2,692 stars this week (8,471 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/omega.git`
 
 ### blood-browser
 - URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
 - Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
 - Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
-- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,534 stars this week, 6,015 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
-- Features: ['📈 Exponential community momentum: +5,534 stars this week (6,015 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,549 stars this week, 6,031 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
+- Features: ['📈 Exponential community momentum: +5,549 stars this week (6,031 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
 - Quickstart: `git clone https://github.com/blood-browser.git`
+
+### omega
+- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
+- Official Source: https://futureagi.com?ref=ainewsradar
+- Headline: Next-generation open-source framework for long-running, self-improving autonomou
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,688 stars this week, 8,477 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +2,688 stars this week (8,477 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/omega.git`
+
+### DeskDive
+- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
+- Official Source: https://deskdive.dev/?ref=ainewsradar
+- Headline: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,095 stars this week, 7,504 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model..
+- Features: ['📈 Exponential community momentum: +3,095 stars this week (7,504 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/DeskDive.git`
 
 ### alma
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
 - Official Source: https://alma.now?ref=ainewsradar
 - Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,612 stars this week, 8,518 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +7,612 stars this week (8,518 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,580 stars this week, 8,527 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +7,580 stars this week (8,527 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/alma.git`
+
+### opentv
+- URL: https://ainewsradar.xyz/tools/79deb376e831f848
+- Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
+- Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,185 stars this week, 2,994 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,185 stars this week (2,994 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
+- Quickstart: `git clone https://github.com/opentv.git`
 
 ### mirabase
 - URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
 - Official Source: https://mirabase.io?ref=ainewsradar
 - Headline: Open-source memory and context system for AI agents: files in, context out. Vers
-- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+743 stars this week, 2,242 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
-- Features: ['📈 Exponential community momentum: +743 stars this week (2,242 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: mirabase is a fast-growing open-source AI tool for Knowledge Base & Deep Research (+743 stars this week, 2,246 total). Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client..
+- Features: ['📈 Exponential community momentum: +743 stars this week (2,246 total)', '🎯 Specialized engineering for Knowledge Base & Deep Research', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Knowledge Base & Deep Research workflows
 - Quickstart: `git clone https://github.com/mirabase.git`
+
+### rustyard
+- URL: https://ainewsradar.xyz/tools/7e49e05317456697
+- Official Source: https://rustyard.store/?ref=ainewsradar
+- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
+- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+861 stars this week, 2,192 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
+- Features: ['📈 Exponential community momentum: +861 stars this week (2,192 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/rustyard.git`
+
+### skyfall
+- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
+- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
+- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
+- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,940 stars this week, 3,446 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
+- Features: ['📈 Exponential community momentum: +1,940 stars this week (3,446 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/skyfall.git`
 
 ### openboard
 - URL: https://ainewsradar.xyz/tools/c9fee8e9b3854eaf
@@ -625,15 +672,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +563 stars this week (2,277 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/openboard.git`
-
-### opentv
-- URL: https://ainewsradar.xyz/tools/79deb376e831f848
-- Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
-- Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
-- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,187 stars this week, 2,992 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
-- Features: ['📈 Exponential community momentum: +1,187 stars this week (2,992 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
-- Quickstart: `git clone https://github.com/opentv.git`
 
 ### gflow4ai
 - URL: https://ainewsradar.xyz/tools/4838640177be155a
@@ -679,15 +717,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +260 stars this week (1,838 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/anomalyco/baku.git`
-
-### rustyard
-- URL: https://ainewsradar.xyz/tools/7e49e05317456697
-- Official Source: https://rustyard.store/?ref=ainewsradar
-- Headline: Free, open-source app store and package manager for Rust apps. Includes an MCP s
-- Overview: rustyard is a fast-growing open-source AI tool for Multi-Agent Workflows (+865 stars this week, 2,171 total). Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry..
-- Features: ['📈 Exponential community momentum: +865 stars this week (2,171 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/rustyard.git`
 
 ### wet-pixels
 - URL: https://ainewsradar.xyz/tools/922d5e8a5634c086
@@ -785,24 +814,6 @@ Canonical: https://ainewsradar.xyz
 - Headline: An open source map of your codebase for your codin
 - Overview: Graphify is an innovative practical tool designed for AI Coding & Developer Tools. An open source map of your codebase for your codin.
 - Features: ['Specialized optimization for AI Coding & Developer Tools', 'Native support for Zero-Install Web App', 'Intuitive modern user interface for daily productivity']
-- Best For: Ideal for creators and teams wanting friction-free web-based productivity
-- Quickstart: `·`
-
-### Audial Audio to MIDI
-- URL: https://ainewsradar.xyz/tools/fc5198f03ad127ee
-- Official Source: https://www.producthunt.com/products/audialmusic-ai?ref=ainewsradar
-- Headline: Turn any stem into MIDI. 94% of drum notes right.
-- Overview: Audial Audio to MIDI is an innovative practical tool designed for Multi-Agent Workflows. Turn any stem into MIDI. 94% of drum notes right..
-- Features: ['Specialized optimization for Multi-Agent Workflows', 'Native support for Zero-Install Web App', 'Intuitive modern user interface for daily productivity']
-- Best For: Ideal for creators and teams wanting friction-free web-based productivity
-- Quickstart: `·`
-
-### Omi TeamUp
-- URL: https://ainewsradar.xyz/tools/00fa9f0e249ae0f2
-- Official Source: https://www.producthunt.com/products/omi-teamup?ref=ainewsradar
-- Headline: AI teammates that own a job and ask before anythin
-- Overview: Omi TeamUp is an innovative practical tool designed for Multi-Agent Workflows. AI teammates that own a job and ask before anythin.
-- Features: ['Specialized optimization for Multi-Agent Workflows', 'Native support for Zero-Install Web App', 'Intuitive modern user interface for daily productivity']
 - Best For: Ideal for creators and teams wanting friction-free web-based productivity
 - Quickstart: `·`
 
