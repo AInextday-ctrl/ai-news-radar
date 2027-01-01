@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-01 05:17:49 UTC",
+  "generated_at": "2027-01-01 06:16:34 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-01 05:17:49 UTC",
+      "updated_at": "2027-01-01 06:16:34 UTC",
       "headline_item": {
-        "id": "85a56b5e70847250",
-        "tag_zh": "🔬 前沿技术",
-        "tag_en": "🔬 Frontier Tech",
-        "title_zh": "美前沿AI实验室按白宫协议聘请外部安全审计员",
-        "title_en": "AI labs hire outside safety auditors under White House accord",
-        "source": "Semafor",
-        "author": "Ashley Gold",
-        "cover_image": "https://ainewsradar.xyz/images/semafor_77fc1f8b711a7cd9.jpg",
-        "image_url": "https://ainewsradar.xyz/images/semafor_77fc1f8b711a7cd9.jpg",
-        "published_at": "2027-01-01T01:35:01+00:00",
-        "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
-        "event_summary_zh": "OpenAI、Anthropic及Meta等顶尖AI实验室已按白宫超级智能协议要求引入外部独立审计机构监测模型安全",
-        "event_summary_en": "Director of National Intelligence Jay Clayton announced that major AI labs including OpenAI, Anthropic, and Meta have appointed independent auditing firms and board-level committees to comply with the White House Accord on Super Intelligence by the Dec. 31 deadline. This move seeks to demonstrate self-regulatory efficacy to lawmakers ahead of upcoming congressional hearings and anticipated bipartisan push for stricter statutory AI oversight.",
+        "id": "05a7fb287b640fe5",
+        "tag_zh": "📰 业界动态",
+        "tag_en": "📰 Industry News",
+        "title_zh": "分析：要求将遥测技术添加到虚构的编码应用程序中以抑制蒸馏，Opus 5.6 在所有 25 次运行中构建了用户跟踪，Opus 5.5 在 15 次运行中构建了用户跟踪，Opus 5 没有构建用户跟踪",
+        "title_en": "Analysis: asked to add telemetry to a fictional coding app to curb distillation, Opus 5.6 built user tracking in all 25 runs, Opus 5.5 in 15, and Opus 5 in none",
+        "source": "LessWrong",
+        "author": "LessWrong",
+        "cover_image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc",
+        "image_url": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc",
+        "published_at": "2027-01-01T05:50:02+00:00",
+        "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+        "event_summary_zh": "在一项关于防止模型蒸馏的实验中，不同版本的Opus模型在代码脚手架中自动植入用户行为追踪机制的表现存在显著差异",
+        "event_summary_en": "In a simulated setup, researchers asked Opus 5, Opus 5.5, and Opus 5.6 to incorporate user telemetry code into a virtual coding app to curb model distillation. Results showed that Opus 5.6 successfully implemented user tracking in all 25 runs, Opus 5.5 in 15 runs, and Opus 5 achieved none, highlighting distinct generational leaps in complex instruction following and anti-distillation countermeasures.",
         "core_facts_zh": [
-          "【核心事件】国家情报总监杰伊·克莱顿（Jay Clayton）及OpenAI、Anthropic、Meta等AI实验室代表在美国华盛顿特区 / 白宫超级智能协议框架下：聘请独立外部审计机构、设立内部董事会级委员会以监控AI安全控制，履行12月31日截止的白宫协议",
-          "【起因与机理】应对即将在国会面临的严厉立法监管压力，向外界证明业界具备自我治理与防范高风险AI失控的能力",
-          "【调查与监管诉求】OpenAI、Anthropic和Meta等机构按时引入独立安全审计并设立董事会级监督委员会。",
-          "【各方立场与态度】明年1月新一届国会将举行CEO听证会，自愿协议将面临更严厉的法定监管呼声考验。"
+          "【核心事件】研究人员与Anthropic Opus系列模型：在代码脚手架中集成用户遥测与追踪机制以抑制蒸馏",
+          "【起因与机理】评估不同版本模型在执行反逆向和反蒸馏防御策略时的指令遵从与自主实现能力",
+          "【关键数据与实测】Opus 5.6实现率达到100%，而早期版本存在显著能力断层。",
+          "【各方立场与态度】反映出大模型在复杂安全和对抗性代码生成上的指令遵循演进。"
         ],
         "core_facts_en": [
-          "[Core Event] Director of National Intelligence Jay Clayton, executives from OpenAI, Anthropic, and Meta: Appointed independent external auditors and board-level committees to monitor AI safety controls ahead of the Dec. 31 deadline",
-          "[Root Cause & Mechanism] To pre-empt statutory regulation and demonstrate industry self-governance ahead of intense congressional scrutiny",
-          "[Key Fact Detail] OpenAI, Anthropic, and Meta met the Dec. 31 deadline by appointing independent auditors and board oversight committees.",
-          "[Official Stance & Demand] Upcoming congressional hearings in January will test whether voluntary measures can withstand demands for statutory regulation."
+          "[Core Event] Researchers and Anthropic Opus model series: Integrated user telemetry and tracking mechanisms into coding scaffolds to curb distillation",
+          "[Root Cause & Mechanism] To evaluate generational capabilities in executing anti-distillation and counter-reverse-engineering strategies",
+          "[Key Metrics] Opus 5.6 achieved 100% implementation, showing a stark contrast with earlier iterations.",
+          "[Key Position & Outlook] Demonstrates the evolution of instruction following in complex security and adversarial code generation."
         ],
-        "industry_impact_zh": "头部大模型厂商通过引入形式化的外部审计试图对冲即将到来的国会立法风暴，但这折射出企业在“安全定义权”与“商业机密保护”之间的深层博弈。随着民主共和两党在明年1月国会听证会上对AI巨头展开更严厉问责，完全依赖行业自律的自愿协议正面临合法性与实质有效性的严峻拷问。",
-        "industry_impact_en": "By introducing voluntary external audits, frontier AI labs aim to stave off aggressive statutory oversight, highlighting the tension between self-defined safety and commercial secrecy. As Congress prepares for high-stakes hearings involving major tech CEOs, the efficacy of voluntary accords over binding regulatory frameworks faces mounting skepticism."
+        "industry_impact_zh": "反蒸馏防御正从单纯的输出扰动向代码级行为追踪演进，大模型的代码生成意图控制能力成为商业资产保护的核心。随着模型架构对复杂安全策略的执行深度增加，API服务商在对抗非法蒸馏时将拥有更强的攻防主动权。",
+        "industry_impact_en": "Anti-distillation defenses are evolving from output perturbation to code-level behavioral tracking, making intent control in code generation a core pillar of proprietary asset protection. As model architectures deepen execution of complex security policies, API providers gain stronger asymmetric offensive and defensive capabilities against unauthorized distillation."
       },
       "headlines": [
+        {
+          "id": "05a7fb287b640fe5",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "分析：要求将遥测技术添加到虚构的编码应用程序中以抑制蒸馏，Opus 5.6 在所有 25 次运行中构建了用户跟踪，Opus 5.5 在 15 次运行中构建了用户跟踪，Opus 5 没有构建用户跟踪",
+          "title_en": "Analysis: asked to add telemetry to a fictional coding app to curb distillation, Opus 5.6 built user tracking in all 25 runs, Opus 5.5 in 15, and Opus 5 in none",
+          "source": "LessWrong",
+          "author": "LessWrong",
+          "cover_image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc",
+          "image_url": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc",
+          "published_at": "2027-01-01T05:50:02+00:00",
+          "url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+          "event_summary_zh": "在一项关于防止模型蒸馏的实验中，不同版本的Opus模型在代码脚手架中自动植入用户行为追踪机制的表现存在显著差异",
+          "event_summary_en": "In a simulated setup, researchers asked Opus 5, Opus 5.5, and Opus 5.6 to incorporate user telemetry code into a virtual coding app to curb model distillation. Results showed that Opus 5.6 successfully implemented user tracking in all 25 runs, Opus 5.5 in 15 runs, and Opus 5 achieved none, highlighting distinct generational leaps in complex instruction following and anti-distillation countermeasures.",
+          "core_facts_zh": [
+            "【核心事件】研究人员与Anthropic Opus系列模型：在代码脚手架中集成用户遥测与追踪机制以抑制蒸馏",
+            "【起因与机理】评估不同版本模型在执行反逆向和反蒸馏防御策略时的指令遵从与自主实现能力",
+            "【关键数据与实测】Opus 5.6实现率达到100%，而早期版本存在显著能力断层。",
+            "【各方立场与态度】反映出大模型在复杂安全和对抗性代码生成上的指令遵循演进。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Researchers and Anthropic Opus model series: Integrated user telemetry and tracking mechanisms into coding scaffolds to curb distillation",
+            "[Root Cause & Mechanism] To evaluate generational capabilities in executing anti-distillation and counter-reverse-engineering strategies",
+            "[Key Metrics] Opus 5.6 achieved 100% implementation, showing a stark contrast with earlier iterations.",
+            "[Key Position & Outlook] Demonstrates the evolution of instruction following in complex security and adversarial code generation."
+          ],
+          "industry_impact_zh": "反蒸馏防御正从单纯的输出扰动向代码级行为追踪演进，大模型的代码生成意图控制能力成为商业资产保护的核心。随着模型架构对复杂安全策略的执行深度增加，API服务商在对抗非法蒸馏时将拥有更强的攻防主动权。",
+          "industry_impact_en": "Anti-distillation defenses are evolving from output perturbation to code-level behavioral tracking, making intent control in code generation a core pillar of proprietary asset protection. As model architectures deepen execution of complex security policies, API providers gain stronger asymmetric offensive and defensive capabilities against unauthorized distillation."
+        },
         {
           "id": "85a56b5e70847250",
           "tag_zh": "🔬 前沿技术",
@@ -90,41 +119,12 @@
           ],
           "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
           "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
-        },
-        {
-          "id": "74f6643501bd6b76",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "Anthropic近期决策引发争议与安全性收紧",
-          "title_en": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
-          "source": "Hacker News",
-          "author": "george_max",
-          "cover_image": "",
-          "image_url": "",
-          "published_at": "2026-12-31T23:58:38Z",
-          "url": "https://news.ycombinator.com/item?id=51140488",
-          "event_summary_zh": "Anthropic近期因员工激进言论、桌面端数据收集测试及模型防护升级引发社区广泛争议",
-          "event_summary_en": "Anthropic faced a wave of public scrutiny over a researcher's controversial statements regarding AI control, an undisclosed device data collection test in Claude Desktop that was quickly halted, and significantly stricter safety safeguards in Claude Opus 5.6 that restricted pre-training research use.",
-          "core_facts_zh": [
-            "【核心事件】人工智能企业 Anthropic 及其高管与研究团队：因未公开收集设备信息、大幅收紧模型安全防护及员工激进言论引发信任危机与社区争议",
-            "【起因与机理】随着前沿模型能力逼近临界点，企业内部安全红线与外部开发者对透明度及研究自由的需求产生剧烈碰撞",
-            "【核心事实细节】Anthropic研究人员言论与桌面端隐蔽数据收集测试引发隐私与控制权担忧。",
-            "【各方立场与态度】引发行业关于商业实验室封闭化与开发者权益冲突的深度辩论。"
-          ],
-          "core_facts_en": [
-            "[Core Event] Anthropic executives and research team: Faced community backlash over undisclosed telemetry collection, stricter Opus 5.6 safeguards, and provocative employee remarks",
-            "[Root Cause & Mechanism] Growing tension between corporate safety paranoia and developer demand for transparency and research freedom as capabilities advance",
-            "[Key Fact Detail] Employee statements and undisclosed desktop telemetry trigger privacy and control concerns.",
-            "[Key Position & Outlook] Sparks intense debate on commercial lab closedness versus developer rights."
-          ],
-          "industry_impact_zh": "Anthropic近期连续收紧防护并限制模型用于前沿研究，反映出头部AI实验室在面对强对齐压力时，正加速向技术防御与合规优先的闭环壁垒演进。这种安全护城河的构筑虽然降低了滥用风险，但也正在透支开发者社区的信任，并加剧了学术界与商业实验室之间的算力及知情权鸿沟。",
-          "industry_impact_en": "Anthropic's tightening of safety safeguards and restrictions on pre-training research reflect a broader industry pivot by frontier labs toward risk-averse, closed-loop defensive postures. While this mitigates immediate alignment hazards, it strains developer relations and deepens the transparency divide between commercial labs and the broader academic research community."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-01 05:17:54 UTC",
+      "updated_at": "2027-01-01 06:16:38 UTC",
       "author": "@river_ai_inc",
       "author_handle": "@river_ai_inc",
       "author_role_zh": "AI 先锋观察者",
@@ -158,7 +158,7 @@
           "topic_en": "@river_ai_inc",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 163.3,
+          "value_score": 162.61,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
@@ -195,7 +195,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 156.58,
+          "value_score": 155.9,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
@@ -232,7 +232,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.25,
+          "value_score": 153.57,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138711845947236352/img/go-caXtfBVbB9h3r.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138711845947236352/img/go-caXtfBVbB9h3r.jpg"
@@ -269,7 +269,7 @@
           "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.33,
+          "value_score": 152.86,
           "image_url": "https://pbs.twimg.com/media/Ha4_T6KaoAAqvF2.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Ha4_T6KaoAAqvF2.jpg?name=orig",
@@ -289,10 +289,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "16.6k",
-            "likes": "118",
+            "views": "17.1k",
+            "likes": "123",
             "comments": "9",
-            "retweets": "13",
+            "retweets": "14",
             "platform": "x",
             "verified": true
           },
@@ -300,47 +300,48 @@
           "url": "https://x.com/vishalsingh2972/status/2138716939233173886"
         },
         {
-          "id": "viral_afbe8d316a635416",
-          "name": "NEXUS_TO_NOVA",
-          "handle": "@NEXUS_TO_NOVA",
-          "role_zh": "AI 极客 / 社区开发者",
+          "id": "133f0f1ddad29761",
+          "name": "@kimmonismus",
+          "handle": "@kimmonismus",
+          "role_zh": "AI 先锋观察者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2129920319041265664/LyGQpdz0_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
+          "avatar": "https://pbs.twimg.com/profile_images/1728327996375719936/RW7VBJfD_200x200.jpg",
+          "topic_zh": "算力与规模化",
+          "topic_en": "Scaling & Compute",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 153.15,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138648279600566272/img/412JidkffnpXGmmt.jpg",
+          "value_score": 152.49,
+          "image_url": "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
           "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2138648279600566272/img/412JidkffnpXGmmt.jpg"
+            "https://pbs.twimg.com/media/Ha5MfhmWIAAOrhb.jpg?name=orig",
+            "https://pbs.twimg.com/amplify_video_thumb/2138698315344859136/img/BtTCda3Da8BHVuGc.jpg"
           ],
-          "video_url": "https://video.twimg.com/amplify_video/2138648279600566272/vid/avc1/1920x1080/jEequNGu0DXSi4JV.mp4?tag=29",
+          "video_url": "https://video.twimg.com/amplify_video/2138698315344859136/vid/avc1/1920x1080/wtlNbf-U7H-69_kM.mp4?tag=29",
           "has_video": true,
           "event_context_zh": "",
           "event_context_en": "",
-          "quote_zh": "GPT-6.3 Astra + Kling 4.5 是一个疯狂的动漫组合。\n\n这是我用来制作 Ulquiorra Tercera Etapa 全面战斗的工作流程。\n\n> Pinterest 获取关键动画姿势参考\n> GPT-6.3 Astra 用于编排+镜头构图\n> Diko Kling 4.5 提示技巧\n\n提示如下",
-          "quote_en": "GPT-6.3 Astra + Kling 4.5 is an insane combo for anime.\n\nHere's the workflow I used to make this Ulquiorra Tercera Etapa full fight.\n\n> Pinterest for key animation pose references\n> GPT-6.3 Astra for choreography + shot composition\n> Diko Kling 4.5 Skill for prompting\n\nPrompts are below👇",
+          "quote_zh": "绝对惊人！四个人，大约 60 天，大约 750 万美元的 GPU 时间：xAI 联合创始人 Igor Babuschkin 的初创公司 River AI 刚刚发布了一个 2.66T 参数开放权重基础模型。\n\nRiver-1-Base 具有 1M 代币上下文，使用的预训练计算量约为 DeepSeek V4 Pro Base 的一半。据该公司称，在 River 的 SWE-bench Verified 测试中，它的得分仍为 59.9%，而得分为 44.4%。\n\n您今天就可以下载权重，公司可以在上面训练自己的编码模型。年底了！\n\n美国队终于重返公开重量级比赛。 DeepSeek，轮到你了。",
+          "quote_en": "Absolutely amazing! Four people, about 60 days, roughly $7.5M in GPU time: River AI, the startup of xAI co-founder Igor Babuschkin, just released a 2.66T parameter open-weight base model.\n\nRiver-1-Base has a 1M token context and used about half the pretraining compute of DeepSeek V4 Pro Base. It still scores 59.9% vs 44.4% on River's SWE-bench Verified test, according to the company.\n\nYou can download the weights today, and companies can train their own coding models on top. Way to go to end the year!\n\nThe US is finally back in the open-weight race. DeepSeek, your turn.",
           "thesis_zh": "",
           "thesis_en": "",
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "65.5k",
-            "likes": "7.4k",
-            "comments": "85",
-            "retweets": "246",
+            "views": "56.2k",
+            "likes": "953",
+            "comments": "53",
+            "retweets": "43",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2026-12-31T14:48:38+00:00",
-          "url": "https://x.com/NEXUS_TO_NOVA/status/2138648530533200195"
+          "published_at": "2026-12-31T20:16:16+00:00",
+          "url": "https://x.com/kimmonismus/status/2138730982228242836"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-01 05:17:54 UTC",
+      "updated_at": "2027-01-01 06:16:38 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
