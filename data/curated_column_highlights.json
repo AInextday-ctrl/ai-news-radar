@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-01 22:18:57 UTC",
+  "generated_at": "2027-01-01 23:13:45 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-01 22:18:57 UTC",
+      "updated_at": "2027-01-01 23:13:45 UTC",
       "headline_item": {
-        "id": "51777a6b118c9520",
+        "id": "d9916efbda253b19",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "语音AI厂商Plaud遭遇数据泄露",
-        "title_en": "Plaud says a hacker may have accessed your private recordings and conversations",
-        "source": "The Verge",
-        "author": "Sean Hollister",
-        "cover_image": "https://ainewsradar.xyz/images/verge_2d96de29792ee548.png",
-        "image_url": "https://ainewsradar.xyz/images/verge_2d96de29792ee548.png",
-        "published_at": "2027-01-01T21:08:31+00:00",
-        "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
-        "event_summary_zh": "AI语音记录仪厂商Plaud披露发生网络安全事件，部分客户的录音、转写及AI摘要遭到黑客非法访问",
-        "event_summary_en": "AI voice hardware maker Plaud detected a cybersecurity incident on December 15th, where unauthorized actors accessed a subset of customer recordings, transcriptions, and AI summaries. The company declined to disclose the exact number of affected users, stating that it has shut down the unauthorized access, notified law enforcement, and engaged independent cybersecurity experts.",
+        "title_zh": "PitchBook：2026美国初创企业融资额达6185亿美元",
+        "title_en": "PitchBook: US startups raised a record $618.5B in 2026, over 40% of it in Q1 and nearly double the 2025 total, with AI startups accounting for 80% of funding",
+        "source": "GeekWire",
+        "author": "GeekWire",
+        "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2027/01/blue-origin-new-glenn-booster-jacklyn-april-2026.jpg",
+        "image_url": "https://cdn.geekwire.com/wp-content/uploads/2027/01/blue-origin-new-glenn-booster-jacklyn-april-2026.jpg",
+        "published_at": "2027-01-01T22:10:01+00:00",
+        "url": "https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/",
+        "event_summary_zh": "2026年美国初创企业融资额创下6185亿美元的历史新高，其中蓝色起源的100亿美元融资与人工智能企业的强劲吸金成为核心驱动力",
+        "event_summary_en": "According to PitchBook data, U.S. startups raised a record $618.5 billion in 2026, nearly double the 2025 total, with AI companies accounting for 80% of funding. Blue Origin secured the world's largest Q4 deal with over $10 billion in external funding led by Jeff Bezos and Coatue, pushing its valuation above $140 billion with participation from Nvidia and OpenAI.",
         "core_facts_zh": [
-          "【核心事件】Plaud（AI语音录音设备及服务提供商）在企业云端与客户端数据管理系统：发生数据泄露事件，黑客非法获取了部分客户的录音、转写和AI摘要文件",
-          "【起因与机理】网络安全防护漏洞与云端数据访问权限遭未授权渗透",
-          "【核心事实细节】Plaud遭遇网络安全事件，部分客户录音与AI摘要遭黑客非法访问。",
-          "【各方立场与态度】事件暴露出消费级AI语音设备在云端数据存储与隐私保护方面的重大合规隐患。"
+          "【核心事件】市场研究机构PitchBook、蓝色起源（Blue Origin）首席执行官戴夫·林普（Dave Limp）与创始人杰夫·贝索斯（Jeff Bezos）在美国风险投资与科技私募市场：美国初创企业2026年融资总额达6185亿美元，人工智能占比80%，蓝色起源完成超100亿美元首轮外部融资并估值超1400亿美元",
+          "【起因与机理】AI技术商业化爆发与商业航天基础设施建设引发资本极度向头部资产集中",
+          "【关键数据与实测】2026年美国初创企业融资总额达6185亿美元，人工智能初创公司吸纳80%资金。",
+          "【各方立场与态度】资本高度集中于AI基础设施与硬科技头部标的，推动一级市场估值向两极分化演进。"
         ],
         "core_facts_en": [
-          "[Core Event] Plaud (AI voice recorder and software provider): Experienced a data breach where unauthorized actors accessed customer audio recordings, transcripts, and AI summaries",
-          "[Root Cause & Mechanism] Vulnerability in cloud security and unauthorized access to customer data subset",
-          "[Regulatory & Investigation Focus] Plaud suffered a cybersecurity breach compromising customer audio files and AI summaries.",
-          "[Key Position & Outlook] The breach exposes severe compliance and privacy vulnerabilities in cloud-backed consumer AI hardware."
+          "[Core Event] PitchBook, Blue Origin CEO Dave Limp, and founder Jeff Bezos: U.S. startups raised $618.5B in 2026 with AI taking 80%; Blue Origin secured over $10B in its first external funding round at a $140B+ valuation",
+          "[Root Cause & Mechanism] AI commercialization boom and massive capital concentration in aerospace and infrastructure tech",
+          "[Key Metrics] U.S. startup funding reached $618.5B in 2026, with AI capturing 80% of capital.",
+          "[Key Position & Outlook] Capital continues to hyper-concentrate in AI and hard tech, deepening valuation polarization in private markets."
         ],
-        "industry_impact_zh": "伴随AI硬件向全天候常态化录音与端云协同演进，隐私数据的高度集中正将硬件厂商推向合规与安全风暴眼。此次事件凸显了消费级AI终端在数据全生命周期加密和零信任架构上的严重短板，未来针对智能硬件的隐私监管与集体诉讼风险将急剧攀升。",
-        "industry_impact_en": "The integration of continuous ambient recording and cloud-based AI processing concentrates high-value private data, exposing hardware makers to severe compliance and security vulnerabilities. This incident highlights the critical lack of zero-trust architecture and end-to-end encryption in consumer AI gadgets, foreshadowing heightened regulatory scrutiny and legal liabilities."
+        "industry_impact_zh": "资本向头部超级巨头的极致集中正在重塑一级市场格局，人工智能与重资产商业航天的双轮驱动拉动了整体风投总额的膨胀。然而，高额融资背后伴随着极高的技术与交付压力，如何在经历火箭试射挫折后实现常态化发射并将数据中心送入轨道，将决定此类天价估值的最终兑现路径。",
+        "industry_impact_en": "The extreme concentration of capital into tech giants and capital-intensive aerospace is reshaping venture markets. However, sky-high valuations face severe delivery tests, as maintaining launch cadence and executing orbital data center plans will dictate whether these massive valuations materialize."
       },
       "headlines": [
+        {
+          "id": "d9916efbda253b19",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "PitchBook：2026美国初创企业融资额达6185亿美元",
+          "title_en": "PitchBook: US startups raised a record $618.5B in 2026, over 40% of it in Q1 and nearly double the 2025 total, with AI startups accounting for 80% of funding",
+          "source": "GeekWire",
+          "author": "GeekWire",
+          "cover_image": "https://cdn.geekwire.com/wp-content/uploads/2027/01/blue-origin-new-glenn-booster-jacklyn-april-2026.jpg",
+          "image_url": "https://cdn.geekwire.com/wp-content/uploads/2027/01/blue-origin-new-glenn-booster-jacklyn-april-2026.jpg",
+          "published_at": "2027-01-01T22:10:01+00:00",
+          "url": "https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/",
+          "event_summary_zh": "2026年美国初创企业融资额创下6185亿美元的历史新高，其中蓝色起源的100亿美元融资与人工智能企业的强劲吸金成为核心驱动力",
+          "event_summary_en": "According to PitchBook data, U.S. startups raised a record $618.5 billion in 2026, nearly double the 2025 total, with AI companies accounting for 80% of funding. Blue Origin secured the world's largest Q4 deal with over $10 billion in external funding led by Jeff Bezos and Coatue, pushing its valuation above $140 billion with participation from Nvidia and OpenAI.",
+          "core_facts_zh": [
+            "【核心事件】市场研究机构PitchBook、蓝色起源（Blue Origin）首席执行官戴夫·林普（Dave Limp）与创始人杰夫·贝索斯（Jeff Bezos）在美国风险投资与科技私募市场：美国初创企业2026年融资总额达6185亿美元，人工智能占比80%，蓝色起源完成超100亿美元首轮外部融资并估值超1400亿美元",
+            "【起因与机理】AI技术商业化爆发与商业航天基础设施建设引发资本极度向头部资产集中",
+            "【关键数据与实测】2026年美国初创企业融资总额达6185亿美元，人工智能初创公司吸纳80%资金。",
+            "【各方立场与态度】资本高度集中于AI基础设施与硬科技头部标的，推动一级市场估值向两极分化演进。"
+          ],
+          "core_facts_en": [
+            "[Core Event] PitchBook, Blue Origin CEO Dave Limp, and founder Jeff Bezos: U.S. startups raised $618.5B in 2026 with AI taking 80%; Blue Origin secured over $10B in its first external funding round at a $140B+ valuation",
+            "[Root Cause & Mechanism] AI commercialization boom and massive capital concentration in aerospace and infrastructure tech",
+            "[Key Metrics] U.S. startup funding reached $618.5B in 2026, with AI capturing 80% of capital.",
+            "[Key Position & Outlook] Capital continues to hyper-concentrate in AI and hard tech, deepening valuation polarization in private markets."
+          ],
+          "industry_impact_zh": "资本向头部超级巨头的极致集中正在重塑一级市场格局，人工智能与重资产商业航天的双轮驱动拉动了整体风投总额的膨胀。然而，高额融资背后伴随着极高的技术与交付压力，如何在经历火箭试射挫折后实现常态化发射并将数据中心送入轨道，将决定此类天价估值的最终兑现路径。",
+          "industry_impact_en": "The extreme concentration of capital into tech giants and capital-intensive aerospace is reshaping venture markets. However, sky-high valuations face severe delivery tests, as maintaining launch cadence and executing orbital data center plans will dictate whether these massive valuations materialize."
+        },
         {
           "id": "51777a6b118c9520",
           "tag_zh": "📰 业界动态",
@@ -92,41 +121,12 @@
           ],
           "industry_impact_zh": "层循环架构与超高专家稀疏度的结合，反映出业界正通过算法创新在有限算力下压榨模型深度与参数效率。这种设计在降低激活参数的同时大幅提升推理吞吐，标志着开源大模型正加速向高效率、原生超长上下文的实用化阶段演进。",
           "industry_impact_en": "The combination of layer looping and extreme expert sparsity demonstrates how algorithmic innovation is being used to maximize depth and parameter efficiency under compute constraints. This design reduces active parameters while boosting throughput, signaling that open-weight models are accelerating toward highly efficient, native long-context commercial readiness."
-        },
-        {
-          "id": "e62ebd9f8033b1e7",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "AI笔记厂商Plaud遭黑客攻击",
-          "title_en": "AI notetaking startup Plaud says an unauthorized actor accessed some customers' recordings, transcriptions, and AI summaries in a breach discovered on Dec. 15",
-          "source": "Engadget",
-          "author": "Engadget",
-          "cover_image": "https://www.engadget.com/img/gallery/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/l-intro-1798821958.jpg",
-          "image_url": "https://www.engadget.com/img/gallery/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/l-intro-1798821958.jpg",
-          "published_at": "2027-01-01T18:01:42+00:00",
-          "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
-          "event_summary_zh": "AI笔记初创公司Plaud于12月15日遭遇数据泄露，未经授权的主体访问了部分客户的录音、转写文本与AI摘要",
-          "event_summary_en": "AI note-taking startup Plaud discovered a data breach on December 15, where an unauthorized actor accessed customer recordings, transcriptions, and AI summaries. Plaud is notifying affected users via email and offering 90 days of free membership as goodwill while investigating the scope of the compromised data.",
-          "core_facts_zh": [
-            "【核心事件】AI笔记初创公司 Plaud在企业云端与客户工作区：未经授权的主体访问了部分客户的音频录音、转写文本与AI摘要",
-            "【起因与机理】系统遭受外部安全漏洞或未授权入侵导致数据外泄",
-            "【关键数据与实测】企业向受影响用户提供90天免费会员补偿并排查受影响文件。",
-            "【各方立场与态度】部分客户的音频录音、转写文本及AI摘要遭泄露。"
-          ],
-          "core_facts_en": [
-            "[Core Event] AI note-taking startup Plaud: Unauthorized access to customer audio recordings, transcriptions, and AI summaries",
-            "[Root Cause & Mechanism] Security breach or unauthorized intrusion into user data storage",
-            "[Key Fact Detail] Plaud suffered unauthorized access incident on Dec 15.",
-            "[Industry Impact & Outlook] Company offering 90 days free membership and investigating impacted files."
-          ],
-          "industry_impact_zh": "消费级AI硬件与云端转写服务在处理高度隐私的音频资产时，正在面临严峻的合规与信任大考。供应链与终端厂商若无法建立端到端的数据隔离及严格访问审计，隐私漏洞将直接引发灾难性的用户流失与法律诉讼。",
-          "industry_impact_en": "Consumer AI hardware and transcription services face severe trust and compliance tests when handling highly private audio assets. Failure to enforce end-to-end data isolation and strict access auditing will inevitably trigger catastrophic churn and legal liabilities."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-01 22:19:02 UTC",
+      "updated_at": "2027-01-01 23:13:48 UTC",
       "author": "@wesbos",
       "author_handle": "@wesbos",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +160,7 @@
           "topic_en": "@wesbos",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 160.31,
+          "value_score": 159.68,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
@@ -198,7 +198,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 152.11,
+          "value_score": 151.47,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg"
@@ -235,7 +235,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 147.96,
+          "value_score": 147.32,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg"
@@ -272,7 +272,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 143.06,
+          "value_score": 142.42,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138827916385398784/img/jrykT3OD4F0csK79.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138827916385398784/img/jrykT3OD4F0csK79.jpg"
@@ -309,7 +309,7 @@
           "topic_en": "AI Engineering",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 142.23,
+          "value_score": 141.98,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138998748147863553/img/EZZUxznSQV8V7jzm.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138998748147863553/img/EZZUxznSQV8V7jzm.jpg"
@@ -325,10 +325,10 @@
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "16.5k",
-            "likes": "341",
-            "comments": "38",
-            "retweets": "38",
+            "views": "18.1k",
+            "likes": "355",
+            "comments": "39",
+            "retweets": "40",
             "platform": "x",
             "verified": true
           },
@@ -339,7 +339,7 @@
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-01 22:19:02 UTC",
+      "updated_at": "2027-01-01 23:13:48 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
