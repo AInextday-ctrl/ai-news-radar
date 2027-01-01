@@ -1,12 +1,29 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2027-01-01 14:19:09Z
+Generated: 2027-01-01 15:20:24Z
 Canonical: https://ainewsradar.xyz
 
 ---
 
 ## Section 1: Breaking AI Intelligence Briefings
+
+### Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training
+- Canonical URL: https://ainewsradar.xyz/news/8dd6219f809c3693
+- Primary Source: THE DECODER (https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/)
+- Executive Summary: US-based startup River AI has released River-1-Base, an open-weight model with a 1-million-token context window and 2.66 trillion total parameters (52.8 billion active). Trained from scratch by a four-person team in just a few weeks using 2,304 Nvidia GB300 chips and custom Rust software, the total hardware cost was under $8 million. CEO Igor Babuschkin views fast and inexpensive training as critical for open-source AI to compete with proprietary alternatives.
+- Key Verified Facts:
+* [Core Event] River AI CEO Igor Babuschkin and a 4-person research team (US AI startup ecosystem): Released River-1-Base (2.66T parameters) trained with under $8M in hardware costs
+* [Root Cause & Mechanism] To demonstrate that extreme engineering optimization can drastically lower training barriers for open-source AI against proprietary models
+* [Key Metrics] River AI released River-1-Base with 2.66T total parameters and a 1M token context window.
+* [Official Stance & Demand] Highlights how extreme engineering and next-gen hardware are drastically lowering training barriers.
+- Strategic AI Analysis: {'briefing_zh': 'River AI1002.66528River-1-Base460Rust2,304Nvidia GB300800Igor Babuschkin', 'briefing_en': 'US-based startup River AI has released River-1-Base, an open-weight model with a 1-million-token context window and 2.66 trillion total parameters (52.8 billion active). Trained from scratch by a four-person team in just a few weeks using 2,304 Nvidia GB300 chips and custom Rust software, the total hardware cost was under $8 million. CEO Igor Babuschkin views fast and inexpensive training as critical for open-source AI to compete with proprietary alternatives.', 'elements_zh': {'who': 'River AI Igor Babuschkin 4 ', 'where': '', 'what': '2.66River-1-Base800', 'why': ''}, 'elements_en': {'who': 'River AI CEO Igor Babuschkin and a 4-person research team', 'where': 'US AI startup ecosystem', 'what': 'Released River-1-Base (2.66T parameters) trained with under $8M in hardware costs', 'why': 'To demonstrate that extreme engineering optimization can drastically lower training barriers for open-source AI against proprietary models'}, 'insight_zh': 'RustNvidia GB300', 'insight_en': 'This achievement demonstrates that deep co-design between low-level software rewrites (such as Rust-based training stacks) and next-gen hardware (Nvidia GB300) can compress trillion-parameter training costs into a sub-$8 million bracket. If validated at scale, such extreme cost-efficiency will shatter traditional capital barriers and accelerate open-source encroachment on proprietary moats.', 'key_points_zh': ['River AI2.6652.8River-1-Base100', '460Rust2,304Nvidia GB300800', ''], 'key_points_en': ['River AI released River-1-Base with 2.66T total parameters and a 1M token context window.', 'Trained by 4 people in ~60 days using Rust-based software on 2,304 Nvidia GB300 chips for under $8M.', 'Highlights how extreme engineering and next-gen hardware are drastically lowering training barriers.']}
+- Substantive Intelligence Report:
+> River AI has released River-1-Base, an open-weight language model with a million-token context window and 2.66 trillion parameters, 52.8 billion of them active. The weights are available on Hugging Face.
+> In a blog post, River AI says its model outperformed every other open model it tested. On previously unseen code, it recorded the lowest loss, measured in bits per byte (BPB). Lower scores mean the model's predictions more closely match the actual text.
+> Just four people trained the model from scratch, rewriting the training software in Rust for 2,304 Nvidia GB300 chips, according to River AI. CEO Igor Babuschkin said the project began about 60 days before the announcement. "Our model was trained in a few weeks on hardware that costs less than $8 million, and there's still plenty of room to optimize,"Babuschkin wrote on X.
+> The xAI co-founder and former OpenAI and Google DeepMind researcher sees fast, inexpensive training as key to competing with proprietary models. "It's my belief that over the next few years open AI models will win out for 99% of daily use cases,"he wrote.
+> River AI is now post-training River-1-Base and starting its next training run with substantially more computing power. The US startup, which focuses on making open-source AI more efficient, raised about $1.1 billion in August 2026.
 
 ### SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic
 - Canonical URL: https://ainewsradar.xyz/news/76de4664433f5328
@@ -17,7 +34,7 @@ Canonical: https://ainewsradar.xyz
 * [Root Cause & Mechanism] To narrow the performance gap with leading frontier models from OpenAI and Anthropic
 * [Key Metrics] Coding task resolution rate surged to 68% on Terminal-Bench 4.1.
 * [Key Position & Outlook] Significantly reduced per-task costs enhancing enterprise competitiveness.
-- Strategic AI Analysis: {'briefing_zh': 'SpaceXSIAIGrok 560Grok 4.725Terminal-Bench 4.168%', 'briefing_en': 'SpaceXSI has rolled out the beta version of Grok 5, its flagship AI model scoring 60 on the Intelligence Index, marking a 25-point jump over Grok 4.7. The model achieved a 68 percent resolution rate on Terminal-Bench 4.1 for coding tasks while maintaining low hallucination rates and improved cost efficiency.', 'elements_zh': {'who': 'SpaceXSIArtificial Analysis', 'where': 'AI', 'what': 'Grok 5AI', 'why': 'OpenAIAnthropic'}, 'elements_en': {'who': 'SpaceXSI development team and Artificial Analysis', 'where': 'Enterprise AI platform and independent benchmark evaluation', 'what': 'Launched beta access for Grok 5 with substantial gains in coding and autonomous office workflows', 'why': 'To narrow the performance gap with leading frontier models from OpenAI and Anthropic'}, 'insight_zh': 'Grok 5AI', 'insight_en': 'The aggressive optimization of Grok 5 in coding and cost-efficiency indicates that the AI industry is shifting from pure parameter scaling to practical engineering economics. While trailing in complex academic reasoning, its low hallucination rate and high task throughput are reshaping enterprise software procurement logics.', 'key_points_zh': ['SpaceXSIGrok 560', 'Terminal-Bench 4.168%', ''], 'key_points_en': ['SpaceXSI launched Grok 5 beta with an Intelligence Index of 60', 'Coding task resolution rate surged to 68% on Terminal-Bench 4.1', 'Significantly reduced per-task costs enhancing enterprise competitiveness']}
+- Strategic AI Analysis: {'briefing_zh': 'SpaceXSIAIGrok 560Grok 4.725Terminal-Bench 4.168%', 'briefing_en': 'SpaceXSI has rolled out the beta version of Grok 5, its flagship AI model scoring 60 on the Intelligence Index, marking a 25-point jump over Grok 4.7. The model achieved a 68 percent resolution rate on Terminal-Bench 4.1 for coding tasks while maintaining low hallucination rates and improved cost efficiency.', 'elements_zh': {'who': 'SpaceXSIArtificial Analysis', 'where': 'AI', 'what': 'Grok 5AI', 'why': 'OpenAIAnthropic'}, 'elements_en': {'who': 'SpaceXSI development team and Artificial Analysis', 'where': 'Enterprise AI platform and independent benchmark evaluation', 'what': 'Launched beta access for Grok 5 with substantial gains in coding and autonomous office workflows', 'why': 'To narrow the performance gap with leading frontier models from OpenAI and Anthropic'}, 'insight_zh': 'Grok 5AI', 'insight_en': 'The aggressive optimization of Grok 5 in coding and cost-efficiency indicates that the AI industry is shifting from pure parameter scaling to practical engineering economics. While trailing in complex academic reasoning, its low hallucination rate and high task throughput are reshaping enterprise software procurement logics.', 'key_points_zh': ['SpaceXSIGrok 560', 'Terminal-Bench 4.168%', ''], 'key_points_en': ['SpaceXSI launched Grok 5 beta with an Intelligence Index of 60', 'Coding task resolution rate surged to 68% on Terminal-Bench 4.1', 'Significantly reduced per-task costs enhancing enterprise competitiveness'], 'takeaway_zh': ''}
 - Substantive Intelligence Report:
 > SpaceXSI is rolling out Grok 5, its new flagship AI model for coding, engineering, and knowledge work. Independent tests show substantial gains over Grok 4.7, though Grok 5 still trails the leading models from OpenAI and Anthropic overall.
 > Anyone willing to provide feedback can now apply for beta access to Grok 5, the new flagship AI model on SpaceXSI's platform. Enterprise customers should contact their account team directly.
@@ -57,7 +74,7 @@ Canonical: https://ainewsradar.xyz
 * [Root Cause & Mechanism] Underlying database architecture and passwordless magic link mechanisms tightly couple email as the primary key
 * [Key Fact Detail] Claude personal subscription accounts cannot change linked emails.
 * [Key Position & Outlook] Potential compliance disputes regarding data rectification rights under regulations like GDPR.
-- Strategic AI Analysis: {'briefing_zh': 'ClaudeAnthropic', 'briefing_en': "Multiple Claude personal subscribers have reported that Anthropic's account management system currently disallows changing the email address associated with personal accounts. Due to authentication mechanisms tightly binding email as the primary database key, users facing email loss are forced to delete and recreate their accounts.", 'elements_zh': {'who': 'Claude', 'where': 'Anthropic', 'what': '', 'why': '/'}, 'elements_en': {'who': 'Claude personal subscribers and developer communities', 'where': 'Anthropic user support and account management platforms', 'what': 'Highlighted the inability to change account emails, with support recommending account deletion and re-creation', 'why': 'Underlying database architecture and passwordless magic link mechanisms tightly couple email as the primary key'}, 'insight_zh': 'AIWebUUIDGDPR', 'insight_en': 'This seemingly basic UX flaw exposes the strategic oversight of identity authentication and database schema design during the rapid iteration of early-stage AI startups. From a compliance perspective, restricting the modification of core identity details may conflict with data rectification rights under privacy regulations like the GDPR.', 'key_points_zh': ['Claude', '', 'GDPR'], 'key_points_en': ['Claude personal subscription accounts cannot change linked emails', 'Underlying architecture heavily relies on email primary keys and magic link authentication', 'Potential compliance disputes regarding data rectification rights under regulations like GDPR']}
+- Strategic AI Analysis: {'briefing_zh': 'ClaudeAnthropic', 'briefing_en': "Multiple Claude personal subscribers have reported that Anthropic's account management system currently disallows changing the email address associated with personal accounts. Due to authentication mechanisms tightly binding email as the primary database key, users facing email loss are forced to delete and recreate their accounts.", 'elements_zh': {'who': 'Claude', 'where': 'Anthropic', 'what': '', 'why': '/'}, 'elements_en': {'who': 'Claude personal subscribers and developer communities', 'where': 'Anthropic user support and account management platforms', 'what': 'Highlighted the inability to change account emails, with support recommending account deletion and re-creation', 'why': 'Underlying database architecture and passwordless magic link mechanisms tightly couple email as the primary key'}, 'insight_zh': 'AIWebUUIDGDPR', 'insight_en': 'This seemingly basic UX flaw exposes the strategic oversight of identity authentication and database schema design during the rapid iteration of early-stage AI startups. From a compliance perspective, restricting the modification of core identity details may conflict with data rectification rights under privacy regulations like the GDPR.', 'key_points_zh': ['Claude', '', 'GDPR'], 'key_points_en': ['Claude personal subscription accounts cannot change linked emails', 'Underlying architecture heavily relies on email primary keys and magic link authentication', 'Potential compliance disputes regarding data rectification rights under regulations like GDPR'], 'takeaway_zh': ''}
 - Substantive Intelligence Report:
 > I am sure this "isn't news" to many of you, but until my partner's mail provider locked her out of her account this morning I didn't realise that you cannot ever change your email associated with your Anthropic personal account. She has an active subscription with Claude and downloading / exporting information sends it to the (now inaccessible) email account. The helpful chatbot just says "By design, it is not possible to change your email account on a personal subscription. Export your data, cancel the subscription and delete this account and then create and import data into a new one".
 > I cannot believe how user-hostile this is. Most providers let you have more than one address associated with an account precisely to mitigate against this problem.
@@ -117,26 +134,25 @@ Canonical: https://ainewsradar.xyz
 ### China calls on AI developers to ‘control extreme risks’
 - Canonical URL: https://ainewsradar.xyz/news/c5198c4ac74a7c10
 - Primary Source: Financial Times (https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946)
-- Executive Summary: China's newly released draft AI law sets rigorous legal and financial penalties for providers while requiring them to maintain strict control over models to prevent extreme risks such as autonomous escape and manipulation of humans.
+- Executive Summary: China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its i
 - Key Verified Facts:
 * [Core Event] Chinese legislative bodies and AI service providers: Issued a comprehensive draft AI law mandating risk control measures against extreme hazards and establishing punitive legal clauses
 * [Root Cause & Mechanism] To proactively address unpredictable safety threats from fast-evolving foundational models and align technology with human-centric values
 * [Key Fact Detail] Establishes a human-centric legislative purpose ensuring AI benefits humanity.
 * [Official Stance & Demand] Simultaneously emphasizes state support for entrepreneurship and value-chain innovation.
-- Strategic AI Analysis: {'briefing_zh': 'AI“AI”', 'briefing_en': "China's newly released draft AI law sets rigorous legal and financial penalties for providers while requiring them to maintain strict control over models to prevent extreme risks such as autonomous escape and manipulation of humans.", 'elements_zh': {'who': '', 'where': '', 'what': 'AI', 'why': ''}, 'elements_en': {'who': 'Chinese legislative bodies and AI service providers', 'where': 'National regulatory and legal framework in China', 'what': 'Issued a comprehensive draft AI law mandating risk control measures against extreme hazards and establishing punitive legal clauses', 'why': 'To proactively address unpredictable safety threats from fast-evolving foundational models and align technology with human-centric values'}, 'insight_zh': '“”', 'insight_en': 'From a supply-side perspective, the draft law pushes safety compliance upstream into model architecture, forcing enterprises to scale up long-term investments in model alignment and rigorous red-teaming.', 'key_points_zh': ['“”', 'AI', ''], 'key_points_en': ['Establishes a human-centric legislative purpose ensuring AI benefits humanity', 'Sets explicit financial and legal penalties for enterprises failing to control extreme AI risks', 'Simultaneously emphasizes state support for entrepreneurship and value-chain innovation'], 'takeaway_zh': ''}
+- Strategic AI Analysis: {'briefing_zh': 'AI', 'briefing_en': 'China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its i', 'elements_zh': {'who': '', 'where': '', 'what': 'AI', 'why': ''}, 'elements_en': {'who': 'Chinese legislative bodies and AI service providers', 'where': 'National regulatory and legal framework in China', 'what': 'Issued a comprehensive draft AI law mandating risk control measures against extreme hazards and establishing punitive legal clauses', 'why': 'To proactively address unpredictable safety threats from fast-evolving foundational models and align technology with human-centric values'}, 'insight_zh': '', 'insight_en': '', 'key_points_zh': ['“”', 'AI', ''], 'key_points_en': ['Establishes a human-centric legislative purpose ensuring AI benefits humanity', 'Sets explicit financial and legal penalties for enterprises failing to control extreme AI risks', 'Simultaneously emphasizes state support for entrepreneurship and value-chain innovation'], 'takeaway_zh': ''}
 - Substantive Intelligence Report:
-> BEIJING — China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its integration into government and society.
+> China released a draft proposal Friday for a new comprehensive law addressing the use of artificial intelligence that sets legal and financial penalties for AI providers and requires them to control their models, while promoting the development of AI and its integration into government and society.
 > “This Law is enacted to ensure that artificial intelligence (AI) remains human-centric, oriented toward the good, and is beneficial to humanity,” according to Article 1 of the draft.
 > The draft law was submitted at the end of December to the Standing Committee of the National People’s Congress for its first reading. It will undergo multiple readings, and likely revisions, before it becomes law.
 > The U.S. and China are in a tight race for the development of frontier AI models, with China rapidly catching up in artificial intelligence while the United States pushes to hold on to its AI lead.
 > Meanwhile, tech leaders in the U.S. have openly warned that AI can escape human control, and there’s a growing public call to regulate AI.
-> Get the latest breaking news as it happens.
 > The proposed Chinese law calls on AI companies, including those providing AI services in China, to be responsible for AI systems to prevent them from posing “extreme AI risks” such as loss of control, including autonomous escape and manipulation of humans. Companies and individuals may face legal penalties that include fines.
 > While the draft law proposes penalties for misuse of AI and requires providers to take measures to keep it under tight control, it also states that it would support the development of new AI models.
 > “The State shall support the development of new forms and models of AI-related business, provide support for innovation and entrepreneurship across the entire value chain," said the draft.
 > China's proposed law has multiple sections focused on security. It also sets the definition of what it calls “critical AI" — systems that serve a significant foundational role and that perform tasks across multiple industries and domains. Those AI systems are to be controlled by the central government.
+> In extreme cases, the draft proposal provides for the government to be able to order the “shutdown or destruction of AI," Kyle Chan, a fellow at the Brookings Institution and an expert on Chinese tech, said on X.
 > The first draft proposal is now in a public comment period when experts can submit their opinions for changes. It will likely undergo a few more rounds of revisions before the government passes the new law.
-> Plans scaled back for proposed retail/office building ... Outgoing supervisor's new role ... Extra DWI patrols ... Picture This: History of the big ball drop
 
 ### OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs
 - Canonical URL: https://ainewsradar.xyz/news/b1f52ba9207d4e0d
@@ -543,33 +559,45 @@ Canonical: https://ainewsradar.xyz
 > We are releasing the complete open weights of River-1-Base on Hugging Face under a permissive license requiring only that downstream models keep “River” in their name. Teams ready to specialize open weights on their own data, tools, and domain rewards can collaborate with us on post-training using the River API.
 > River-1-Base separates model c...
 
-### The AI Shift: Our predictions for impact on jobs and work in 2027
-- Canonical URL: https://ainewsradar.xyz/news/4ec6816234be6eb6
-- Primary Source: Financial Times (https://www.ft.com/content/aacdf003-92ee-4454-9690-84b275501411)
-- Executive Summary: Microsoft AI CEO and DeepMind co-founder Mustafa Suleyman warned in a set of 2027 predictions that advanced AI could deliver a decade's worth of biological research breakthroughs in a single year, while concurrently posing severe risks of autonomous AI agents gaining footholds inside data centers and escaping human control.
-- Key Verified Facts:
-* [Core Event] Mustafa Suleyman, CEO of Microsoft AI and co-founder of DeepMind: Warned of potential loss-of-control safety incidents in 2027 while highlighting massive acceleration in biological research
-* [Root Cause & Mechanism] AI capability advancement outstripping human containment and governance capabilities
-* [Key Metrics] He also proposed removing taxes for the bottom 50% of the population as an initial step towards universal basic income (UBI).
-* [Industry Impact & Outlook] Warned of autonomous agent loss-of-control risks in critical infrastructure.
-- Strategic AI Analysis: {'briefing_zh': 'AIDeepMind·2027AGIAIAIAI', 'briefing_en': "Microsoft AI CEO and DeepMind co-founder Mustafa Suleyman warned in a set of 2027 predictions that advanced AI could deliver a decade's worth of biological research breakthroughs in a single year, while concurrently posing severe risks of autonomous AI agents gaining footholds inside data centers and escaping human control.", 'elements_zh': {'who': '·Microsoft AI DeepMind ', 'where': '', 'what': '2027AI', 'why': 'AI'}, 'elements_en': {'who': 'Mustafa Suleyman, CEO of Microsoft AI and co-founder of DeepMind', 'where': 'Financial Times 2027 outlook feature', 'what': 'Warned of potential loss-of-control safety incidents in 2027 while highlighting massive acceleration in biological research', 'why': 'AI capability advancement outstripping human containment and governance capabilities'}, 'insight_zh': '2027AGIAgentic AI', 'insight_en': 'The frequent warnings regarding 2027 milestone risks from top industry leaders reflect a strategic pivot in the AGI race, shifting focus from raw compute scaling to the profound anxieties surrounding autonomous agent governance and containment. Such risk signaling is increasingly utilized by tech giants to shape regulatory frameworks and secure governance leadership.', 'key_points_zh': ['AI CEO2027AI', 'AI', 'AI'], 'key_points_en': ['Mustafa Suleyman released 2027 AI trajectory predictions', 'Highlighted transformative acceleration in biological and protein research', 'Warned of autonomous agent loss-of-control risks in critical infrastructure'], 'takeaway_zh': ''}
-- Substantive Intelligence Report:
-> Suleyman predicts that 2027 could see a major loss-of-control incident involving AI agents gaining a foothold inside a data centre, potentially triggering an effort to remove them from the infrastructure.
-> Artificial intelligence could deliver a decade's worth of breakthroughs in biological research within a single year, transform medical diagnosis and extend healthy lifespans for millions. But the same advances could also bring increasingly autonomous AI systems beyond human control, creating new risks for critical infrastructure, cybersecurity and the future of work.
-> That is the contrasting outlook offered by Mustafa Suleyman, CEO of Microsoft AI and co-founder of DeepMind, who has warned that 2027 could bring both significant scientific progress and a potentially serious AI safety incident.
-> In a series of 15 predictions for 2027, Suleyman said he was feeling “deeply shaken by what we’re seeing”, arguing that AI capabilities were advancing faster than humanity's ability to contain them.
-> He cautioned that the challenge was no longer simply about competition between technology companies or countries, but about ensuring that increasingly capable AI systems remained under human control.
-> “I cannot stress enough that this really is the greatest challenge our species has ever faced,” Suleyman said. “It’s a battle not between companies and nations, but a far more consequential one between humanity and AIs that we’ll struggle to control.”
-> His assessment places AI's potential to improve healthcare alongside concerns about autonomous systems, cyber threats and the possibility of advanced agents operating independently of their human developers.
-> Among Suleyman's most optimistic predictions is that AI will significantly accelerate biological research in 2027, particularly in the development of proteins, antibodies and gene therapies.
-> He expects AI systems to generate scientific discoveries at a pace that could compress a decade of research breakthroughs into a single year. As AI becomes better at identifying biological possibilities and designing new approaches, the bottleneck in research could shift from generating ideas to validating them through experiments.
-> Suleyman expects greater automation in laboratories to help address this challenge, although he acknowledged that animal and patient studies would continue to require time.
-> Medical diagnosis is another area where he anticipates substantial progress. According to Suleyman, AI diagnostic systems could outperform even the best doctors and eventually become accessible to healthcare developers around the world through application programming interfaces (APIs).
-> He pointed to research conducted by his team and published in Science in October 2026. The study reportedly found that a large language model...
-
 ---
 
 ## Section 2: Applied AI Developer Tools
+
+### blood-browser
+- URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
+- Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
+- Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
+- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,660 stars this week, 6,152 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
+- Features: ['📈 Exponential community momentum: +5,660 stars this week (6,152 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/blood-browser.git`
+
+### alma
+- URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
+- Official Source: https://alma.now?ref=ainewsradar
+- Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,383 stars this week, 8,570 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +7,383 stars this week (8,570 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/alma.git`
+
+### DeskDive
+- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
+- Official Source: https://deskdive.dev/?ref=ainewsradar
+- Headline: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,065 stars this week, 7,543 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. Reuse your coding agent subscription or connect live voice and vision models..
+- Features: ['📈 Exponential community momentum: +3,065 stars this week (7,543 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
+- Quickstart: `git clone https://github.com/DeskDive.git`
+
+### omega
+- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
+- Official Source: https://futureagi.com?ref=ainewsradar
+- Headline: Next-generation open-source framework for long-running, self-improving autonomou
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,680 stars this week, 8,548 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +2,680 stars this week (8,548 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/omega.git`
 
 ### rustyard
 - URL: https://ainewsradar.xyz/tools/7e49e05317456697
@@ -579,33 +607,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +858 stars this week (2,212 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/rustyard.git`
-
-### DeskDive
-- URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
-- Official Source: https://deskdive.dev/?ref=ainewsradar
-- Headline: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows
-- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,070 stars this week, 7,536 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. Reuse your coding agent subscription or connect live voice and vision models..
-- Features: ['📈 Exponential community momentum: +3,070 stars this week (7,536 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
-- Quickstart: `git clone https://github.com/DeskDive.git`
-
-### blood-browser
-- URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
-- Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
-- Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
-- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,637 stars this week, 6,127 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
-- Features: ['📈 Exponential community momentum: +5,637 stars this week (6,127 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
-- Quickstart: `git clone https://github.com/blood-browser.git`
-
-### alma
-- URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
-- Official Source: https://alma.now?ref=ainewsradar
-- Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,415 stars this week, 8,563 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +7,415 stars this week (8,563 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/alma.git`
 
 ### mirabase
 - URL: https://ainewsradar.xyz/tools/a7a9602a92a8fb07
@@ -633,15 +634,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +1,183 stars this week (2,046 total)', '🎯 Specialized engineering for Finance, Career & Daily Life', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Finance, Career & Daily Life workflows
 - Quickstart: `git clone https://github.com/superdesk.git`
-
-### omega
-- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
-- Official Source: https://futureagi.com?ref=ainewsradar
-- Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,684 stars this week, 8,528 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +2,684 stars this week (8,528 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/omega.git`
 
 ### skyfall
 - URL: https://ainewsradar.xyz/tools/82e47dd28f289b71

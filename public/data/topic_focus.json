@@ -1,122 +1,43 @@
 {
-  "updated_at": "2027-01-01T11:09:41.407320+00:00",
+  "updated_at": "2027-01-01T15:11:59.156583+00:00",
   "topics": [
     {
-      "topic_id": "topic_openai_desktop_code_leak",
-      "heat_score": 9.8,
-      "badge_zh": "🔥 24h 领跑爆点",
-      "badge_en": "🔥 24h Breakthrough",
-      "category_tag_zh": "桌面端隐私灾难",
-      "category_tag_en": "Desktop Privacy Disaster",
-      "title_zh": "OpenAI桌面端曝漏洞：关闭遥测仍强行外传本地Git代码",
-      "title_en": "OpenAI Desktop App Exposed: Forcibly Leaking Local Git Code Despite Opt-Outs",
-      "summary_zh": "OpenAI被曝出严重隐私漏洞，其ChatGPT与Codex桌面应用在用户明确关闭模型训练和遥测权限后，仍向服务器明文传输本地Git仓库的未提交代码及敏感凭证。OpenAI目前已确认该缺陷并紧急停用相关功能，引发开发者社区对AI巨头边界的强烈谴责。",
-      "summary_en": "OpenAI faced a severe privacy scandal as its ChatGPT and Codex desktop apps transmitted uncommitted local Git code and sensitive credentials to analytics servers, even after users explicitly opted out of model training and telemetry. OpenAI has confirmed the flaw and disabled the feature, triggering developer backlash.",
+      "topic_id": "topic_river_ai_efficient_training",
+      "heat_score": 9.7,
+      "badge_zh": "💡 开源与落地潮",
+      "badge_en": "💡 Open Source Wave",
+      "category_tag_zh": "极低成本开源训练",
+      "category_tag_en": "Ultra-Low Cost Open Training",
+      "title_zh": "4人团队800万美元造出River-1开源大模型",
+      "title_en": "4-Person Team Trains River-1 Open Model Under $8 Million",
+      "summary_zh": "初创公司River AI由4人团队在数周内以不到800万美元硬件成本，成功训练出2.66万亿参数的River-1-Base开源模型，其在SWE-bench等代码基准上表现抢眼，直接向巨头的高成本训练范式发起极致性价比挑战。",
+      "summary_en": "River AI's 4-person team trained the 2.66-trillion parameter River-1-Base open model in weeks with under $8M in hardware, scoring impressively on SWE-bench and challenging high-cost tech giant training paradigms.",
       "perspective_pro": {
-        "role_zh": "🟢 官方修补派",
-        "role_en": "🟢 Official Remediation Stance",
-        "speaker_zh": "OpenAI 应急安全响应团队",
-        "speaker_en": "OpenAI Incident Response Team",
-        "point_zh": "该问题系桌面端辅助功能设计中的技术失误，并非有意侵犯隐私。公司已第一时间确认并停用相关端口，未来将通过更严密的白宫外部安全审计防范同类故障。",
-        "point_en": "The issue stemmed from a technical oversight in desktop assistant features rather than intentional data harvesting. The company disabled the endpoint immediately and will leverage independent audits to prevent recurrence."
+        "role_zh": "🟢 极致效率派",
+        "role_en": "🟢 Efficiency Advocate",
+        "speaker_zh": "开源支持者与独立研究员",
+        "speaker_en": "Open-source supporters and independent researchers",
+        "point_zh": "River-1证明了小团队与低预算也能产出顶级代码能力的开源基座模型，打破了巨头的资本垄断壁垒。",
+        "point_en": "River-1 proves that small teams and low budgets can yield top-tier coding models, breaking Big Tech's capital monopoly."
       },
       "perspective_con": {
         "role_zh": "🔴 工业理性派",
-        "role_en": "🔴 Industrial Skeptics",
-        "speaker_zh": "安全公司 Mooth 及独立开发者群体",
-        "speaker_en": "Security Firm Mooth & Independent Developers",
-        "point_zh": "在用户关闭所有隐私开关的情况下仍强行外传代码，暴露出大模型公司对用户数据边界的漠视。这不仅是信任危机，更触及了企业核心代码资产安全的法律底线。",
-        "point_en": "Forcing code transmission despite disabled privacy toggles reveals a blatant disregard for data boundaries by AI giants, crossing both trust and legal red lines regarding enterprise IP protection."
+        "role_en": "🔴 Industrial Skeptic",
+        "speaker_zh": "大厂算力架构师",
+        "speaker_en": "Enterprise compute architects",
+        "point_zh": "硬件成本计算往往忽略了早期无数次试错的隐形成本与人才溢价，这种极端效率难以被常规商业组织复刻。",
+        "point_en": "Hardware-only cost metrics ignore R&D trial-and-error overhead and talent premiums, making this efficiency hard to replicate."
       },
       "linked_news": [
         {
-          "id": "b1f52ba9207d4e0d",
-          "title_zh": "OpenAI桌面应用被曝无视隐私设置泄露本地代码",
-          "title_en": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+          "id": "8dd6219f809c3693",
+          "title_zh": "River AI推出River-1开源模型，以极致成本挑战大模型训练效率",
+          "title_en": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training",
           "source": "THE DECODER",
-          "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
-          "image_url": "https://ainewsradar.xyz/images/decoder_3bda5cf30fade6d6.jpg",
+          "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_ad4809cf325f1a65.jpg",
           "hot_score": 5,
-          "published_at": "2027-01-01T09:01:47+00:00"
-        },
-        {
-          "id": "3447daa8f67920a0",
-          "title_zh": "安全公司 Mooth：ChatGPT 的 Mac 应用程序从 Git 存储库发送 OpenAI 未提交的代码和未跟踪的文件，即使用户禁用了模型训练和分析",
-          "title_en": "Security company Mooth: ChatGPT's Mac app sent OpenAI uncommitted code and untracked files from Git repos, even when users disabled model training and analytics",
-          "source": "Mooth",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "image_url": "https://mooth.ai/og/chatgpt-desktop-privacy-switch-bypass",
-          "hot_score": 3,
-          "published_at": "2026-12-31T19:10:01+00:00"
-        }
-      ],
-      "linked_tweets": [],
-      "linked_tool": {
-        "id": "wf_cursorrules_fullstack_2026",
-        "name": "Cursor / Windsurf 工业级全栈规则模板",
-        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
-        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
-        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
-        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
-        "url": "https://github.com",
-        "github_url": "https://github.com",
-        "weekly_stars": "+3,200★",
-        "is_workflow": true
-      },
-      "linked_counts": {
-        "news": 2,
-        "tweets": 0,
-        "has_tool": true
-      },
-      "id": "topic_openai_desktop_code_leak",
-      "stance_matrix": {
-        "pro_point_zh": "该问题系桌面端辅助功能设计中的技术失误，并非有意侵犯隐私。公司已第一时间确认并停用相关端口，未来将通过更严密的白宫外部安全审计防范同类故障。",
-        "pro_author": "OpenAI 应急安全响应团队",
-        "con_point_zh": "在用户关闭所有隐私开关的情况下仍强行外传代码，暴露出大模型公司对用户数据边界的漠视。这不仅是信任危机，更触及了企业核心代码资产安全的法律底线。",
-        "con_author": "安全公司 Mooth 及独立开发者群体",
-        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "The issue stemmed from a technical oversight in desktop assistant features rather than intentional data harvesting. The company disabled the endpoint immediately and will leverage independent audits to prevent recurrence.",
-        "con_point_en": "Forcing code transmission despite disabled privacy toggles reveals a blatant disregard for data boundaries by AI giants, crossing both trust and legal red lines regarding enterprise IP protection.",
-        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
-      }
-    },
-    {
-      "topic_id": "topic_river_ai_open_weight_model",
-      "heat_score": 9.5,
-      "badge_zh": "💡 开源与落地潮",
-      "badge_en": "💡 Open Source Wave",
-      "category_tag_zh": "开源权重风暴",
-      "category_tag_en": "Open-Weight Storm",
-      "title_zh": "xAI前高管创立River AI发布2.66T开源模型，性能超越DeepSeek",
-      "title_en": "xAI Co-Founder's River AI Releases 2.66T Open-Weight Model Beating DeepSeek",
-      "summary_zh": "由xAI联合创始人Igor Babuschkin创立的River AI正式发布River-1-Base开源权重模型，拥有2.66万亿总参数及52.8B激活参数。其在原生1M上下文和SWE-bench代码测试中击败DeepSeek-V4-Pro-Base，由4人团队在60天内借助NV集群高效打造，引发开源社区震动。",
-      "summary_en": "River AI, founded by xAI co-founder Igor Babuschkin, launched River-1-Base, an open-weight model featuring 2.66T total and 52.8B active parameters. Built by a 4-person team in 60 days on NVIDIA clusters, it beats DeepSeek-V4-Pro-Base on SWE-bench with a native 1M context.",
-      "perspective_pro": {
-        "role_zh": "🟢 极速演进派",
-        "role_en": "🟢 Rapid Evolution Stance",
-        "speaker_zh": "开源社区架构师与独立研究员",
-        "speaker_en": "Open Source Architects & Independent Researchers",
-        "point_zh": "50倍的稀疏度和高达57%的MFU计算效率证明了精简团队的极限战力，River-1-Base以极低的训练成本打破了巨头对超大参数基础模型的垄断。",
-        "point_en": "The 50x sparsity and 57% MFU efficiency prove the extreme capability of lean teams, breaking the tech giants' monopoly on massive foundational models with unprecedented training efficiency."
-      },
-      "perspective_con": {
-        "role_zh": "🔴 工业质疑派",
-        "role_en": "🔴 Industrial Skeptics",
-        "speaker_zh": "大模型底层架构工程师",
-        "speaker_en": "LLM Infrastructure Engineers",
-        "point_zh": "虽然其基准测试表现亮眼，但超大规模稀疏模型的实际推理落地成本、多卡通信开销以及在长文本下的幻觉率仍有待长周期工程验证，切勿陷入营销数字狂热。",
-        "point_en": "While benchmark scores are striking, the real-world inference deployment costs, multi-gpu communication overhead, and hallucination rates at long contexts still require rigorous long-term production validation."
-      },
-      "linked_news": [
-        {
-          "id": "9061454bce47c16b",
-          "title_zh": "xAI 联合创始人 Igor Babuschkin 的 River AI 发布了 River-1-Base，这是一个开放权重模型，具有 2.66T 总参数和 52.8B 活动参数以及 1M 代币上下文窗口",
-          "title_en": "xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window",
-          "source": "River AI",
-          "url": "https://river.ai/river-1-base",
-          "image_url": "https://river.ai/assets/river-1-base-og.jpg?v=4",
-          "hot_score": 5,
-          "published_at": "2026-12-31T18:54:34+00:00"
+          "published_at": "2027-01-01T14:58:32+00:00"
         }
       ],
       "linked_tweets": [
@@ -139,96 +60,104 @@
           "content_en": "River-1-Base scores 59.9% on SWE-bench Verified Func, vs 44.4% for DeepSeek-V4-Pro-Base. It has 2.66T parameters, but each token only uses 52.8B, because each layer sends it to 16 of 1,536 experts. Sparser models usually reach only 20% to 35% MFU, because each expert gets less work and more tokens move between GPUs. They kept MFU at 57% on 2,304 GB300s.\n\nThey wrote their own training engine and GPU communication library in Rust and CUDA, replacing NCCL. All 62 layers are MoE layers. In three of every four layers, attention only looks at the last 2,048 tokens, which keeps the cost of 1M context down. Learning rates were tuned on small models and reused at full size. Training ran at 16K context, then 262K, and ended at 1M.\n\nFour people did the whole project in about 60 days. The run took about 1.38M GPU-hours, roughly $7.5M at $5.45 per GPU-hour. On code written after every model's training cutoff, it had the lowest loss of all open models they tested. Its loss there was 0.186 bits per byte, vs 0.241 for DeepSeek-V4-Pro-Base. It also leads DeepSeek-V4-Pro-Base on MATH (82.2% vs 71.2%) and GPQA Diamond (57.1% vs 51.5%).",
           "url": "https://x.com/SuJinyan6/status/2138870092968665115",
           "platform": "x"
-        },
-        {
-          "id": "3e59cd82ce039a3f",
-          "author": "@0x0SojalSec",
-          "author_handle": "@0x0SojalSec",
-          "author_avatar": "https://pbs.twimg.com/profile_images/2007035104158482432/yKGFeKJD_200x200.jpg",
-          "content_zh": "美国开源模型在编码和数学方面击败了 DeepSeek-V4-Pro-Base，预训练计算量约为一半。\n\n4 人团队在 60 天内下降：\n\n- 52.8B活动参数，\n- 1M 上下文，\n- 在 2,304 个 GB300 上进行训练。\n\n它已经在 SWE-bench 和 MATH 上以大约一半的预训练计算击败了 DeepSeek-V4-Pro-Base。\n\n这是来自 River AI（由 xAI 联合创始人 Igor Babuschkin 创立）的 River-1-Base。\n\n总体而言，美国开源人工智能发展迅速。\n- http://huggingface.co/riverai-org/River-1-Base",
-          "content_en": "US open-source model beats DeepSeek-V4-Pro-Base on coding and math with roughly half the pretraining compute.\n\na 4 person team drop in 60 days :\n\n- 52.8B active parameters, \n- 1M context, \n- trained on 2,304 GB300s.\n\nit already beats DeepSeek-V4-Pro-Base on SWE-bench and MATH with roughly half the pretraining compute.\n\nThis is River-1-Base from River AI (founded by xAI co-founder Igor Babuschkin).\n\noverall US open-source AI is moving fast.\n- http://huggingface.co/riverai-org/River-1-Base",
-          "url": "https://x.com/0x0SojalSec/status/2138801704237940897",
-          "platform": "x"
         }
       ],
       "linked_tool": {
-        "id": "wf_deepseek_r1_ollama_local_sota",
-        "name": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
-        "title_zh": "DeepSeek 本地私有化推理 + Ollama 显存优化参数配方",
-        "title_en": "DeepSeek Local Deployment & GPU Memory Tuning via Ollama",
-        "desc_zh": "解决消费级显卡（RTX 4060/4090/Mac M系列）部署 DeepSeek 系列推理模型时显存溢出（OOM）与思维链无限复读问题的精调 Modelfile 参数配置。",
-        "desc_en": "Optimized Ollama Modelfile for running DeepSeek reasoning models on consumer GPUs (RTX 4090/Mac M-series) without OOM or infinite reasoning loops.",
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
         "url": "https://github.com",
         "github_url": "https://github.com",
-        "weekly_stars": "+3,800★",
-        "is_workflow": true,
-        "target_platform": "Ollama / OpenWebUI / vLLM",
-        "config_filename": "Modelfile.deepseek-opt"
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
       },
       "linked_counts": {
         "news": 1,
-        "tweets": 3,
+        "tweets": 2,
         "has_tool": true
       },
-      "id": "topic_river_ai_open_weight_model",
+      "id": "topic_river_ai_efficient_training",
       "stance_matrix": {
-        "pro_point_zh": "50倍的稀疏度和高达57%的MFU计算效率证明了精简团队的极限战力，River-1-Base以极低的训练成本打破了巨头对超大参数基础模型的垄断。",
-        "pro_author": "开源社区架构师与独立研究员",
-        "con_point_zh": "虽然其基准测试表现亮眼，但超大规模稀疏模型的实际推理落地成本、多卡通信开销以及在长文本下的幻觉率仍有待长周期工程验证，切勿陷入营销数字狂热。",
-        "con_author": "大模型底层架构工程师",
+        "pro_point_zh": "River-1证明了小团队与低预算也能产出顶级代码能力的开源基座模型，打破了巨头的资本垄断壁垒。",
+        "pro_author": "开源支持者与独立研究员",
+        "con_point_zh": "硬件成本计算往往忽略了早期无数次试错的隐形成本与人才溢价，这种极端效率难以被常规商业组织复刻。",
+        "con_author": "大厂算力架构师",
         "action_advice_zh": "建议优先在受限沙箱中针对核心智能体任务开展端到端评测，借力 Ollama 实现零数据留存私有化部署。",
-        "pro_point_en": "The 50x sparsity and 57% MFU efficiency prove the extreme capability of lean teams, breaking the tech giants' monopoly on massive foundational models with unprecedented training efficiency.",
-        "con_point_en": "While benchmark scores are striking, the real-world inference deployment costs, multi-gpu communication overhead, and hallucination rates at long contexts still require rigorous long-term production validation.",
+        "pro_point_en": "River-1 proves that small teams and low budgets can yield top-tier coding models, breaking Big Tech's capital monopoly.",
+        "con_point_en": "Hardware-only cost metrics ignore R&D trial-and-error overhead and talent premiums, making this efficiency hard to replicate.",
         "action_advice_en": "Benchmark in isolated sandboxes for agentic tasks, leveraging Ollama for zero-data-retention private hosting."
       }
     },
     {
-      "topic_id": "topic_china_critical_ai_law",
-      "heat_score": 9.3,
-      "badge_zh": "⚡ 商业与算力风暴",
-      "badge_en": "⚡ Compute & Market Storm",
-      "category_tag_zh": "合规与国家管控",
-      "category_tag_en": "Compliance & State Control",
-      "title_zh": "中国审议人工智能法草案：拟对跨行业“关键AI”实施中央管控",
-      "title_en": "China Considers AI Law Draft: Central Government Control Imposed on 'Critical AI'",
-      "summary_zh": "中国全国人大常委会审议全新人工智能法草案，明确提出对在多个行业发挥基础作用的“关键AI”实施中央政府管控并设置严厉法律罚则，同时要求开发者严格防范自主失控等极端安全风险，标志着AI监管正式进入硬法合规时代。",
-      "summary_en": "The Standing Committee of China's National People's Congress deliberated a draft AI law, proposing central government control and legal penalties for 'critical AI' systems serving foundational roles across industries, while demanding extreme risk mitigation.",
+      "topic_id": "topic_spacexsi_grok_5_beta",
+      "heat_score": 9.8,
+      "badge_zh": "🔥 24h 领跑爆点",
+      "badge_en": "🔥 24h Breakthrough",
+      "category_tag_zh": "大模型智力排名重组",
+      "category_tag_en": "LLM Intelligence Realignment",
+      "title_zh": "SpaceXSI发布Grok 5公测版直逼行业第一梯队",
+      "title_en": "SpaceXSI Launches Grok 5 Beta Nearing Top Industry Tier",
+      "summary_zh": "SpaceX Super Intelligence正式发布旗舰模型Grok 5公测版，在Artificial Analysis智力指数中位列第四。其在特斯拉与SpaceX工程基准及复杂代码编写中表现亮眼，但复杂推理仍落后于OpenAI与Anthropic。",
+      "summary_en": "SpaceX Super Intelligence released Grok 5 beta, ranking fourth on Artificial Analysis. While shining in Tesla/SpaceX engineering benchmarks and coding, complex reasoning still trails OpenAI and Anthropic.",
       "perspective_pro": {
-        "role_zh": "🟢 宏观治理派",
-        "role_en": "🟢 Governance Stance",
-        "speaker_zh": "政策研究专家与国家安全学者",
-        "speaker_en": "Policy Experts & National Security Scholars",
-        "point_zh": "随着前沿模型向多行业深度渗透，基础级AI系统已演变为国家级关键基础设施。明确的法律红线与中央管控能够有效遏制极端安全失控及恶意滥用，保障产业健康有序发展。",
-        "point_en": "As frontier models penetrate core industries, foundational AI systems have become critical national infrastructure. Clear legal red lines and centralized control curb extreme security risks and foster orderly industry growth."
+        "role_zh": "🟢 垂直场景派",
+        "role_en": "🟢 Vertical Application Advocate",
+        "speaker_zh": "工程与智能硬件研发团队",
+        "speaker_en": "Engineering and hardware R&D teams",
+        "point_zh": "Grok 5深度结合了实体工业场景的真实反馈，其在工程编程和专业工具链上的优化远超泛泛的通用聊天大模型。",
+        "point_en": "Grok 5 deeply integrates real-world industrial feedback, optimizing engineering and toolchains far beyond generic chat LLMs."
       },
       "perspective_con": {
-        "role_zh": "🔴 市场自由派",
-        "role_en": "🔴 Market Liberal Stance",
-        "speaker_zh": "商业创新者与初创企业代表",
-        "speaker_en": "Business Innovators & Startup Representatives",
-        "point_zh": "过严的中央管控和合规罚则可能会压制民营初创企业的试错空间，导致技术迭代速度放缓，并在全球地缘政治博弈中削弱中国AI生态的敏捷创新活力。",
-        "point_en": "Overly strict central oversight and regulatory penalties may stifle private startup experimentation, slow down iteration velocity, and dampen the agile innovation vitality of the domestic AI ecosystem."
+        "role_zh": "🔴 理论基准派",
+        "role_en": "🔴 Theoretical Benchmark Critic",
+        "speaker_zh": "独立AI基准测试专家",
+        "speaker_en": "Independent AI benchmark analysts",
+        "point_zh": "虽然工程任务表现抢眼，但在纯粹的学术推理和多模态通用智能指标上，Grok 5仍未真正超越OpenAI和Anthropic的最优解。",
+        "point_en": "Despite strong engineering scores, Grok 5 still fails to surpass top OpenAI and Anthropic models in pure reasoning and general metrics."
       },
       "linked_news": [
         {
-          "id": "de2b6bec06c4d49b",
-          "title_zh": "中国新人工智能法草案称“关键人工智能”，即在多个行业中发挥基础作用的系统，将由政府控制",
-          "title_en": "A draft for China's new AI law says \"critical AI\", or systems that serve a foundational role across multiple industries, will be controlled by the government",
-          "source": "Associated Press",
-          "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
-          "image_url": "https://dims.apnews.com/dims4/default/929a303/2147483647/strip/true/crop/6360x4240+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F4e%2Fc0%2Fbe4284ba4ceae5a264961f76e6f8%2F8340bb0958ea40ccb5f4d0bfb6b2db1d",
+          "id": "76de4664433f5328",
+          "title_zh": "SpaceXSI发布Grok 5基准评测：代码能力大幅跃升",
+          "title_en": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+          "source": "THE DECODER",
+          "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_a1350828f1003d0b.jpg",
           "hot_score": 5,
-          "published_at": "2027-01-01T11:00:59+00:00"
+          "published_at": "2027-01-01T13:23:51+00:00"
         },
         {
-          "id": "c5198c4ac74a7c10",
-          "title_zh": "中国呼吁人工智能开发商“控制极端风险”",
-          "title_en": "China calls on AI developers to ‘control extreme risks’",
-          "source": "Financial Times",
-          "url": "https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946",
-          "image_url": "",
+          "id": "c933b06c1fac5af8",
+          "title_zh": "人工分析表示，Grok 5 的智能指数排名第四，落后于 Claude Opus 5.6、Fable 5.2 和 GPT-6.3 Astra，仅领先于 Gemini 4 Neon（人工分析）",
+          "title_en": "Artificial Analysis says Grok 5 ranks fourth on its Intelligence Index, behind Claude Opus 5.6, Fable 5.2, and GPT-6.3 Astra, and just ahead of Gemini 4 Neon",
+          "source": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/grok-5",
+          "image_url": "https://cdn.sanity.io/images/6vfeftx9/articles/be0de024d4d39ddbae0b07b1afd0ac58fe266c0f-1254x1254.png?w=1200&auto=format",
+          "hot_score": 5,
+          "published_at": "2026-12-31T21:40:01+00:00"
+        },
+        {
+          "id": "ad8401497dd4a14d",
+          "title_zh": "SpaceX 推出 Grok 5 beta，现在就可以尝试一下",
+          "title_en": "SpaceX launches Grok 5 beta, here’s who can try it now",
+          "source": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
+          "image_url": "https://ainewsradar.xyz/images/n95m_8a4988e3ea8d3c7d.jpg",
           "hot_score": 4,
-          "published_at": "2027-01-01T09:18:00+00:00"
+          "published_at": "2026-12-31T21:20:01+00:00"
+        },
+        {
+          "id": "0669fa9d76e9d0c1",
+          "title_zh": "SpaceX推出Grok 5 Beta主打工程编程",
+          "title_en": "SpaceXSI launches Grok 5 beta for coding, engineering, and knowledge work, claiming it beats all public models on some Tesla and SpaceX engineering benchmarks",
+          "source": "SpaceX Super Intelligence",
+          "url": "https://spacexsi.com/news/grok-5",
+          "image_url": "https://spacexsi.com/images/news-covers/cards/grok-5.png",
+          "hot_score": 5,
+          "published_at": "2026-12-31T21:02:43+00:00"
         }
       ],
       "linked_tweets": [],
@@ -245,19 +174,149 @@
         "is_workflow": true
       },
       "linked_counts": {
-        "news": 2,
+        "news": 4,
         "tweets": 0,
         "has_tool": true
       },
-      "id": "topic_china_critical_ai_law",
+      "id": "topic_spacexsi_grok_5_beta",
       "stance_matrix": {
-        "pro_point_zh": "随着前沿模型向多行业深度渗透，基础级AI系统已演变为国家级关键基础设施。明确的法律红线与中央管控能够有效遏制极端安全失控及恶意滥用，保障产业健康有序发展。",
-        "pro_author": "政策研究专家与国家安全学者",
-        "con_point_zh": "过严的中央管控和合规罚则可能会压制民营初创企业的试错空间，导致技术迭代速度放缓，并在全球地缘政治博弈中削弱中国AI生态的敏捷创新活力。",
-        "con_author": "商业创新者与初创企业代表",
+        "pro_point_zh": "Grok 5深度结合了实体工业场景的真实反馈，其在工程编程和专业工具链上的优化远超泛泛的通用聊天大模型。",
+        "pro_author": "工程与智能硬件研发团队",
+        "con_point_zh": "虽然工程任务表现抢眼，但在纯粹的学术推理和多模态通用智能指标上，Grok 5仍未真正超越OpenAI和Anthropic的最优解。",
+        "con_author": "独立AI基准测试专家",
         "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
-        "pro_point_en": "As frontier models penetrate core industries, foundational AI systems have become critical national infrastructure. Clear legal red lines and centralized control curb extreme security risks and foster orderly industry growth.",
-        "con_point_en": "Overly strict central oversight and regulatory penalties may stifle private startup experimentation, slow down iteration velocity, and dampen the agile innovation vitality of the domestic AI ecosystem.",
+        "pro_point_en": "Grok 5 deeply integrates real-world industrial feedback, optimizing engineering and toolchains far beyond generic chat LLMs.",
+        "con_point_en": "Despite strong engineering scores, Grok 5 still fails to surpass top OpenAI and Anthropic models in pure reasoning and general metrics.",
+        "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
+      }
+    },
+    {
+      "topic_id": "topic_anthropic_data_leak_controversy",
+      "heat_score": 9.5,
+      "badge_zh": "⚡ 商业与算力风暴",
+      "badge_en": "⚡ Compute & Market Storm",
+      "category_tag_zh": "隐私泄露与信任危机",
+      "category_tag_en": "Privacy Leak & Trust Crisis",
+      "title_zh": "Anthropic因Sift数据泄露与桌面端隐私争议遭社区声讨",
+      "title_en": "Anthropic Faces Backlash Over Sift Data Leak and Privacy",
+      "summary_zh": "Anthropic近期披露了第二次Claude数据泄露，意外向欺诈检测供应商Sift共享了聊天标题与URL提示词，同时其账号更名受限与桌面端测试引发开发者信任危机，社区掀起寻求Claude替代方案热潮。",
+      "summary_en": "Anthropic disclosed a second Claude data leak sharing URLs and prompts with Sift. Combined with immutable account emails and desktop testing, developers are fleeing toward alternative models.",
+      "perspective_pro": {
+        "role_zh": "🟢 安全防御派",
+        "role_en": "🟢 Security & Compliance Supporter",
+        "speaker_zh": "企业合规与安全工程师",
+        "speaker_en": "Enterprise compliance & security engineers",
+        "point_zh": "严格的反欺诈测试和安全监控是防范恶意攻击的必要手段，数据回传测试中的偶发暴露属于技术推进中的阵痛。",
+        "point_en": "Rigorous anti-fraud tests are essential for security. Occasional exposures during safety tests are growing pains of fast-paced deployment."
+      },
+      "perspective_con": {
+        "role_zh": "🔴 开发者权益派",
+        "role_en": "🔴 Developer Rights Critic",
+        "speaker_zh": "Hacker News开发者与开源拥护者",
+        "speaker_en": "Hacker News developers and open advocates",
+        "point_zh": "频繁的数据泄露与傲慢的账号管理机制严重侵犯了用户隐私，迫使开发者必须建立多源大模型冗余机制以防范单点故障。",
+        "point_en": "Frequent data leaks and arrogant account policies violate privacy, forcing developers to build multi-model redundancy against single points of failure."
+      },
+      "linked_news": [
+        {
+          "id": "74550f4ab7cb2236",
+          "title_zh": "Anthropic个人账号不支持更改邮箱引发用户争议",
+          "title_en": "Tell HN: You can't ever change your Anthropic email",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51145835",
+          "image_url": "",
+          "hot_score": 3,
+          "published_at": "2027-01-01T12:02:37Z"
+        },
+        {
+          "id": "2c1c1827b4578311",
+          "title_zh": "Anthropic 披露了第二次 Claude 数据泄露，涉及欺诈检测供应商 Sift",
+          "title_en": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+          "source": "THE DECODER",
+          "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+          "image_url": "https://ainewsradar.xyz/images/decoder_e646da6795359b62.jpg",
+          "hot_score": 3,
+          "published_at": "2027-01-01T08:01:11+00:00"
+        },
+        {
+          "id": "74f6643501bd6b76",
+          "title_zh": "Anthropic近期决策引发争议与安全性收紧",
+          "title_en": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51140488",
+          "image_url": "",
+          "hot_score": 4,
+          "published_at": "2026-12-31T23:58:38Z"
+        },
+        {
+          "id": "df8a41c158378d53",
+          "title_zh": "开发者社区热议Claude替代方案与大模型的多源冗余策略",
+          "title_en": "Ask HN: Good Alternatives to Claude?",
+          "source": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51139409",
+          "image_url": "",
+          "hot_score": 4,
+          "published_at": "2026-12-31T22:05:00Z"
+        }
+      ],
+      "linked_tweets": [
+        {
+          "id": "74ed50370c1ef0d0",
+          "author": "@omarsar0",
+          "author_handle": "@omarsar0",
+          "author_avatar": "https://pbs.twimg.com/profile_images/939313677647282181/vZjFWtAn_200x200.jpg",
+          "content_zh": "这么奇怪的交流方式。为什么员工要通过公司的公众号进行沟通？ Anthropic作为一家公司应该承认隐私问题、道歉并发表正式声明等。",
+          "content_en": "Such weird communication. Why is an employee being used to communicate through the company’s official account? Anthropic as a company should be the one acknowledging the privacy concerns, apologise, and make an official statement, etc.",
+          "url": "https://x.com/omarsar0/status/2138826109856948495",
+          "platform": "x"
+        },
+        {
+          "id": "ea56a7ce08343aa2",
+          "author": "Anthropic 官方",
+          "author_handle": "@AnthropicAI",
+          "author_avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg",
+          "content_zh": "大家好，我是 Rahul Patil，我是 Anthropic 的工程主管。过去几天，我一直在与团队深入探讨有关用户隐私和我们的反欺诈系统的所有问题。这是一个艰难的过程，我们发现了一些错误。作为工程主管，我对此深有感触，我想亲自为他们道歉。\n\n我个人的使命是让 Claude 成为最可靠的人工智能。我想确保，当您使用我们的产品时，您不仅可以建设未来，而且还可以感到安全并得到支持。我们在这方面没有达到这个标准 - 我们在过去一周披露了两起隐私事件，您可能在直接收到我们的消息之前在其他地方读到过这些事件，而且我们与您的沟通速度太慢。\n\n以下是您在接下来的几天和几周内可以对我们期待的内容：\n\n- 我们将发布一套关于我们如何围绕用户隐私进行运营的原则，您可以要求我们遵守。这些可能一开始很小，但会不断增长。\n- 我们现在正在审核所有供应商关系，并将报告任何调查结果。\n- 我们正在审核我们自己的数据收集实践并删除我们不需要的任何内容，并且我们将向用户公开我们需要什么以及如何收集数据。\n- 我们正在增加这一领域的人员配置和基础设施投资，这样我们就不会再遇到这类问题。\n\n这对（除夕）来说是奇怪的一天，但我想在 2026 年（某个地方）的时候分享一下。 2027 年我们有很多事情要做。感谢今年的所有反馈和合作。展望 2027 年。",
+          "content_en": "Hi, I am Rahul Patil and I lead engineering here at Anthropic. I’ve been going deep with the team on all the questions around user privacy and our anti-fraud systems the past few days. It’s been a tough process, and we’ve found some mistakes. I feel those deeply as the head of engineering, and I want to personally apologize for them.\n\nMy personal mission is for Claude to be the most dependable AI. I want to make sure that when you use our products, you not only get to build the future, but that you also feel safe and supported in that. We didn’t meet that bar on this front - we disclosed two privacy incidents in the past week, you probably read about them somewhere else before you heard from us directly, and we were too slow in our communication with you.\n\nHere's what you can expect from us over the next few days and weeks:\n\n- We’ll publish a set of principles on how we'll operate around user privacy that you can hold us to. These might start small but will grow.\n- We’re auditing all our vendor relationships right now, and will report any findings.\n- We’re auditing our own data collection practices and removing anything we don’t need, and we’ll be transparent with our users about what we need and how we collect it.\n- We’re increasing our staffing and infrastructure investments in this area so we no longer run into this entire class of problems.\n\nIt’s a weird day for this (NYE), but I wanted to share while it’s still 2026 (somewhere). We have a lot to do together in 2027. Thanks for all the feedback and partnership this year. Looking forward to 2027.",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+          "platform": "x"
+        },
+        {
+          "id": "aaf5f22409602b1f",
+          "author": "Anthropic 官方",
+          "author_handle": "@AnthropicAI",
+          "author_avatar": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg",
+          "content_zh": "有关这两起事件的更多详细信息，请参阅以下帮助中心文章：\n\n从 Claude 中删除欺诈预防测试：https://support.Claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-Claude\n\n聊天标题和位置数据错误地与我们的欺诈预防提供商共享：https://support.Claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "content_en": "See the following Help Center articles for more details on the two incidents:\n\nRemoving a fraud prevention test from Claude: https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude\n\nChat titles and location data erroneously shared with our fraud prevention provider: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "url": "https://x.com/AnthropicAI/status/2138823726552809906",
+          "platform": "x"
+        }
+      ],
+      "linked_tool": {
+        "id": "wf_cursorrules_fullstack_2026",
+        "name": "Cursor / Windsurf 工业级全栈规则模板",
+        "title_zh": "Cursor / Windsurf 工业级全栈架构 .cursorrules 规则模板",
+        "title_en": "Production-Grade Fullstack .cursorrules Template for Cursor & Windsurf",
+        "desc_zh": "杜绝 AI 乱写代码，严格约束目录规范、防御性编程原则与自动测试生成的工业级配置文件。",
+        "desc_en": "Production-grade rules preventing hallucinated packages, enforcing defensive coding and automated unit tests.",
+        "url": "https://github.com",
+        "github_url": "https://github.com",
+        "weekly_stars": "+3,200★",
+        "is_workflow": true
+      },
+      "linked_counts": {
+        "news": 4,
+        "tweets": 3,
+        "has_tool": true
+      },
+      "id": "topic_anthropic_data_leak_controversy",
+      "stance_matrix": {
+        "pro_point_zh": "严格的反欺诈测试和安全监控是防范恶意攻击的必要手段，数据回传测试中的偶发暴露属于技术推进中的阵痛。",
+        "pro_author": "企业合规与安全工程师",
+        "con_point_zh": "频繁的数据泄露与傲慢的账号管理机制严重侵犯了用户隐私，迫使开发者必须建立多源大模型冗余机制以防范单点故障。",
+        "con_author": "Hacker News开发者与开源拥护者",
+        "action_advice_zh": "推荐密切跟踪该技术在主流开发工具链与开源社区的集成适配，先期在受限沙箱中开展工程实测。",
+        "pro_point_en": "Rigorous anti-fraud tests are essential for security. Occasional exposures during safety tests are growing pains of fast-paced deployment.",
+        "con_point_en": "Frequent data leaks and arrogant account policies violate privacy, forcing developers to build multi-model redundancy against single points of failure.",
         "action_advice_en": "Track integration across leading developer toolchains and validate boundary reliability within sandboxed environments."
       }
     }
