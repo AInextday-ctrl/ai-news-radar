@@ -1,7 +1,7 @@
 # AI News Radar - Comprehensive Intelligence Document
 
 > Complete text and structured briefings of latest frontier AI intelligence, applied tools, and engineering architectures.
-Generated: 2027-01-01 09:17:38Z
+Generated: 2027-01-01 10:21:31Z
 Canonical: https://ainewsradar.xyz
 
 ---
@@ -17,7 +17,7 @@ Canonical: https://ainewsradar.xyz
 * [Root Cause & Mechanism] Internal telemetry components failed to respect user-configured privacy toggles during repository interactions
 * [Key Technical Spec] Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings.
 * [Key Position & Outlook] OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design.
-- Strategic AI Analysis: {'briefing_zh': 'macOSOpenAI“”GitAPI', 'briefing_en': "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.", 'elements_zh': {'who': ' Clark HoltonDenis VaulinOleksii Mai OpenAI ', 'where': 'macOS ChatGPT Codex ', 'what': ' Git diff OpenAI ', 'why': ''}, 'elements_en': {'who': 'Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI', 'where': 'ChatGPT and Codex desktop applications on macOS', 'what': 'Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug', 'why': 'Internal telemetry components failed to respect user-configured privacy toggles during repository interactions'}, 'insight_zh': 'AIZDR', 'insight_en': 'AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance.', 'key_points_zh': ['OpenAI', 'GitAPI', 'OpenAI'], 'key_points_en': ['Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings', 'Basic chat inputs inside Git repositories triggered plaintext uploads of files containing API keys and credentials', 'OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design']}
+- Strategic AI Analysis: {'briefing_zh': 'macOSOpenAI“”GitAPI', 'briefing_en': "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.", 'elements_zh': {'who': ' Clark HoltonDenis VaulinOleksii Mai OpenAI ', 'where': 'macOS ChatGPT Codex ', 'what': ' Git diff OpenAI ', 'why': ''}, 'elements_en': {'who': 'Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI', 'where': 'ChatGPT and Codex desktop applications on macOS', 'what': 'Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug', 'why': 'Internal telemetry components failed to respect user-configured privacy toggles during repository interactions'}, 'insight_zh': 'AIZDR', 'insight_en': 'AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance.', 'key_points_zh': ['OpenAI', 'GitAPI', 'OpenAI'], 'key_points_en': ['Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings', 'Basic chat inputs inside Git repositories triggered plaintext uploads of files containing API keys and credentials', 'OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design'], 'takeaway_zh': ''}
 - Substantive Intelligence Report:
 > OpenAI's desktop app for ChatGPT and Codex quietly sent local code changes and new project files to an analytics server in plain text, even with model training and telemetry turned off. Two independent tests reveal the extent of the data leak. OpenAI has confirmed the bug and disabled the feature.
 > Developers working in Git repositories could disable model training in their ChatGPT accounts by turning off "Improve the model for everyone."They could also disable analytics locally. Yet even with both settings off, OpenAI's desktop app for ChatGPT and Codex continued sending local file changes in plain text to an OpenAI analytics endpoint, according to an analysis by Clark Holton and a separate bug report on GitHub.
@@ -596,26 +596,26 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/bda9fed45b7da848
 - Official Source: https://bloodbrowser.context.dev?ref=ainewsradar
 - Headline: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, P
-- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,549 stars this week, 6,031 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
-- Features: ['📈 Exponential community momentum: +5,549 stars this week (6,031 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: blood-browser is a fast-growing open-source AI tool for Web Search & Browser Automation (+5,566 stars this week, 6,050 total). A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file.
+- Features: ['📈 Exponential community momentum: +5,566 stars this week (6,050 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
 - Quickstart: `git clone https://github.com/blood-browser.git`
 
-### omega
-- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
-- Official Source: https://futureagi.com?ref=ainewsradar
-- Headline: Next-generation open-source framework for long-running, self-improving autonomou
-- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,688 stars this week, 8,477 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
-- Features: ['📈 Exponential community momentum: +2,688 stars this week (8,477 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
-- Quickstart: `git clone https://github.com/omega.git`
+### skyfall
+- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
+- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
+- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
+- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,934 stars this week, 3,447 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
+- Features: ['📈 Exponential community momentum: +1,934 stars this week (3,447 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
+- Quickstart: `git clone https://github.com/skyfall.git`
 
 ### DeskDive
 - URL: https://ainewsradar.xyz/tools/0965d6bbae64e97a
 - Official Source: https://deskdive.dev/?ref=ainewsradar
 - Headline: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows
-- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,095 stars this week, 7,504 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model..
-- Features: ['📈 Exponential community momentum: +3,095 stars this week (7,504 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: DeskDive is a fast-growing open-source AI tool for AI Coding & Developer Tools (+3,091 stars this week, 7,514 total). Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. Reuse your coding agent subscription or connect live voice and vision models..
+- Features: ['📈 Exponential community momentum: +3,091 stars this week (7,514 total)', '🎯 Specialized engineering for AI Coding & Developer Tools', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable AI Coding & Developer Tools workflows
 - Quickstart: `git clone https://github.com/DeskDive.git`
 
@@ -623,17 +623,26 @@ Canonical: https://ainewsradar.xyz
 - URL: https://ainewsradar.xyz/tools/058a2cdaa7ec9bc4
 - Official Source: https://alma.now?ref=ainewsradar
 - Headline: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a
-- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,580 stars this week, 8,527 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
-- Features: ['📈 Exponential community momentum: +7,580 stars this week (8,527 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Overview: alma is a fast-growing open-source AI tool for Multi-Agent Workflows (+7,545 stars this week, 8,534 total). AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.
+- Features: ['📈 Exponential community momentum: +7,545 stars this week (8,534 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/alma.git`
+
+### omega
+- URL: https://ainewsradar.xyz/tools/6023b4e32cecd07e
+- Official Source: https://futureagi.com?ref=ainewsradar
+- Headline: Next-generation open-source framework for long-running, self-improving autonomou
+- Overview: omega is a fast-growing open-source AI tool for Multi-Agent Workflows (+2,686 stars this week, 8,486 total). Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0).
+- Features: ['📈 Exponential community momentum: +2,686 stars this week (8,486 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
+- Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
+- Quickstart: `git clone https://github.com/omega.git`
 
 ### opentv
 - URL: https://ainewsradar.xyz/tools/79deb376e831f848
 - Official Source: https://open-design.ai/studio/short-drama?ref=ainewsradar
 - Headline: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion c
-- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,185 stars this week, 2,994 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
-- Features: ['📈 Exponential community momentum: +1,185 stars this week (2,994 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
+- Overview: opentv is a fast-growing open-source AI tool for Video Editing & Generation (+1,182 stars this week, 2,994 total). 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code. Codex. DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view &.
+- Features: ['📈 Exponential community momentum: +1,182 stars this week (2,994 total)', '🎯 Specialized engineering for Video Editing & Generation', '⚡ Native support for Docker 1-Click Deploy with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Video Editing & Generation workflows
 - Quickstart: `git clone https://github.com/opentv.git`
 
@@ -654,15 +663,6 @@ Canonical: https://ainewsradar.xyz
 - Features: ['📈 Exponential community momentum: +861 stars this week (2,192 total)', '🎯 Specialized engineering for Multi-Agent Workflows', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
 - Best For: Ideal for developers seeking local deployment and customizable Multi-Agent Workflows workflows
 - Quickstart: `git clone https://github.com/rustyard.git`
-
-### skyfall
-- URL: https://ainewsradar.xyz/tools/82e47dd28f289b71
-- Official Source: https://skyfallmac.github.io/?ref=ainewsradar
-- Headline: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It un
-- Overview: skyfall is a fast-growing open-source AI tool for Web Search & Browser Automation (+1,940 stars this week, 3,446 total). A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending data to the cloud..
-- Features: ['📈 Exponential community momentum: +1,940 stars this week (3,446 total)', '🎯 Specialized engineering for Web Search & Browser Automation', '⚡ Native support for CLI & 1-Click Run with live web site/demo']
-- Best For: Ideal for developers seeking local deployment and customizable Web Search & Browser Automation workflows
-- Quickstart: `git clone https://github.com/skyfall.git`
 
 ### openboard
 - URL: https://ainewsradar.xyz/tools/c9fee8e9b3854eaf

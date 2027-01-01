@@ -1,7 +1,7 @@
 # AI 资讯雷达 - 全量深度情报与技术档案
 
 > 汇聚最新突发快讯要点、落地开发工具深度评测与旗舰技术长文全量文本。
-生成时间: 2027-01-01 09:17:38Z
+生成时间: 2027-01-01 10:21:31Z
 权威网址: https://ainewsradar.xyz/zh
 
 ---
@@ -17,7 +17,7 @@
   * 【起因与机理】应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关
   * 【关键技术规格】研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更。
   * 【各方立场与态度】OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患。
-- 独家研判与技术透视: {'briefing_zh': '安全研究员通过独立测试发现，运行在macOS等系统上的OpenAI桌面应用在用户明确关闭“改进模型”及本地分析选项后，依然会在用户打开Git代码库并进行交互时，自动将包含未提交修改、环境变量及数据库凭证的本地文件以明文形式上传至分析端点。该漏洞暴露出大模型客户端在处理本地开发环境上下文时的安全边界模糊与遥测逻辑缺陷，引发了开发者群体对敏感源码与API密钥外泄的强烈担忧。', 'briefing_en': "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.", 'elements_zh': {'who': '安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构', 'where': 'macOS 平台上的 ChatGPT 与 Codex 桌面应用环境', 'what': '应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞', 'why': '应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关'}, 'elements_en': {'who': 'Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI', 'where': 'ChatGPT and Codex desktop applications on macOS', 'what': 'Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug', 'why': 'Internal telemetry components failed to respect user-configured privacy toggles during repository interactions'}, 'insight_zh': '大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。', 'insight_en': 'AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance.', 'key_points_zh': ['研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更', '应用在Git仓库中仅凭简单输入即可触发包含API密钥与数据库凭证的明文文件上传', 'OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患'], 'key_points_en': ['Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings', 'Basic chat inputs inside Git repositories triggered plaintext uploads of files containing API keys and credentials', 'OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design']}
+- 独家研判与技术透视: {'briefing_zh': '安全研究员通过独立测试发现，运行在macOS等系统上的OpenAI桌面应用在用户明确关闭“改进模型”及本地分析选项后，依然会在用户打开Git代码库并进行交互时，自动将包含未提交修改、环境变量及数据库凭证的本地文件以明文形式上传至分析端点。该漏洞暴露出大模型客户端在处理本地开发环境上下文时的安全边界模糊与遥测逻辑缺陷，引发了开发者群体对敏感源码与API密钥外泄的强烈担忧。', 'briefing_en': "Independent security researchers revealed that OpenAI's desktop applications for ChatGPT and Codex continuously transmitted plaintext local code changes, Git diffs, and sensitive environment credentials to analytics endpoints, even when model training and telemetry were explicitly disabled by users. This vulnerability exposes severe boundary lapses in how LLM clients ingest local developer contexts, sparking intense industry concern over source code and API key leaks.", 'elements_zh': {'who': '安全研究人员 Clark Holton、Denis Vaulin、Oleksii Mai 与 OpenAI 机构', 'where': 'macOS 平台上的 ChatGPT 与 Codex 桌面应用环境', 'what': '应用在关闭隐私选项后仍自动明文上传本地 Git diff 与包含敏感凭证的文件，OpenAI 现已确认并修复该漏洞', 'why': '应用内部遥测组件在处理特定代码库交互时未能正确响应用户的隐私设置开关'}, 'elements_en': {'who': 'Security researchers Clark Holton, Denis Vaulin, Oleksii Mai, and OpenAI', 'where': 'ChatGPT and Codex desktop applications on macOS', 'what': 'Applications transmitted plaintext local Git diffs and credential-containing files despite disabled privacy settings; OpenAI confirmed and patched the bug', 'why': 'Internal telemetry components failed to respect user-configured privacy toggles during repository interactions'}, 'insight_zh': '大模型客户端正在从纯粹的对话界面演变为深度侵入本地工作流的操作系统级助手，这种架构转变极大地放大了数据隐私与凭证泄露的攻击面。此次事件凸显出，当前AI巨头在本地化开发工具的合规设计与遥测隔离上缺乏严密的工程防御，未来企业级采购将对具备本地沙箱隔离和严格零数据保留（ZDR）认证的工具提出更苛刻的合规准入门槛。', 'insight_en': 'AI client applications are evolving into OS-level assistants deeply embedded in local workflows, significantly expanding the attack surface for data privacy and credential leaks. This incident underscores a critical lack of engineering rigor in telemetry isolation for local development tools, which will prompt enterprise buyers to demand stringent sandboxing and Zero Data Retention (ZDR) compliance.', 'key_points_zh': ['研究人员发现OpenAI桌面应用无视用户隐私设置持续上传本地代码变更', '应用在Git仓库中仅凭简单输入即可触发包含API密钥与数据库凭证的明文文件上传', 'OpenAI已确认该安全漏洞并紧急停用相关功能，但暴露出客户端遥测设计的严重合规隐患'], 'key_points_en': ['Researchers discovered OpenAI desktop apps uploaded local code changes despite opt-out settings', 'Basic chat inputs inside Git repositories triggered plaintext uploads of files containing API keys and credentials', 'OpenAI confirmed and disabled the feature, exposing severe compliance vulnerabilities in client telemetry design'], 'takeaway_zh': ''}
 - 深度报道全文精录:
   > OpenAI's desktop app for ChatGPT and Codex quietly sent local code changes and new project files to an analytics server in plain text, even with model training and telemetry turned off. Two independent tests reveal the extent of the data leak. OpenAI has confirmed the bug and disabled the feature.
   > Developers working in Git repositories could disable model training in their ChatGPT accounts by turning off "Improve the model for everyone."They could also disable analytics locally. Yet even with both settings off, OpenAI's desktop app for ChatGPT and Codex continued sending local file changes in plain text to an OpenAI analytics endpoint, according to an analysis by Clark Holton and a separate bug report on GitHub.
@@ -591,26 +591,26 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/bda9fed45b7da848
 - 官方/开源地址: https://bloodbrowser.context.dev?ref=ainewsradar
 - 一句话亮点: 一款用 Blood 从头开始编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 在一
-- 核心概览: blood-browser 是一款专注于 🌐 联网搜索与浏览器 的开源 AI 工具（本周新增 +5,549 Stars，总计 6,031 Stars）。一款用 Blood 从头开始编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 在一个文件中，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,549 Stars (总星标 6,031)', '🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: blood-browser 是一款专注于 🌐 联网搜索与浏览器 的开源 AI 工具（本周新增 +5,566 Stars，总计 6,050 Stars）。一款用 Blood 从头开始编写的无头浏览器：HTML、Markdown、屏幕截图、Playwright、Puppeteer、Selenium 和 MCP 在一个文件中，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +5,566 Stars (总星标 6,050)', '🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🌐 联网搜索与浏览器 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/blood-browser.git`
 
-### omega
-- 落地页链接: https://ainewsradar.xyz/zh/tools/6023b4e32cecd07e
-- 官方/开源地址: https://futureagi.com?ref=ainewsradar
-- 一句话亮点: 用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)
-- 核心概览: omega 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,688 Stars，总计 8,477 Stars）。用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,688 Stars (总星标 8,477)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/omega.git`
+### skyfall
+- 落地页链接: https://ainewsradar.xyz/zh/tools/82e47dd28f289b71
+- 官方/开源地址: https://skyfallmac.github.io/?ref=ainewsradar
+- 一句话亮点: 由 Gemma 和 Apple Core AI 提供支持的本地优先 macOS 计算机使用代理。它可以理解您的屏幕并提出操作建议，而无需将数据发送到云端。
+- 核心概览: skyfall 是一款专注于 🌐 联网搜索与浏览器 的开源 AI 工具（本周新增 +1,934 Stars，总计 3,447 Stars）。由 Gemma 和 Apple Core AI 提供支持的本地优先 macOS 计算机使用代理。它可以理解您的屏幕并提出操作建议，而无需将数据发送到云端。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,934 Stars (总星标 3,447)', '🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🌐 联网搜索与浏览器 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/skyfall.git`
 
 ### DeskDive
 - 落地页链接: https://ainewsradar.xyz/zh/tools/0965d6bbae64e97a
 - 官方/开源地址: https://deskdive.dev/?ref=ainewsradar
-- 一句话亮点: 适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。 <6 毫秒捕获，用于编
-- 核心概览: DeskDive 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +3,095 Stars，总计 7,504 Stars）。适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。 <6 毫秒捕获，用于编码代理的 MCP，即时接管，任何模型。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,095 Stars (总星标 7,504)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 一句话亮点: 适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。重复使用您的编码代理订阅
+- 核心概览: DeskDive 是一款专注于 💻 AI 编程与开发 的开源 AI 工具（本周新增 +3,091 Stars，总计 7,514 Stars）。适用于 Linux、macOS 和 Windows 的 OpenAI Skydive (<= 25 MiB) 的本机 Rust 替代品。重复使用您的编码代理订阅或连接实时语音和视觉模型。，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +3,091 Stars (总星标 7,514)', '🎯 针对 💻 AI 编程与开发 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 💻 AI 编程与开发 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/DeskDive.git`
 
@@ -618,17 +618,26 @@
 - 落地页链接: https://ainewsradar.xyz/zh/tools/058a2cdaa7ec9bc4
 - 官方/开源地址: https://alma.now?ref=ainewsradar
 - 一句话亮点: AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端
-- 核心概览: alma 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,580 Stars，总计 8,527 Stars）。AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,580 Stars (总星标 8,527)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 核心概览: alma 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +7,545 Stars，总计 8,534 Stars）。AI 代理工具和适用于 macOS、Windows、Linux、iPhone 和 Android 上的 herdr 的 GUI 客户端，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +7,545 Stars (总星标 8,534)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/alma.git`
+
+### omega
+- 落地页链接: https://ainewsradar.xyz/zh/tools/6023b4e32cecd07e
+- 官方/开源地址: https://futureagi.com?ref=ainewsradar
+- 一句话亮点: 用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)
+- 核心概览: omega 是一款专注于 🤖 智能体工作流编排 的开源 AI 工具（本周新增 +2,686 Stars，总计 8,486 Stars）。用于长期运行、自我改进的自主 AI 代理和代理团队的下一代开源框架 (Apache-2.0)，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +2,686 Stars (总星标 8,486)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
+- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
+- 快速启动指令: `git clone https://github.com/omega.git`
 
 ### opentv
 - 落地页链接: https://ainewsradar.xyz/zh/tools/79deb376e831f848
 - 官方/开源地址: https://open-design.ai/studio/short-drama?ref=ainewsradar
 - 一句话亮点: 🎬 开源 Higgsfield 和 LibTV 替代方案 — 200 多个病毒式短剧和动作漫画模板，具有一键可重新混合的工作流程。 🤖 专为 20 多个编码代理
-- 核心概览: opentv 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +1,185 Stars，总计 2,994 Stars）。🎬 开源 Higgsfield 和 LibTV 替代方案 — 200 多个病毒式短剧和动作漫画模板，具有一键可重新混合的工作流程。 🤖 专为 20 多个编码代理而构建（，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,185 Stars (总星标 2,994)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，并提供在线官网/文档直达']
+- 核心概览: opentv 是一款专注于 🎬 视频剪辑与生成 的开源 AI 工具（本周新增 +1,182 Stars，总计 2,994 Stars）。🎬 开源 Higgsfield 和 LibTV 替代方案 — 200 多个病毒式短剧和动作漫画模板，具有一键可重新混合的工作流程。 🤖 专为 20 多个编码代理而构建（，支持免费部署与使用。
+- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,182 Stars (总星标 2,994)', '🎯 针对 🎬 视频剪辑与生成 场景深度调优与工程封装', '⚡ 支持 🐳 Docker 一键部署，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🎬 视频剪辑与生成 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/opentv.git`
 
@@ -649,15 +658,6 @@
 - 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +861 Stars (总星标 2,192)', '🎯 针对 🤖 智能体工作流编排 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
 - 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🤖 智能体工作流编排 的工程师与技术团队
 - 快速启动指令: `git clone https://github.com/rustyard.git`
-
-### skyfall
-- 落地页链接: https://ainewsradar.xyz/zh/tools/82e47dd28f289b71
-- 官方/开源地址: https://skyfallmac.github.io/?ref=ainewsradar
-- 一句话亮点: 由 Gemma 和 Apple Core AI 提供支持的本地优先 macOS 计算机使用代理。它可以理解您的屏幕并提出操作建议，而无需将数据发送到云端。
-- 核心概览: skyfall 是一款专注于 🌐 联网搜索与浏览器 的开源 AI 工具（本周新增 +1,940 Stars，总计 3,446 Stars）。由 Gemma 和 Apple Core AI 提供支持的本地优先 macOS 计算机使用代理。它可以理解您的屏幕并提出操作建议，而无需将数据发送到云端。，支持免费部署与使用。
-- 功能矩阵: ['📈 社区热度指数级飙升：本周新增 +1,940 Stars (总星标 3,446)', '🎯 针对 🌐 联网搜索与浏览器 场景深度调优与工程封装', '⚡ 支持 ⚡ 命令行/一键执行，并提供在线官网/文档直达']
-- 适用人群与场景: 适合需要本地部署、二次开发或私有化运行 🌐 联网搜索与浏览器 的工程师与技术团队
-- 快速启动指令: `git clone https://github.com/skyfall.git`
 
 ### openboard
 - 落地页链接: https://ainewsradar.xyz/zh/tools/c9fee8e9b3854eaf
