@@ -34,6 +34,15 @@ jobs:
         with:
           fetch-depth: 5
 
+      - name: Sync Latest origin/main Before Crawling
+        if: github.event_name != 'push'
+        run: |
+          git fetch origin main --depth=5 || true
+          if git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
+            git merge --ff-only origin/main || true
+          fi
+          echo "ℹ️ Running against commit: $(git rev-parse --short HEAD)"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -130,6 +139,7 @@ jobs:
           ls -lh data/master_archive.json data/archive_news.json public/data/latest_news.json || true
           if ! git diff --cached --quiet; then
             git commit -m "🤖 自动同步最新 AI 资讯与静态 SEO 索引 [skip ci]"
+            LOCAL_COMMIT="$(git rev-parse HEAD)"
             PUSH_OK=0
             for attempt in 1 2 3; do
               echo "🔄 [Git Sync] 第 ${attempt}/3 次尝试与 origin/main 同步并推送..."
@@ -139,6 +149,14 @@ jobs:
                 git stash push -u -m "ci-autostash" || true
                 git pull --no-rebase -X ours origin main --no-edit || true
                 git stash pop || true
+              fi
+              UPSTREAM_CHANGED="$(git diff --name-only "$LOCAL_COMMIT" HEAD -- data/ public/ 2>/dev/null || true)"
+              if [ -n "$UPSTREAM_CHANGED" ]; then
+                echo "🛡️ [Post-Rebase Gate] 上游并发提交改动了 data/ 或 public/，执行只读 24 项门禁复核防脏数据回流..."
+                if ! python -c "import json, tests.test_data_quality_gate as q; q.run_quality_gate_assertions(json.load(open('public/data/latest_news.json', encoding='utf-8')))"; then
+                  echo "::error::Post-rebase quality gate failed! Aborting push & deploy to prevent stale/polluted data resurrection."
+                  exit 1
+                fi
               fi
               if git push origin main; then
                 PUSH_OK=1
@@ -275,9 +293,9 @@ jobs:
         run: |
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$TELEGRAM_TRANSLATE_KEY" ]; then
             printf '%s' "$TELEGRAM_TRANSLATE_KEY" | npx --yes wrangler@latest secret put TELEGRAM_TRANSLATE_KEY --config cloud_automation/telegram_bot_worker/wrangler.toml || \
-            echo "⚠️ AI Worker Secret 同步异常（请确认 CLOUDFLARE_API_TOKEN 具备 Workers Scripts:Edit 权限），安全放行"
+            echo "⚠️ AI Worker Secret 同步异常（请确认 Cloudflare CLOUDFLARE_API_TOKEN 具备 Account -> Workers Scripts: Edit 权限），安全放行"
             printf '%s' "$TELEGRAM_TRANSLATE_KEY" | npx --yes wrangler@latest secret put TELEGRAM_TRANSLATE_KEY --config cloud_automation/telegram_bot_worker/wrangler.toml --env finance || \
-            echo "⚠️ Finance Worker Secret 同步异常，安全放行"
+            echo "⚠️ Finance Worker Secret 同步异常（请确认 Cloudflare CLOUDFLARE_API_TOKEN 具备 Account -> Workers Scripts: Edit 权限），安全放行"
           else
             echo "ℹ️ [Telegram Translate] 未配置 TELEGRAM_TRANSLATE_KEY 或 Cloudflare 凭据，跳过 Worker Secret 同步。"
           fi

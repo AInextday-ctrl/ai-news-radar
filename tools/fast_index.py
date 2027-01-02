@@ -596,7 +596,7 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "url_matcher": "is_barrons_url",
         "test_file": "tools/audit_source_crawlers.py",
         "cache_file": "data/barrons_cache.json",
-        "rule_section": "crawlers/AGENTS.md §9",
+        "rule_section": "crawlers/AGENTS.md §1 & scripts/AGENTS.md §4",
         "features": ["道琼斯付费美股/债市研判", "Wayback+电讯三层穿透", "字节级封面校验本地化"],
     },
     "asia.nikkei.com": {
@@ -606,7 +606,7 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "url_matcher": "is_nikkei_url",
         "test_file": "tools/audit_source_crawlers.py",
         "cache_file": "data/nikkei_cache.json",
-        "rule_section": "crawlers/AGENTS.md §9",
+        "rule_section": "crawlers/AGENTS.md §1 & scripts/AGENTS.md §4",
         "features": ["亚盘宏观/BOJ/产业链付费外媒", "__NEXT_DATA__+DOM+电讯三层提取", "字节级封面校验本地化"],
     },
     "economist.com": {
@@ -616,7 +616,7 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "url_matcher": "is_economist_url",
         "test_file": "tools/audit_source_crawlers.py",
         "cache_file": "data/economist_cache.json",
-        "rule_section": "crawlers/AGENTS.md §9",
+        "rule_section": "crawlers/AGENTS.md §1 & scripts/AGENTS.md §4",
         "features": ["全球宏观/央行深度付费周刊", "__NEXT_DATA__+Wayback+电讯穿透", "字节级封面校验本地化"],
     },
     "marketwatch.com": {
@@ -626,7 +626,7 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "url_matcher": "is_marketwatch_url",
         "test_file": "tools/audit_source_crawlers.py",
         "cache_file": "data/marketwatch_cache.json",
-        "rule_section": "crawlers/AGENTS.md §9",
+        "rule_section": "crawlers/AGENTS.md §1 & scripts/AGENTS.md §4",
         "features": ["道琼斯美盘/CPI/非农高频快讯", "去除行情三角噪音+电讯穿透", "字节级封面校验本地化"],
     },
     "theblock.co": {
@@ -636,7 +636,7 @@ SOURCE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "url_matcher": "is_theblock_url",
         "test_file": "tools/audit_source_crawlers.py",
         "cache_file": "data/theblock_cache.json",
-        "rule_section": "crawlers/AGENTS.md §9",
+        "rule_section": "crawlers/AGENTS.md §1 & scripts/AGENTS.md §4",
         "features": ["机构级加密金融/ETF资金流", "JSON-LD全文+去免责声明", "字节级封面校验本地化"],
     },
     "youtube.com": {

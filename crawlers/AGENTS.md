@@ -1,7 +1,8 @@
 # Crawlers Directory Rules (信源爬虫隔离架构与固锁契约)
 
-> 本文件为 `crawlers/` 目录作用域规则，与根目录 `AGENTS.md` 协同生效。
-> 凡修改、排查或新增任何 `crawlers/*_crawler.py` 或 `crawlers/content_filters.py` 时必须严格遵守。
+> 本文件为 `crawlers/` 目录作用域规则（隶属**网站主体**与共享采集层），与根目录 `AGENTS.md` 协同生效。
+> 凡修改、排查或新增任何 `crawlers/*_crawler.py`、`crawlers/editorial_dom.py` 或 `crawlers/content_filters.py` 时必须严格遵守。
+> **交易系统资讯池 / OKX 混合财经管线与 5 路付费财经爬虫业务规则已拆分为独立子代理规则**：[`scripts/AGENTS.md`](../scripts/AGENTS.md)。
 
 ---
 
@@ -34,9 +35,9 @@
 2. **全量 HTML 付费墙检测**：禁截断 `html_text[:4000]`/`[:6000]` 检测拦截词，须扫全文 HTML 与定价壁垒特征。
 3. **统一净化、电讯 `±24h/±1自然日` 对齐与社媒/工具/视频纯化**：
    - `content_filters.py` 正则须预编译并带子串卫语句（`_GLUED_PREFIX_SUBS` + `_*_UNION`），非词标点（`:`/`.`/`！`）后禁加 `\b`；断言 24 覆盖 PR 通稿、`/news/newsletters/`、`Odd Lots`/LBC/`My Alerts`/Pro 计次提示（`You've read X of Y`、`Unlimited reading Access every story`）、`is_reversed_antiscrape_text()` 反序乱码、Reuters/Getty 图注、JS 广告配置；社媒用 `model\s+weights`（禁裸词 `weights`），同步 Worker `CELEB_SAAS_PROMO_RE`（跨空行 `[\s\S]{0,400}` `Try it:`、`is now available on <brand>!`、`take your ai ... creation further`、`right inside your ai workflow!`、`amzn.to/`、`utm_source=x`、`lowest price in/on the market`）。
-   - **日期对齐、同源断言与跨日事件簇**：`ft_crawler.py` 精确 `max_days=1.0`；`bloomberg_crawler.py` / `reuters_crawler.py`（含缓存 `_is_cached_reuters_fresh()`）电讯电头 `±1 自然日`（`ValueError` 安全校验 `29–31` 日）；`finance_news_pipeline.py` 须在 `scrub_poisoned_news_item()` **之前**执行 `verify_title_body_alignment`（防电头剥离漏检），非电头叙事放宽 `28d` 并豁免跨年与 `takes effect`/`due to be`；`news_quality_scorer.py` Stage 2 仅校验 `title + paragraphs[:4]`（防 `rss_summary` 词汇走私）；`event_cluster_id` 移除日期尾缀，启用 `96h` 跨日同义词聚类，`_NON_ACTIONABLE_TITLE_RE` 拦截 `2027+` 年度展望/选股清单。
+   - **日期对齐、电讯防串稿与跨日聚类边界**：`ft_crawler.py` 精确 `max_days=1.0`；`bloomberg_crawler.py` / `reuters_crawler.py`（含缓存 `_is_cached_reuters_fresh()`）电讯电头 `±1 自然日`（安全校验 `29–31` 日）；财经管线的 `verify_title_body_alignment` 前置、Stage 2 评分、`event_cluster_id`、`Xi`/撞词与 `_NON_ACTIONABLE_TITLE_RE` 细则已迁至 [`scripts/AGENTS.md`](../scripts/AGENTS.md) §2–§3。
    - **DOM/字符/社媒/视频/工具 SSOT**：Nikkei 等分解 `nav`/`header`/`footer`/`svg`/`style`；道琼斯剥离禁 `re.I`；清零 `.cls-`、行内署名与 `\U0001D54F`。`viral_video_engine.py` 禁注入假滚动 TikTok。工具发现走 `daily_tools_radar.is_banned_tool_repo()`（放行高星可执行 Skills/Plugins/MCP/GameDev 包，`fetcher.py` 禁 `datetime.now()` 伪造周榜日期，`tool_fusion.py` 以 `compute_tool_freshness_tier()` 冷却降权老库）。
-   - **2026-12-25 审计固锁（解码/侧栏/归属/撞词）**：`discover_finance_candidates()` 须在 `resolve_google_news_url()` **解码后**复跑 `is_financial_economic_article()`（拦 `/convert/`、`/news-release/` 与公卫 PR）；`content_filters.py` 仅剥句尾 `"For an interview story, click here."`，禁整删采访归属句防 `zero_title_body_overlap`；`marketwatch`/`barrons` 分解 `.most-popular`/`.related-stories`/`.element--list`/`[data-testid='related-stories']`/`[data-module='MostPopular']`/`aside`，`clean_article_paragraphs()` 遇 `Most Read from Bloomberg` 截断并剥 `>=3` 行 Title-Case 侧栏链接与视频 JS 提示（仅拦折扣/榜单 `###`）；`_has_stale_month_reference()` 同步拦首段 `(\w+ \d+)` 与裸序数日 `on the \d+(?:st|nd|rd|th)`（`7d`）；`_detect_bond_vs_tax_mismatch()` 与 `headline_oil_not_in_body` 防撞词；`Xi` 用大小写敏感 `\bXi(?:'s)?\b`；`_UNRELATED_REPORTS_RE` 用 `.*$`（`re.I|re.S`）；标题复读行剥离后允许 `paras >= 2` 且字符 `>= 260`；`assign_event_clusters()` 簇首优先非空 `summary_en`；`daily_tools_radar.py` 拦 API 中转（`SPAM_OR_RELAY_DESC_RE`）与 `<28` 字群链接占位库，`viral_video_engine.py` 拦 `CLAUD AI` 垃圾标题；离线单测后须检查 `git status -s` 还原 `data/*_cache.json`/`public/images/*` 脏文件。
+   - **2026-12-25 审计固锁（解码/侧栏/归属/工具）**：`discover_finance_candidates()` 解码后须复跑 `is_financial_economic_article()`（详见 `scripts/AGENTS.md` §4）；`content_filters.py` 仅剥句尾 `"For an interview story, click here."`，禁整删采访归属句防 `zero_title_body_overlap`；`marketwatch`/`barrons` 分解 `.most-popular`/`.related-stories`/`.element--list`/`[data-testid='related-stories']`/`[data-module='MostPopular']`/`aside`，`clean_article_paragraphs()` 遇 `Most Read from Bloomberg` 截断并剥 `>=3` 行 Title-Case 侧栏链接与视频 JS 提示（仅拦折扣/榜单 `###`）；`daily_tools_radar.py` 拦 API 中转（`SPAM_OR_RELAY_DESC_RE`）与 `<28` 字群链接占位库，`viral_video_engine.py` 拦 `CLAUD AI` 垃圾标题；离线单测后须检查 `git status -s` 还原 `data/*_cache.json`/`public/images/*` 脏文件。
    - **2026-12-27 审计固锁（依赖/URL/归属/语义/坏图/EN-ZH 隔离）**：
      - **禁依赖 `bs4`**：本地未装 `bs4`，禁 `try: from bs4 ... except Exception: pass`（曾致 Forbes 全空），统一用 `selectolax.lexbor.LexborHTMLParser` + `<article>`/`<main>` 正则兜底。
      - **URL/归属/相关性/摘要语义**：非 Bloomberg URL 经 `canonicalize_news_url()` 剥 `accessToken`/`reflink`/`st`/`syn-*`/`utm_*`（保留 Bloomberg token 与 HN `item?id=`）；HN/Techmeme/Google News 外链必经 `resolve_canonical_source_from_url()` 归位并清除 HN 提交者冒充 `author`；`processor.py` 与 `language_sentinel.py` 强制 `has_semantic_summary_match()` 拦截批处理错位摘要；`is_news_ai_relevant()` 仅作用于新采/近 14d 流（严禁误删历史归档），覆盖 `a.i.`/`chip bills?`/`jensen huang`/`server farm`/`rabbit r1`/`smart glasses`，拦 `news_sitemap.xml`/NSFW/闲聊 `Ask HN:`（HN 自发帖提至 `80` 赞/`25` 评）。
@@ -117,26 +118,11 @@
 
 ---
 
-## 9. 复用爬虫的混合同步、无图降级与跨层去重守则 (Hybrid Finance / OKX Pipeline)
+## 9. 图片字节门禁与复用爬虫契约 (Shared Image Gate & Finance Pointer)
 
-当非视觉/量化下游（如 `scripts/finance_news_pipeline.py` 与 `scripts/finance_local_feed.py`）复用 `bloomberg`、`wsj`、`ft`、`reuters`、`cnbc`、`coindesk` 等隔离爬虫时：
-1. **A+B 双层混合与本地隔离**：Layer A 优先通过 `If-None-Match (ETag)` 拉取云端信号流（`HTTP 304` 零流量复用）；仅当云端不可达或超期时自动切入 Layer B `--local-lite`，且本地输出严格限定于 `data/finance/local_*`，严禁写入 `public/` 或 `public/images/`。
-2. **零图片下载抑制 (`--local-lite`)**：本地交易降级模式必须透传 `localize_cover=False` 并启用 `_suppress_crawler_image_downloads()` 临时屏蔽锁死爬虫的图片本地化函数（`finally` 保证还原），杜绝无用磁盘图片 I/O。
-3. **四重去重与预解码跳过**：
-   - RSS 抓取启用 `ETag`/`If-Modified-Since` 304 跳过；
-   - **解码前标题预去重**：在调用慢速 `resolve_google_news_url()` 之前先执行 `is_duplicate_story()`（URL/ID/标题指纹/Jaccard ≥ 0.72），命中即跳过 Google News 跳转请求；
-   - 缓存命中且有 ≥ 3 段正文时严禁重爬原站网页（缺译文仅补调 AI 研判）；
-   - 跨层合并经 `merge_deduplicated_signals()` 优先保留含中文研判的富条目。
-4. **云端图文保留与 `--local-lite` 严格边界**：仅本地量化 `--local-lite` 启用零图降负；云端发布链路（`run_finance_pipeline()`）与 `scripts/telegram_sync.py` **必须**保留真实 `cover_image` 与 `inline_images`，严禁将本地无图优化误传播至线上 Web 与 Telegram。
-5. **URL 黑名单 + 字节级防伪 + 零外链回退**：
+1. **URL 黑名单 + 字节级封面防伪 + 零外链回退**：
    - `content_filters.py`（`is_ad_or_promo_image`）、`bloomberg_crawler.py` 与 `reuters_crawler.py` 须拦截 `e-paper@2x.png`、`/static-content/`、`cts.businesswire.com/ct/` 等页眉/追踪链接；全库批处理调用 `is_ad_or_promo_image` 时须显式放行合法 `/assets/tool-previews/...` 工具预览图。
-   - `crawlers/editorial_dom.py`（`is_valid_editorial_image_bytes`）强校验 `>= 440×240`，按宽高比、白底占比与边缘白度拦截极窄页眉、细长横幅、方形白边 Logo（`0.85<=r<=1.18 && white>=0.65 && border_white>=0.90`）及纯白底单色媒体横幅（`white>=0.88 && border_white>=0.95 && sat<0.008`）；调用 `is_ad_or_promo_image(img_url, ...)` 前须确认 `img_url` 含 `http(s)://` 或 `/images/` 前缀（禁传裸文件名导致全量误杀）；下载或校验失败严禁回退未校验外链。
-6. **新增 5 路独立付费财经爬虫（全库扩展至 44 个隔离爬虫）**：
-   - `crawlers/barrons_crawler.py` (`is_barrons_url`, `crawl_barrons`)：Barron's（道琼斯付费），DOM + Wayback + 电讯三层穿透，剥离道琼斯行情三角噪音。
-   - `crawlers/nikkei_crawler.py` (`is_nikkei_url`, `crawl_nikkei`)：Nikkei Asia（亚盘宏观付费），`__NEXT_DATA__` + DOM + 电讯三层提取。
-   - `crawlers/economist_crawler.py` (`is_economist_url`, `crawl_economist`)：The Economist（全球宏观付费），`__NEXT_DATA__` + Wayback + 电讯穿透。
-   - `crawlers/marketwatch_crawler.py` (`is_marketwatch_url`, `crawl_marketwatch`)：MarketWatch（道琼斯高频数据），剥离行情噪音 + 三层穿透。
-   - `crawlers/theblock_crawler.py` (`is_theblock_url`, `crawl_theblock`)：The Block（机构级加密金融/ETF），JSON-LD/DOM 全文 + 剔除免责声明。
-   - 以上 5 个模块均支持 `localize_cover=False`（`--local-lite` 零图兼容）与 `strict_local=True` 字节级本地封面门禁，并同步复用 `politico_crawler`、`semafor_crawler`、`axios_crawler` 接入财经管线。
+   - `crawlers/editorial_dom.py`（`is_valid_editorial_image_bytes`）强校验 `>= 440×240`，按宽高比、白底占比与边缘白度拦截极窄页眉、细长横幅、方形白边 Logo（`0.85<=r<=1.18 && white>=0.65 && border_white>=0.90`）及纯白底单色媒体横幅（`white>=0.88 && border_white>=0.95 && sat<0.008`）；调用 `is_ad_or_promo_image(img_url, ...)` 前须确认 `img_url` 含 `http(s)://` 或 `/images/` 前缀；下载或校验失败严禁回退未校验外链。
+2. **复用爬虫与 5 路付费财经爬虫子代理规则**：交易系统资讯池 / OKX `--local-lite` 混合降级、零图抑制、四重去重及 `barrons` / `nikkei` / `economist` / `marketwatch` / `theblock` 契约已独立拆分为 [`scripts/AGENTS.md`](../scripts/AGENTS.md)（全库仍保持 **44 个**隔离爬虫）。
 
 

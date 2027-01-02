@@ -53,6 +53,49 @@ jobs:
         run: |
           python scripts/finance_news_pipeline.py --fast-cloud --max-per-source 4 --total-limit 32
 
+      - name: Validate Fast Finance Feed & Cleanliness (Zero-Network Gate)
+        if: steps.crawl.outputs.new_count != '0' && steps.crawl.outputs.new_count != ''
+        env:
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          python - <<'PY'
+          import json, re, sys
+          CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+          BAD_RE = re.compile(
+              r"b2i\s+digital,\s*inc\.\s+announces|4th\s+annual\s+dealflow\s+discovery\s+conference"
+              r"|curated\s+by\s+washington\s+post\s+editors\.\s*sign\s+up\s+for\s+free"
+              r"|a\s+version\s+of\s+this\s+article\s+first\s+appeared\s+in\s+the\s+cnbc\s+.{2,40}\s+newsletter"
+              r"|\(ATTN:\s*(?:ADDS|UPDATES|CHANGES|CORRECTS|RECASTS)\b"
+              r"|^[A-Z]{3,},\s+[A-Z][a-z]+\.?\s+\d{1,2}\s*\((?:Yonhap|Kyodo|Xinhua)\)\s*--"
+              r"|\bPhotograph\s*:\s*[A-Za-z\s.\-']+\s*/\s*(?:ISNA|AFP|Getty|Reuters|AP|Bloomberg)\b",
+              re.I | re.M,
+          )
+          errs = []
+          sf = json.load(open("data/finance/finance_signals_feed.json", encoding="utf-8"))
+          if str(sf.get("schema_version") or "") != "1.1":
+              errs.append(f"signals schema_version={sf.get('schema_version')!r}")
+          if sf.get("tradable_only") is not True:
+              errs.append(f"signals tradable_only={sf.get('tradable_only')!r}")
+          for p in ("data/finance/latest_finance_news.json", "public/fin-desk-9k4x7m/data/latest_finance_news.json"):
+              d = json.load(open(p, encoding="utf-8"))
+              items = d.get("items") or []
+              if d.get("total_count") != len(items):
+                  errs.append(f"{p}: total_count={d.get('total_count')} != {len(items)}")
+              for it in items:
+                  fid = it.get("id", "?")
+                  for ek in ("title_en", "summary_en", "content_snippet", "lead_paragraph"):
+                      if CJK_RE.search(str(it.get(ek) or "")):
+                          errs.append(f"{p}:{fid}[cjk_in_{ek}]")
+                  body = "\n".join([str(it.get(k) or "") for k in ("title_en", "summary_en", "content_snippet", "lead_paragraph")] + [str(x) for x in (it.get("paragraphs") or [])])
+                  m = BAD_RE.search(body)
+                  if m:
+                      errs.append(f"{p}:{fid}[{m.group(0)[:40]}]")
+          if errs:
+              print("❌ Fast finance gate failed:", errs[:10])
+              sys.exit(1)
+          print(f"✅ Fast finance gate passed (signals={len(sf.get('signals') or [])})")
+          PY
+
       - name: Commit Fresh Finance Signals (Skip 29MB Archive/Ledger Churn)
         id: commit
         if: steps.crawl.outputs.new_count != '0' && steps.crawl.outputs.new_count != ''
@@ -65,12 +108,21 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "⚡ finance fast wire: sync ${{ steps.crawl.outputs.new_count }} signals [skip ci]"
+            LOCAL_COMMIT="$(git rev-parse HEAD)"
             PUSH_OK=0
             for attempt in 1 2 3; do
               git pull --rebase --autostash -X theirs origin main || {
                 git rebase --abort || true
                 git pull --no-rebase -X ours origin main --no-edit || true
               }
+              if [ -n "$(git diff --name-only "$LOCAL_COMMIT" HEAD -- data/finance/ public/fin-desk-9k4x7m/data/ 2>/dev/null || true)" ]; then
+                echo "🛡️ [Post-Rebase Gate] 上游并发提交改动了财经数据，执行门禁复核..."
+                if ! python -c "import json, tests.test_data_quality_gate as q; q.run_quality_gate_assertions(json.load(open('public/data/latest_news.json', encoding='utf-8')))"; then
+                  echo "::error::Post-rebase finance gate failed! Aborting push & deploy."
+                  echo "pushed=false" >> "$GITHUB_OUTPUT"
+                  exit 1
+                fi
+              fi
               if git push origin main; then
                 PUSH_OK=1
                 echo "pushed=true" >> "$GITHUB_OUTPUT"

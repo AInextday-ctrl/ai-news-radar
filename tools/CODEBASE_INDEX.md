@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2027-01-02 07:37:56 UTC` | **代码文件**: `179` 个 | **索引符号**: `2533` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2027-01-02 07:53:22 UTC` | **代码文件**: `179` 个 | **索引符号**: `2533` 个 | **注册信源**: `47` 个 | **作用域规则**: `5` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -9,15 +9,16 @@
 
 | 规则文件 | 作用域 | 体积 / 上限 (24,000 B) | 预算占比 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
-| [`AGENTS.md`](../AGENTS.md) | `.` | `19,675 B` | `82.0%` | `OK` |
+| [`AGENTS.md`](../AGENTS.md) | `.` | `19,928 B` | `83.0%` | `OK` |
 | [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `17,985 B` | `74.9%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `22,866 B` | `95.3%` | `WARN` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,902 B` | `82.9%` | `OK` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `9,353 B` | `39.0%` | `OK` |
+| [`scripts/AGENTS.md`](../scripts/AGENTS.md) | `scripts` | `8,679 B` | `36.2%` | `OK` |
 
 | 工作区技能 (Skill) | 路径 | 体积 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | **`affiliate-ui-and-theming`** | [`.agents/skills/affiliate-ui-and-theming/SKILL.md`](../.agents/skills/affiliate-ui-and-theming/SKILL.md) | `4,840 B` | Guides Amazon Associates showcase visual engineering, optical mix-blend product staging, strict contextual rel... |
-| **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `6,062 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
+| **`codebase-fast-index`** | [`.agents/skills/codebase-fast-index/SKILL.md`](../.agents/skills/codebase-fast-index/SKILL.md) | `6,135 B` | Fast codebase, scoped-rules, and data store indexing for AI News Radar. Use when locating functions, classes, ... |
 | **`firebase-deploy-and-cache`** | [`.agents/skills/firebase-deploy-and-cache/SKILL.md`](../.agents/skills/firebase-deploy-and-cache/SKILL.md) | `17,755 B` | Diagnoses GitHub Actions deployment failures, Cloudflare Pages (_headers) vs Firebase Hosting (firebase.json) ... |
 | **`telegram-bot-ops`** | [`.agents/skills/telegram-bot-ops/SKILL.md`](../.agents/skills/telegram-bot-ops/SKILL.md) | `11,136 B` | Operates, tests, and deploys the AI News Radar Cloudflare Worker Telegram bot (@AINewsRadarxyBot), inspects Cl... |
 
@@ -163,7 +164,7 @@
 
 - [`cloud_automation/cloudflare_worker.js`](../cloud_automation/cloudflare_worker.js) (2.5 KB): `triggerGitHubSync`
 - [`cloud_automation/cloudflare_anti_scraper_edge.js`](../cloud_automation/cloudflare_anti_scraper_edge.js) (4.2 KB): `No exported symbols`
-- [`.github/workflows/update_and_deploy.yml`](../.github/workflows/update_and_deploy.yml) (16.0 KB): `No exported symbols`
+- [`.github/workflows/update_and_deploy.yml`](../.github/workflows/update_and_deploy.yml) (17.2 KB): `No exported symbols`
 - [`.github/workflows/affiliate_pool_maintenance.yml`](../.github/workflows/affiliate_pool_maintenance.yml) (3.9 KB): `No exported symbols`
 - [`firebase.json`](../firebase.json) (15.7 KB): `No exported symbols`
 - [`public/_headers`](../public/_headers) (4.5 KB): `No exported symbols`
@@ -174,7 +175,7 @@
 
 - [`tools/build_affiliate_catalog.py`](../tools/build_affiliate_catalog.py) (8.0 KB): `validate_catalog, sync_into_monetization_js`
 - [`tools/check_seo_descriptions.py`](../tools/check_seo_descriptions.py) (2.6 KB): `check`
-- [`tools/fast_index.py`](../tools/fast_index.py) (77.7 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
+- [`tools/fast_index.py`](../tools/fast_index.py) (77.8 KB): `discover_unregistered_crawlers, discover_rules_and_skills, discover_data_stores, extract_python_symbols, extract_js_symbols...`
 - [`tools/fetch_affiliate_images.py`](../tools/fetch_affiliate_images.py) (21.1 KB): `detect_proxies, compute_dhash, hamming_distance, validate_studio_image, fetch_one_product_image...`
 - [`tools/generate_thumbnails.py`](../tools/generate_thumbnails.py) (8.1 KB): `optimize_oversized_images, prune_redundant_thumbnails, ensure_thumbnails`
 - [`tools/maintain_affiliate_pool.py`](../tools/maintain_affiliate_pool.py) (33.0 KB): `load_json, save_json, load_latest_news, audit_pool, clean_pool...`
@@ -336,11 +337,11 @@
 | **`businessinsider.com`** (Business Insider) | [`crawlers/businessinsider_crawler.py`](../crawlers/businessinsider_crawler.py) | `crawl_businessinsider` | `tests/test_crawler_purity_and_new_sources.py` | `crawlers/AGENTS.md §1` |
 | **`politico.com`** (Politico) | [`crawlers/politico_crawler.py`](../crawlers/politico_crawler.py) | `crawl_politico` | `tests/test_crawler_purity_and_new_sources.py` | `crawlers/AGENTS.md §1` |
 | **`theregister.com`** (The Register) | [`crawlers/theregister_crawler.py`](../crawlers/theregister_crawler.py) | `crawl_theregister` | `tests/test_crawler_purity_and_new_sources.py` | `crawlers/AGENTS.md §1` |
-| **`barrons.com`** (Barron's) | [`crawlers/barrons_crawler.py`](../crawlers/barrons_crawler.py) | `crawl_barrons` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
-| **`asia.nikkei.com`** (Nikkei Asia) | [`crawlers/nikkei_crawler.py`](../crawlers/nikkei_crawler.py) | `crawl_nikkei` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
-| **`economist.com`** (The Economist) | [`crawlers/economist_crawler.py`](../crawlers/economist_crawler.py) | `crawl_economist` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
-| **`marketwatch.com`** (MarketWatch) | [`crawlers/marketwatch_crawler.py`](../crawlers/marketwatch_crawler.py) | `crawl_marketwatch` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
-| **`theblock.co`** (The Block) | [`crawlers/theblock_crawler.py`](../crawlers/theblock_crawler.py) | `crawl_theblock` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §9` |
+| **`barrons.com`** (Barron's) | [`crawlers/barrons_crawler.py`](../crawlers/barrons_crawler.py) | `crawl_barrons` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §1 & scripts/AGENTS.md §4` |
+| **`asia.nikkei.com`** (Nikkei Asia) | [`crawlers/nikkei_crawler.py`](../crawlers/nikkei_crawler.py) | `crawl_nikkei` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §1 & scripts/AGENTS.md §4` |
+| **`economist.com`** (The Economist) | [`crawlers/economist_crawler.py`](../crawlers/economist_crawler.py) | `crawl_economist` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §1 & scripts/AGENTS.md §4` |
+| **`marketwatch.com`** (MarketWatch) | [`crawlers/marketwatch_crawler.py`](../crawlers/marketwatch_crawler.py) | `crawl_marketwatch` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §1 & scripts/AGENTS.md §4` |
+| **`theblock.co`** (The Block) | [`crawlers/theblock_crawler.py`](../crawlers/theblock_crawler.py) | `crawl_theblock` | `tools/audit_source_crawlers.py` | `crawlers/AGENTS.md §1 & scripts/AGENTS.md §4` |
 | **`youtube.com`** (YouTube) | [`viral_video_engine.py`](../viral_video_engine.py) | `fetch_trending_ai_videos` | `tests/test_video_pipeline.py` | `AGENTS.md §3.5 & docs/CODE_INDEX.md (断言 4, 18)` |
 | **`x.com`** (X (Twitter)) | [`apify_crawler.py`](../apify_crawler.py) | `fetch_incremental_tweets` | `tools/audit_source_crawlers.py` | `AGENTS.md §1.8-1.9, crawlers/AGENTS.md §1.5 & docs/CODE_INDEX.md (断言 5, 10, 11, 12)` |
 | **`arxiv.org`** (arXiv) | [`fetcher.py`](../fetcher.py) | `fetch_arxiv_papers` | `tests/test_data_quality_gate.py` | `AGENTS.md §3.5` |

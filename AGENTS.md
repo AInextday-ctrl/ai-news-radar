@@ -1,7 +1,7 @@
 # AI News Radar - 核心架构与质量工程守则 (Root Project Rules)
 
-> 本文件为 Antigravity Agent 在本仓库的**全局最高质量准则**（严格控制在 24 KB 规则上限内，确保零截断完整加载）。
-> 专有信源爬虫契约与前端细则已按 Antigravity 层级作用域拆分为目录规则：`crawlers/AGENTS.md` 与 `public/AGENTS.md`（见 §10 路由表）。
+> 本文件为 Antigravity Agent 在本仓库的**网站主体与全局质量准则**（严格控制在 24 KB 规则上限内，确保零截断完整加载）。
+> 按三大业务域拆分为子代理作用域规则：**网站前端与采集**（`public/AGENTS.md`、`crawlers/AGENTS.md`）、**电报推送**（`cloud_automation/telegram_bot_worker/AGENTS.md`）、**交易系统资讯池推送**（`scripts/AGENTS.md`），详见 §10 路由表。
 
 ---
 
@@ -10,7 +10,7 @@
 1. **零异源通讯社污染**：严禁将第三方通讯社（如 Reuters）电讯稿摘要拼接到另一主流媒体（如 Bloomberg）正文中；跨信源兜底（`fetch_cross_grounding_facts`）必须正则切除 `By ... (Reuters) -`、`BEIJING (Reuters) -` 等署名前缀。
 2. **零悬空截断与原厂实录忠实**：正文段落末尾严禁出现 `such as ...`、`including ...`、`and other ...` 或悬空省略号 `...`；段落须标点完整；主流特稿必须忠实保留第一现场原文字句，严禁用粗糙合成段落替代。
 3. **真实原厂配图与零无关库存假图**：权威报道严禁误配具象库存假图（如 Unsplash `photo-1620712943543`）；`fetcher.get_smart_cover_url()` 始终返回 `None`，缺省仅回退 `/images/og-default.jpg` 或纯排版卡。付费墙信源须经二级穿透提取高清原图本地托管至 `/images/...`。
-4. **零图片注释、推广杂质与译名/数量级自愈**：严禁将配图注释（Caption）、摄影机构署名（`Photo by ...`、`新华社发`、`视觉中国供图`）及邮件订阅尾巴（`Get the most important tech news...` 等）混入正文，须经 `clean_article_paragraphs` 净化；正文内联图片来源（`图片来源：`、`Image source:`、`[Image Credit: ...]` 等）严禁留在正文中：须经 `extract_and_strip_image_credits` **在 Telegram 端彻底去掉，在网站端迁至 `image_caption`/`<figcaption>` 展示**；中文化须经 `language_sentinel.fix_zh_brand_and_scale_errors()`（纠偏 `Anthropic`→`人类`、`Claude`→`克劳德`、`Gemini`→`双子座`、`$N billion`→`N*10亿美元`），`finance_news_pipeline.sanitize_zh_translation()` 标题分支亦须传入 `en_ref_it`（覆盖 `£/€` 缺 `亿`）。
+4. **零图片注释、推广杂质与译名/数量级自愈**：严禁将配图注释（Caption）、摄影机构署名（`Photo by ...`、`新华社发`、`视觉中国供图`）及邮件订阅尾巴（`Get the most important tech news...` 等）混入正文，须经 `clean_article_paragraphs` 净化；正文内联图片来源（`图片来源：`、`Image source:`、`[Image Credit: ...]` 等）严禁留在正文中：须经 `extract_and_strip_image_credits` **在 Telegram 端彻底去掉，在网站端迁至 `image_caption`/`<figcaption>` 展示**；中文化须经 `language_sentinel.fix_zh_brand_and_scale_errors()`（纠偏 `Anthropic`→`人类`、`Claude`→`克劳德`、`Gemini`→`双子座`、`$N billion`→`N*10亿美元`），财经译名/英文字段纯度细则见 `scripts/AGENTS.md` §3。
 5. **URL/Slug 规范化与检索安全**：提取 URL slug 必须先 `re.sub(r'^-+|-+$', '', slug)` 剔除首尾连字符与特殊符号；严禁将带前导 `-` 的原始 slug 拼入搜索引擎查询（防触发负向排除符自锁）。
 6. **零付费墙试读、汇总快报与缓存防投毒**：严禁入库试读/计次提示（`You've read X of Y`）、反序反爬乱码、汇总早报、付费软文、原生广告及 `/news/newsletters/`（细则见 `crawlers/AGENTS.md` §1.5，SSOT `crawlers/content_filters.py` + 断言 24）；严禁缺失容器时裸抽全页 `<p>`；缓存必经 `is_cached_article_valid` 复检，污染项经 `scrub_poisoned_news_item` 原子清洗（`.cls-` 与 `\U0001D54F` 清零）。
 7. **电讯整词校验与禁徽标/头像**：二级穿透必经 `is_article_relevant_to_title`（≥50% 整词双校验，`ft` ≥55%）；禁收头像、`380px` 模糊图、白边 Logo 与单色横幅（`>=440×240`），无图回退 `/images/og-default.jpg`。
@@ -107,9 +107,10 @@
 
 | 作用范围 | 文件路径 | 用途与触发场景 |
 | :--- | :--- | :--- |
-| **信源爬虫作用域规则** | `crawlers/AGENTS.md` | 44 个隔离爬虫契约（`editorial_dom.py` 图片字节门禁、各权威信源固锁与云端图文/本地零图边界） |
-| **前端与静态页作用域规则** | `public/AGENTS.md` | SPA/移动端双轨同构、弹窗三池穿透、不公开独立栏目规范、CDN 直连与变现/主题防回退 |
-| **Telegram Bot 作用域规则** | `cloud_automation/telegram_bot_worker/AGENTS.md` | 双轨视觉隔离、统一横幅与可见字长、翻译密钥池、路由单测、媒体分散与 `wrangler deploy` |
+| **网站 · 信源爬虫作用域规则** | `crawlers/AGENTS.md` | 44 个隔离爬虫契约（`editorial_dom.py` 图片字节门禁与各权威信源固锁） |
+| **网站 · 前端与静态页规则** | `public/AGENTS.md` | SPA/移动端双轨同构、弹窗三池穿透、不公开独立栏目规范、CDN 直连与变现/主题防回退 |
+| **电报推送作用域规则** | `cloud_automation/telegram_bot_worker/AGENTS.md` | 双轨视觉隔离、统一横幅与可见字长、翻译密钥池、路由单测、媒体分散与 `wrangler deploy` |
+| **交易系统资讯池推送规则** | `scripts/AGENTS.md` | Schema `1.1`、`FINANCE_API_KEY` 隔离、A+B `--local-lite` 零图降级、同源对齐、`<=24h` 信号窗与 `finance_fast_wire.yml` |
 | **极速索引技能** | `.agents/skills/codebase-fast-index/SKILL.md` | `tools/fast_index.py` CLI 检索指南（符号/信源/模糊/数据/规则/层级查询） |
 | **联盟展示与主题技能** | `.agents/skills/affiliate-ui-and-theming/SKILL.md` | `monetization.js`、`page_theme.js`、光学混合商品卡与 Light/Dark/Auto 同步规范 |
 | **部署与缓存排障技能** | `.agents/skills/firebase-deploy-and-cache/SKILL.md` | Cloudflare Pages / Firebase 配额清理、CDN 缓存分层与旧数据回退排查 |

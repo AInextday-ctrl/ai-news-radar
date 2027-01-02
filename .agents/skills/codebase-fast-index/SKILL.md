@@ -75,6 +75,6 @@ python tools/fast_index.py build
 - **零网络批洗守则**：批量清洗 `data/*.json` 时禁用 `free_translate_zh` 遍历 9k 归档；兼容 `data/archive_news.json`（`dict["items"]`）与 `public/data/archive_news.json`（`list`）；解包 `fix_zh_brand_and_scale_errors()[0]`；重建 `public/data/latest_news.json` 时保留 `HEAD` 的 `grouped.viral_posts` 并剔除重复 `ai_analysis`/`article_content*`（严守 `<= 850 KB`）。
 
 ## 相关架构索引与作用域规则
-- 全局守则：`AGENTS.md`（目录级补充：`crawlers/AGENTS.md`、`public/AGENTS.md`、`cloud_automation/telegram_bot_worker/AGENTS.md`）
+- 全局守则：`AGENTS.md`（子代理域规则：网站 `crawlers/AGENTS.md`、`public/AGENTS.md`；电报推送 `cloud_automation/telegram_bot_worker/AGENTS.md`；交易系统资讯池推送 `scripts/AGENTS.md`）
 - 自动化符号与信源清单：`tools/CODEBASE_INDEX.md`
 - 系统数据流、实体契约与跨文件 SSR/CSR 符号矩阵：`docs/CODE_INDEX.md`

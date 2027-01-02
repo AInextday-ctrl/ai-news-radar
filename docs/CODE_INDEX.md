@@ -2,7 +2,7 @@
 
 > **版本**：v7.5  
 > **适用范围**：AI News Radar 全栈系统（采集、44 隔离爬虫 + 3 平台、Gemini 5-Key 容灾研判、SSR/CSR 双轨渲染、Cloudflare Pages 主站 + 独立双轨 Telegram Bot Worker/隔离 Mini App 阅读大厅 + 独立财经内参/OKX 信号接口 + 24 项 CI 硬门禁）  
-> **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与目录守则见 [`AGENTS.md`](../AGENTS.md)、[`crawlers/AGENTS.md`](../crawlers/AGENTS.md)、[`public/AGENTS.md`](../public/AGENTS.md)、[`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md)
+> **关联索引**：自动化符号与全量信源注册表见 [`tools/CODEBASE_INDEX.md`](../tools/CODEBASE_INDEX.md)；全局与三大业务域子代理守则见网站主体 [`AGENTS.md`](../AGENTS.md) / [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) / [`public/AGENTS.md`](../public/AGENTS.md)、电报推送 [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md)、交易系统资讯池推送 [`scripts/AGENTS.md`](../scripts/AGENTS.md)
 
 ---
 
@@ -133,7 +133,7 @@ flowchart TD
 ## 五、 代码修改与防回退操作规范 (Engineering Change Protocol)
 
 1. **极速检索定位**：优先运行 `python tools/fast_index.py symbol/source/search/data/rules`，禁止对 `data/*.json` 执行慢扫描。
-2. **目录作用域合规**：改动 `crawlers/` 时核对 `crawlers/AGENTS.md`，改动 `public/` 时核对 `public/AGENTS.md`。
+2. **目录作用域合规**：改动 `crawlers/` 时核对 `crawlers/AGENTS.md`，改动 `public/` 时核对 `public/AGENTS.md`，改动电报 Worker 时核对 `cloud_automation/telegram_bot_worker/AGENTS.md`，改动财经/交易信号管线时核对 `scripts/AGENTS.md`。
 3. **三级防回退验证**：干净子进程导包 -> 下游发布器实跑 -> `verify_code_integrity.py`（含跨平台内容指纹索引校验 + 规则 24 KB 预算校验）+ `test_data_quality_gate.py`（24 项断言）。
 4. **安全推送与线上实测**：使用 `python tools/safe_sync.py "<commit msg>"` 同步推送（内置防旧数据回退护盾与 `-h`/`--help` 保护），并在主生产域名 `https://ainewsradar.xyz`（Cloudflare Pages）现场抓包验证 HTTP `200` 与最新 `updated_at`。
 5. **修复后自动同步规则与代码索引**：每次完成优化或修复后，自动依次执行 `python tools/fast_index.py --sync` → 按变更范围同步更新 `AGENTS.md` / 目录 `AGENTS.md`（严守 `<= 24,000 B`）与 `docs/CODE_INDEX.md` → `python tools/verify_code_integrity.py`；批量清洗脚本使用 `python -u` 输出进度，门禁复核须确认 **24/24 断言全部 `✅`**（不可忽略断言 10 软警报）。
