@@ -1,40 +1,69 @@
 {
   "version": "3.3",
-  "generated_at": "2027-01-02 06:40:38 UTC",
+  "generated_at": "2027-01-02 07:18:57 UTC",
   "columns": {
     "news": {
       "category": "news",
-      "updated_at": "2027-01-02 06:40:38 UTC",
+      "updated_at": "2027-01-02 07:18:57 UTC",
       "headline_item": {
-        "id": "33e78495e42e79b1",
+        "id": "98ba15b068ece8b7",
         "tag_zh": "📰 业界动态",
         "tag_en": "📰 Industry News",
-        "title_zh": "布鲁塞尔将在人工智能时代修改欧盟版权法",
-        "title_en": "Brussels set to shake up EU copyright laws for the age of AI",
-        "source": "Financial Times",
-        "author": "Financial Times",
-        "cover_image": "",
-        "image_url": "",
-        "published_at": "2027-01-02T06:01:35+00:00",
-        "url": "https://www.ft.com/content/cdfa4334-6bc9-40e4-bce1-748165357bf0",
-        "event_summary_zh": "欧盟委员会正计划对欧盟版权立法进行全面审查，旨在确保出版商、音乐人等者在人工智能时代获得公平回报",
-        "event_summary_en": "The European Commission is planning a comprehensive review of the bloc's copyright legislation to establish a fair value distribution mechanism for the AI era. The initiative is driven by the growing urgency to protect publishers, musicians, and creators whose works are utilized by generative AI models without adequate compensation or transparency.",
+        "title_zh": "小红书深化AI布局并开源多款模型",
+        "title_en": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and more",
+        "source": "South China Morning Post",
+        "author": "South China Morning Post",
+        "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/31/3d95624f-32e0-45ef-a3e7-efc04a9907a4_b998d4c2.jpg?itok=4zWQ2sH1&v=1798709392",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/31/3d95624f-32e0-45ef-a3e7-efc04a9907a4_b998d4c2.jpg?itok=4zWQ2sH1&v=1798709392",
+        "published_at": "2027-01-02T06:35:00+00:00",
+        "url": "https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models",
+        "event_summary_zh": "上海生活方式平台小红书正通过旗下Dots Studio整合内部AI团队，并在Hugging Face上开源多款模型，累计下载量近千万",
+        "event_summary_en": "Shanghai-based lifestyle platform Xiaohongshu (Rednote) has consolidated its internal AI operations under Dots Studio and open-sourced multiple practical models on Hugging Face, amassing nearly 11 million downloads. These models, including OCR and everyday tools like dots3-note, are offered with commercial-friendly open-source licenses without revenue-sharing requirements.",
         "core_facts_zh": [
-          "【核心事件】欧盟委员会（European Commission）：计划全面修订版权法律框架，确立人工智能时代出版商和创作者的公平报酬与数据使用权",
-          "【起因与机理】生成式AI大规模抓取和训练受版权保护的内容，导致传统创作者和出版商的经济利益受到严重威胁",
-          "【核心事实细节】核心诉求与事件起因：欧盟拟针对生成式AI带来的版权危机，重构创作者与出版商的公平报酬机制。",
-          "【行业影响与走向】行业影响与后续节点：推高在欧AI商业化合规成本，加速产业向付费数据授权及合成数据演进。"
+          "【核心事件】上海小红书（Xiaohongshu / Rednote）及其AI部门 Dots Studio：整合内部AI研发与基础设施团队，开源多款支持免分成商业使用的生活与开发类AI模型（如dots3-note及OCR工具）",
+          "【起因与机理】应对海外用户增长并打造差异化、注重实用性的日常AI工具生态",
+          "【关键数据与实测】旗下开源模型在Hugging Face累计下载量突破1100万次，其中OCR工具与dots3-note备受开发者青睐。",
+          "【各方立场与态度】采用免分成、允许商业落地的开源许可策略，走差异化实用场景路线。"
         ],
         "core_facts_en": [
-          "[Core Event] European Commission: Planning a comprehensive copyright law review to ensure fair compensation and rights protection for creators in the AI era",
-          "[Root Cause & Mechanism] Generative AI training and data scraping without authorization have severely threatened the economic interests of traditional publishers and creators",
-          "[Key Fact Detail] Core demand & motivation: EU plans to reform copyright laws to address economic threats to creators from generative AI.",
-          "[Industry Impact & Outlook] Industry impact: Elevating compliance costs in Europe and accelerating industry adoption of paid licensing and synthetic data."
+          "[Core Event] Xiaohongshu (Rednote) and its AI division Dots Studio: Consolidated internal AI teams and released open-weight practical models with commercial-friendly licenses",
+          "[Root Cause & Mechanism] To capture international user influx and establish a utility-driven AI ecosystem tailored for everyday tasks",
+          "[Key Metrics] Open-source models achieved nearly 11M downloads on Hugging Face, driven by popular OCR tools and practical utility.",
+          "[Key Position & Outlook] Adopted commercial-friendly, royalty-free licensing to target everyday utility rather than frontier benchmarks."
         ],
-        "industry_impact_zh": "欧盟正试图通过版权法改革将监管长臂直接插向大模型训练的数据源头，这将显著增加前沿AI厂商在欧洲市场的合规成本。长远来看，该政策迫使大模型企业加速向合成数据或付费授权（Data Licensing）模式转型，进一步抬高AI产业的资金准入门槛。",
-        "industry_impact_en": "The EU's impending copyright reform aims to extend regulatory reach directly to the data sourcing stage of large language models, significantly increasing compliance costs for frontier AI vendors in the European market. This policy shift forces model developers to accelerate their transition toward synthetic data or paid licensing models, raising the capital barriers of entry for the AI industry."
+        "industry_impact_zh": "小红书避开了正面追逐通用大模型的算力与参数军备竞赛，转而聚焦生活场景、OCR文本处理等高频实用工具，通过宽松的开源协议和API免费策略快速切入开发者生态。这种以场景反哺模型迭代的差异化路径，使其在海外用户迁移潮中有效构建了轻量级AI的技术护城河。",
+        "industry_impact_en": "utility everyday domains like OCR, Rednote leverages permissive open-source licenses and free APIs to capture developer mindshare. This scenario-driven strategy effectively secures a specialized lightweight AI ecosystem amid shifting global user demographics."
       },
       "headlines": [
+        {
+          "id": "98ba15b068ece8b7",
+          "tag_zh": "📰 业界动态",
+          "tag_en": "📰 Industry News",
+          "title_zh": "小红书深化AI布局并开源多款模型",
+          "title_en": "A look at RedNote's quiet AI push, as the Chinese lifestyle app maker consolidates its internal AI teams, releases open-weight models like dots3-note, and more",
+          "source": "South China Morning Post",
+          "author": "South China Morning Post",
+          "cover_image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/31/3d95624f-32e0-45ef-a3e7-efc04a9907a4_b998d4c2.jpg?itok=4zWQ2sH1&v=1798709392",
+          "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/31/3d95624f-32e0-45ef-a3e7-efc04a9907a4_b998d4c2.jpg?itok=4zWQ2sH1&v=1798709392",
+          "published_at": "2027-01-02T06:35:00+00:00",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models",
+          "event_summary_zh": "上海生活方式平台小红书正通过旗下Dots Studio整合内部AI团队，并在Hugging Face上开源多款模型，累计下载量近千万",
+          "event_summary_en": "Shanghai-based lifestyle platform Xiaohongshu (Rednote) has consolidated its internal AI operations under Dots Studio and open-sourced multiple practical models on Hugging Face, amassing nearly 11 million downloads. These models, including OCR and everyday tools like dots3-note, are offered with commercial-friendly open-source licenses without revenue-sharing requirements.",
+          "core_facts_zh": [
+            "【核心事件】上海小红书（Xiaohongshu / Rednote）及其AI部门 Dots Studio：整合内部AI研发与基础设施团队，开源多款支持免分成商业使用的生活与开发类AI模型（如dots3-note及OCR工具）",
+            "【起因与机理】应对海外用户增长并打造差异化、注重实用性的日常AI工具生态",
+            "【关键数据与实测】旗下开源模型在Hugging Face累计下载量突破1100万次，其中OCR工具与dots3-note备受开发者青睐。",
+            "【各方立场与态度】采用免分成、允许商业落地的开源许可策略，走差异化实用场景路线。"
+          ],
+          "core_facts_en": [
+            "[Core Event] Xiaohongshu (Rednote) and its AI division Dots Studio: Consolidated internal AI teams and released open-weight practical models with commercial-friendly licenses",
+            "[Root Cause & Mechanism] To capture international user influx and establish a utility-driven AI ecosystem tailored for everyday tasks",
+            "[Key Metrics] Open-source models achieved nearly 11M downloads on Hugging Face, driven by popular OCR tools and practical utility.",
+            "[Key Position & Outlook] Adopted commercial-friendly, royalty-free licensing to target everyday utility rather than frontier benchmarks."
+          ],
+          "industry_impact_zh": "小红书避开了正面追逐通用大模型的算力与参数军备竞赛，转而聚焦生活场景、OCR文本处理等高频实用工具，通过宽松的开源协议和API免费策略快速切入开发者生态。这种以场景反哺模型迭代的差异化路径，使其在海外用户迁移潮中有效构建了轻量级AI的技术护城河。",
+          "industry_impact_en": "utility everyday domains like OCR, Rednote leverages permissive open-source licenses and free APIs to capture developer mindshare. This scenario-driven strategy effectively secures a specialized lightweight AI ecosystem amid shifting global user demographics."
+        },
         {
           "id": "33e78495e42e79b1",
           "tag_zh": "📰 业界动态",
@@ -65,68 +94,37 @@
           "industry_impact_en": "The EU's impending copyright reform aims to extend regulatory reach directly to the data sourcing stage of large language models, significantly increasing compliance costs for frontier AI vendors in the European market. This policy shift forces model developers to accelerate their transition toward synthetic data or paid licensing models, raising the capital barriers of entry for the AI industry."
         },
         {
-          "id": "4741292146858d73",
+          "id": "f93a522d759b6801",
           "tag_zh": "📰 业界动态",
           "tag_en": "📰 Industry News",
-          "title_zh": "科技分析师王丹反思了对人工智能的“难以理解”、抵制向人工智能移交权力、经济疲软下的中国科技繁荣、美国的活力等等（王丹）",
-          "title_en": "Tech analyst Dan Wang reflects on becoming \"illegible\" to AI, resisting the handover of power to AI, China's tech boom amid a weak economy, US dynamism, more",
-          "source": "Dan Wang",
-          "author": "Dan Wang",
-          "cover_image": "https://danwang.co/wp-content/uploads/2027/01/kent-moby-dick-700x999.png",
-          "image_url": "https://danwang.co/wp-content/uploads/2027/01/kent-moby-dick-700x999.png",
-          "published_at": "2027-01-02T03:40:01+00:00",
-          "url": "https://danwang.co/2026-letter/",
-          "event_summary_zh": "科技分析师丹·王结合苏黎世联邦理工学院实验与个人遭遇，剖析人工智能在聚合公开信息、推断个人隐私及识别写作风格方面的强大穿透力",
-          "event_summary_en": "Tech analyst Dan Wang discussed the growing difficulty of maintaining digital anonymity, citing a study by ETH Zurich where an AI agent compiled a detailed 26-page dossier on his life from public data. Furthermore, Wang noted that modern AI models can rapidly identify his authorship from short snippets of personal writing within minutes, highlighting the profound implications of AI-driven correlation and profiling for personal privacy.",
+          "title_zh": "玛莎·莱恩·福克斯：小说教会了我哪些商业知识",
+          "title_en": "Martha Lane Fox: what novels have taught me about business",
+          "source": "Financial Times",
+          "author": "Financial Times",
+          "cover_image": "",
+          "image_url": "",
+          "published_at": "2027-01-02T05:00:29+00:00",
+          "url": "https://www.ft.com/content/0d1c0598-b941-4a45-a565-d9c1bf0481de",
+          "event_summary_zh": "列夫·托尔斯泰强烈反对伟人决定历史进程的观点。在《战争与和平》中，拿破仑这位重塑欧洲的皇帝，只是被事件所推动",
+          "event_summary_en": "Tolstoy, George Eliot and F Scott Fitzgerald hold many lessons for the corporate world in an age of AI",
           "core_facts_zh": [
-            "【核心事件】科技分析师丹·王（Dan Wang）及苏黎世联邦理工学院（ETH Zurich）研究团队：通过定制AI代理抓取并整合公开多维数据生成26页个人档案，并通过文风分析在250字内精准识别作者身份",
-            "【起因与机理】探究大模型在非结构化数据关联、跨源信息聚合及行为画像方面的技术边界与隐私冲击",
-            "【核心事实细节】苏黎世联邦理工学院定制AI代理成功聚合多维公开数据生成目标对象的详细生活档案。",
-            "【各方立场与态度】事件凸显AI跨源数据关联对个人数字隐私带来的颠覆性挑战。"
+            "【核心事件】玛莎·莱恩·福克斯：小说教会了我哪些商业知识",
+            "【商业与财务细节】列夫·托尔斯泰强烈反对伟人决定历史进程的观点。",
+            "【行业研判】在《战争与和平》中，拿破仑这位重塑欧洲的皇帝，只是被事件所推动。"
           ],
           "core_facts_en": [
-            "[Core Event] Tech analyst Dan Wang and ETH Zurich research team: Generated a 26-page dossier via custom AI agents and accurately identified authorship within 250 words based on stylistic analysis",
-            "[Root Cause & Mechanism] To examine the technical boundaries and privacy implications of AI-driven cross-source data aggregation and profiling",
-            "[Key Technical Spec] ETH Zurich's custom AI agent successfully aggregated multi-dimensional public data into a detailed dossier.",
-            "[Key Position & Outlook] The case highlights the disruptive challenges posed by AI cross-source data correlation to digital privacy."
+            "[Core Event] Industry Leaders: Martha Lane Fox: what novels have taught me about business",
+            "[Context & Motivation] Tolstoy, George Eliot and F Scott Fitzgerald hold many lessons for the corporate world in an age of AI.",
+            "[Key Fact Detail] Martha Lane Fox: what novels have taught me about business."
           ],
-          "industry_impact_zh": "大模型展现出的跨模态非线性关联能力，正彻底打破传统的数字隐私边界。当AI能够仅凭微量文风片段或碎片化交互反向溯源个体身份时，合规监管与数字身份防护将从“防范显性数据泄露”迅速演进为“对抗隐性特征推断”的深水区。",
-          "industry_impact_en": "The cross-modal non-linear correlation capabilities of large models are fundamentally dismantling traditional digital privacy boundaries. As AI can reverse-engineer individual identities from minimal stylistic snippets, compliance and digital defense must evolve from preventing explicit data leaks to countering implicit trait inference."
-        },
-        {
-          "id": "43b54a4843ed2cc6",
-          "tag_zh": "📰 业界动态",
-          "tag_en": "📰 Industry News",
-          "title_zh": "被困柬埔寨诈骗园区男子利用ChatGPT成功自救",
-          "title_en": "How ChatGPT helped a Chinese man escape a Cambodian scam compound, including by guiding him to safely contact international agencies and Western media",
-          "source": "Associated Press",
-          "author": "Associated Press",
-          "cover_image": "https://dims.apnews.com/dims4/default/d1b60e3/2147483647/strip/true/crop/6394x4262+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F49%2F56%2Fe2b3c73331b6b32e4cabec3185cf%2F9256ef7584d040e2adf79bfbb9645c85",
-          "image_url": "https://dims.apnews.com/dims4/default/d1b60e3/2147483647/strip/true/crop/6394x4262+0+0/resize/1200x800!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F49%2F56%2Fe2b3c73331b6b32e4cabec3185cf%2F9256ef7584d040e2adf79bfbb9645c85",
-          "published_at": "2027-01-02T01:40:01+00:00",
-          "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
-          "event_summary_zh": "一名被困柬埔寨网络诈骗园区的中国男子，在极度危险中通过隐蔽使用ChatGPT获得危机应对指导，最终成功联系国际组织与媒体逃生",
-          "event_summary_en": "A Chinese man trapped in a cyber-scam compound in Cambodia secretly utilized ChatGPT on his mobile phone for crisis guidance and safety instructions while facing human trafficking and torture. This extreme case illustrates the unique value of generative AI in humanitarian rescue and crisis intervention, while highlighting the grim reality of transnational criminal networks exploiting modern technology for human trafficking.",
-          "core_facts_zh": [
-            "【核心事件】被困化名陈姓的中国男子与生成式AI模型ChatGPT在柬埔寨高墙戒备森严的地下网络诈骗园区：通过秘密使用ChatGPT获取安全求生步骤、联系国际机构与西方媒体并成功逃生",
-            "【起因与机理】因误信虚假招工陷入现代网络债务奴隶贸易，生命安全面临严重威胁",
-            "【核心事实细节】受害者因谋生误入柬埔寨诈骗园区沦为债务奴隶并面临残酷转卖。",
-            "【各方立场与态度】成功突破物理与信息封锁联动国际组织与媒体脱困，突显生成式AI在极端救援中的潜在价值。"
-          ],
-          "core_facts_en": [
-            "[Core Event] A trapped Chinese man (pseudonym Cheng) and ChatGPT: Secretly used ChatGPT to obtain survival guidance, contact international agencies and Western media, and successfully escape",
-            "[Root Cause & Mechanism] Lured into modern cyber debt slavery through false job offers under severe threat to life",
-            "[Key Metrics] A piece of “scrap material” — an older man who couldn’t type — sold for around $6,000, according to transactions posted online.",
-            "[Key Position & Outlook] Successfully broke through physical and information blockades to coordinate rescue with international agencies and media."
-          ],
-          "industry_impact_zh": "该事件打破了公众对AI应用场景的传统想象，证明大语言模型在极端物理困境中能够充当高密度的认知缓冲器与心理支撑工具。这也对科技巨头提出了更复杂的安全治理挑战：如何在防止大模型被黑产滥用的同时，赋予其对弱势群体的普惠人道救助能力。",
-          "industry_impact_en": "This incident shatters traditional perceptions of AI use cases, demonstrating that large language models can act as high-density cognitive buffers and psychological support tools in extreme physical distress. It also poses complex governance challenges for tech giants on how to enable universal humanitarian rescue capabilities for vulnerable groups while preventing criminal misuse."
+          "industry_impact_zh": "该突破凸显了前沿 AI 技术在垂直场景落地中的工程化深度，系统稳定性与实际生产力回报正在成为行业竞争的新标尺。",
+          "industry_impact_en": "This breakthrough demonstrates accelerating engineering maturity in frontier AI, where system reliability and tangible ROI increasingly define competitive moats."
         }
       ]
     },
     "celebrity": {
       "category": "celebrity",
-      "updated_at": "2027-01-02 06:40:42 UTC",
+      "updated_at": "2027-01-02 07:19:02 UTC",
       "author": "@wesbos",
       "author_handle": "@wesbos",
       "author_role_zh": "AI 先锋观察者",
@@ -160,7 +158,7 @@
           "topic_en": "@wesbos",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 154.46,
+          "value_score": 154.01,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138996422963875841/img/gxwoqd8qkv9CGvQq.jpg",
@@ -188,6 +186,43 @@
           "url": "https://x.com/wesbos/status/2138996490949242986"
         },
         {
+          "id": "viral_295824ee9646d64e",
+          "name": "mikefutia",
+          "handle": "@mikefutia",
+          "role_zh": "AI 极客 / 社区开发者",
+          "role_en": "AI Engineer / Tech Builder",
+          "avatar": "https://pbs.twimg.com/profile_images/1923873453498646528/wNZGnvlf_200x200.jpg",
+          "topic_zh": "AI 编程工程",
+          "topic_en": "AI Engineering",
+          "archetype_zh": "🎬 视频实测演示",
+          "archetype_en": "🎬 Video Demo",
+          "value_score": 148.53,
+          "image_url": "https://pbs.twimg.com/ext_tw_video_thumb/2139015287210991616/pu/img/J7K448gHUCLS5ewE.jpg",
+          "media_urls": [
+            "https://pbs.twimg.com/ext_tw_video_thumb/2139015287210991616/pu/img/J7K448gHUCLS5ewE.jpg"
+          ],
+          "video_url": "https://video.twimg.com/ext_tw_video/2139015287210991616/pu/vid/avc1/1884x1080/F91tRtSNQbcQK8nH.mp4?tag=14",
+          "has_video": true,
+          "event_context_zh": "",
+          "event_context_en": "",
+          "quote_zh": "我们开源了 Claude Code 的 Seedance 2.5 提示包 🤯\n\n不，不花钱再买一个AI视频提示指南\n\n这些是我们用来保持角色、产品和音频一致的提示结构和修复\n\n这实际上是他妈的疯狂\n\n这是它的工作原理\n\n> 将技能放入Claude Code并描述您想要的广告\n> 它将每个上传的图像+音频文件绑定到角色、产品或声音\n> 它会记录每个镜头的时间戳、摄像机移动 + 音频\n> 使用 UGC、播客 + 多镜头广告模板\n> 修复常见的 Seedance 问题，例如漂移面孔、乱码 + 不需要的字幕\n\n回复免费技能文件",
+          "quote_en": "we open-sourced our Seedance 2.5 prompt pack for Claude Code 🤯\n\nno, not paying for another AI video prompt guide\n\nthese are the prompt structures + fixes we use to keep characters, products + audio consistent\n\nit's actually f*cking insane\n\nhere's how it works\n\n> drop the skill into Claude Code and describe the ad you want\n> it binds each uploaded image + audio file to a character, product or voice\n> it writes every shot with timestamps, camera moves + audio\n> use the templates for UGC, podcast + multi-take ads\n> fix common Seedance problems like drifting faces, garbled words + unwanted subtitles\n\nfree skill file in the reply 👇",
+          "thesis_zh": "",
+          "thesis_en": "",
+          "debate_zh": "",
+          "debate_en": "",
+          "metrics": {
+            "views": "58.5k",
+            "likes": "3.9k",
+            "comments": "77",
+            "retweets": "89",
+            "platform": "x",
+            "verified": true
+          },
+          "published_at": "2027-01-01T15:06:13+00:00",
+          "url": "https://x.com/mikefutia/status/2139015343985029392"
+        },
+        {
           "id": "9897061c9ec1fda5",
           "name": "@kimmonismus",
           "handle": "@kimmonismus",
@@ -198,7 +233,7 @@
           "topic_en": "@kimmonismus",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 148.57,
+          "value_score": 148.13,
           "image_url": "https://pbs.twimg.com/media/Ha96rSHXUAA1w3t.jpg?name=orig",
           "media_urls": [
             "https://pbs.twimg.com/media/Ha96rSHXUAA1w3t.jpg?name=orig",
@@ -236,7 +271,7 @@
           "topic_en": "Agentic Workflows",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 146.25,
+          "value_score": 145.81,
           "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg",
           "media_urls": [
             "https://pbs.twimg.com/amplify_video_thumb/2138934624952963072/img/ixqg63RCgX6WozM9.jpg"
@@ -263,85 +298,47 @@
           "url": "https://x.com/mhdfaran/status/2138934655684612133"
         },
         {
-          "id": "viral_fd90031a9ad5fc82",
-          "name": "harshdeeprapal",
-          "handle": "@harshdeeprapal",
+          "id": "viral_5c2a8ead363fdaa9",
+          "name": "HeyAbhishek",
+          "handle": "@HeyAbhishek",
           "role_zh": "AI 极客 / 社区开发者",
           "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/2123622489268105216/CUpmSOcE_200x200.jpg",
-          "topic_zh": "智能体实战",
-          "topic_en": "Agentic Workflows",
+          "avatar": "https://pbs.twimg.com/profile_images/1891147831425298432/5gBAODh1_200x200.jpg",
+          "topic_zh": "HeyAbhishek 动态",
+          "topic_en": "HeyAbhishek",
           "archetype_zh": "🎬 视频实测演示",
           "archetype_en": "🎬 Video Demo",
-          "value_score": 142.11,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg",
+          "value_score": 145.23,
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138998697811959809/img/O9SVr26ka8MfIw5u.jpg",
           "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2138258140739358720/img/6vEa9Blb7D22GA1w.jpg"
+            "https://pbs.twimg.com/amplify_video_thumb/2138998697811959809/img/O9SVr26ka8MfIw5u.jpg"
           ],
-          "video_url": "https://video.twimg.com/amplify_video/2138258140739358720/vid/avc1/1280x720/cBB3QbKfBnNZcez4.mp4?tag=29",
+          "video_url": "https://video.twimg.com/amplify_video/2138998697811959809/vid/avc1/720x810/rtAOU8erQpI6cXWY.mp4?tag=16",
           "has_video": true,
           "event_context_zh": "",
           "event_context_en": "",
-          "quote_zh": "我的 50 美分。\n\n制造商将开始使用 Claude 构建自己的 ERP 的想法是对制造企业运营方式的根本误解。\n\n1. 在规模很小的领域，许多制造商在 WhatsApp、电子表格和基本会计软件上开展业务。员工专注于制造流程，没有技术/软件的带宽。即使企业主拥有技术能力，他/她也太忙于获取和履行订单，以至于没有带宽。核心重点是创造需求、确保采购、制造供应和确保交付。\n\n2. 中型制造商通常没有专门的 IT 团队。他们更喜欢能够解决特定运营问题的商用 SaaS 产品。他们的创始人或一些员工可能有能力对内部工具进行振动编码以自动化某些工作流程，但构建整个 ERP 是一个不同的主张。\n\n3. 即使拥有内部 IT 团队的制造商也不可能从头开始构建其核心系统。他们不是产品公司。他们宁愿购买经过验证的中端市场 ERP、CRM 或 MES，并使用 AI 围绕其构建集成、扩展和特定于工作流程的附加组件。\n\n4、大企业呢？他们拥有大量的 IT 预算、成熟的技术堆栈、复杂的集成、合规性要求和关键任务系统。他们不会通过一些提示来取代该基础设施。\n\nVibe 编码可以显着降低构建软件的成本。它并不能消除维护、保护、集成和运营的成本。您可以对工作流程进行振动编码。您可以构建一个扩展。您可以自动化流程。\n\nERP 不仅仅是软件。这是多年积累的业务逻辑、操作依赖性和机构知识。\n\nSaaS 市场并没有消失。 SaaS 的构建、扩展和使用方式正在发生变化。",
-          "quote_en": "My 50 Cents.\n\nThe idea that manufacturers will start building their own ERPs with Claude is a fundamental misunderstanding of how manufacturing businesses operate.\n\n1. At the very small end, many manufacturers run their businesses on WhatsApp, spreadsheets and basic accounting software. The employees are focussed on manufacturing processes and there is no bandwidth for tech/software. Even if the business owner has the tech capabilities, he/she is too busi in getting and fulfilling orders, that there is no bandwidth. The core focus in creating demand, ensuring sourcing, manufacturing supply and ensuring delivery. \n\n2. Mid-sized manufacturers typically don't have dedicated IT teams. They prefer commercially available SaaS products that solve specific operational problems. Their founders or some employees might have the capability to vibe-code internal tools to automate certain workflows, but building an entire ERP is a different proposition.\n\n3. Even manufacturers with in-house IT teams are unlikely to build their core systems from scratch. They are not product companies. They would rather buy a proven mid-market ERP, CRM or MES and use AI to build integrations, extensions and workflow-specific bolt-ons around it.\n\n4. And large enterprises? They have substantial IT budgets, established technology stacks, complex integrations, compliance requirements and mission-critical systems. They aren't going to replace that infrastructure with a few prompts.\n\nVibe coding can dramatically reduce the cost of building software. It doesn't eliminate the cost of maintaining, securing, integrating and operating it. You can vibe-code a workflow. You can build an extension. You can automate a process.\n\nERP isn't just software. It's years of accumulated business logic, operational dependencies and institutional knowledge.\n\nThe market for SaaS isn't disappearing. The way SaaS gets built, extended and consumed is changing.",
+          "quote_zh": "AI动画变得越来越不真实。\n\nGPT-6.3 Astra + Seedance 2.6 将一个提示变成了整个电影级 3D 动画冒险。\n\n完整提示如下：",
+          "quote_en": "AI animation is getting unreal.\n\nGPT-6.3 Astra + Seedance 2.6 turned one prompt into an entire cinematic 3D animated adventure.\n\nFull prompt below:",
           "thesis_zh": "",
           "thesis_en": "",
           "debate_zh": "",
           "debate_en": "",
           "metrics": {
-            "views": "35.5k",
-            "likes": "2.8k",
-            "comments": "25",
-            "retweets": "56",
+            "views": "86.5k",
+            "likes": "10.5k",
+            "comments": "163",
+            "retweets": "337",
             "platform": "x",
             "verified": true
           },
-          "published_at": "2027-01-01T08:30:18+00:00",
-          "url": "https://x.com/harshdeeprapal/status/2138915708495077430"
-        },
-        {
-          "id": "viral_61f20baef856ee5a",
-          "name": "JSFILMZ0412",
-          "handle": "@JSFILMZ0412",
-          "role_zh": "AI 极客 / 社区开发者",
-          "role_en": "AI Engineer / Tech Builder",
-          "avatar": "https://pbs.twimg.com/profile_images/1562599888759574533/rkGoD8Vk_200x200.jpg",
-          "topic_zh": "JSFILMZ0412 动态",
-          "topic_en": "JSFILMZ0412",
-          "archetype_zh": "🎬 视频实测演示",
-          "archetype_en": "🎬 Video Demo",
-          "value_score": 139.24,
-          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138997507577323520/img/esa6V5b64H-VHtfb.jpg",
-          "media_urls": [
-            "https://pbs.twimg.com/amplify_video_thumb/2138997507577323520/img/esa6V5b64H-VHtfb.jpg",
-            "https://pbs.twimg.com/amplify_video_thumb/2138806844206333952/img/a9tL2Xn1MFaXURIu.jpg"
-          ],
-          "video_url": "https://video.twimg.com/amplify_video/2138997507577323520/vid/avc1/1920x1080/U1ex5hmwI3s31CIN.mp4?tag=29",
-          "has_video": true,
-          "event_context_zh": "",
-          "event_context_en": "",
-          "quote_zh": "不到 12 小时就有 10 万次观看！ 🔥\n\n《光环但残酷》第 3B 部分：野蛮。\n\n有史以来最残酷的动作场面。没有怜悯。 💀\n\n在 Topview AI 上使用 Kling 4.5 制作。\n\n请在评论中观看完整的 4K 版本。\n\n哈罗万岁！ 🫡",
-          "quote_en": "100K views in less than 12 hours! 🔥\n\nHalo But Brutal Part 3B: The Brute.\n\nThe most diabolical action scene ever made. No mercy. 💀\n\nMade with Kling 4.5 on Topview AI.\n\nWatch the full 4K version in the comments.\n\nLong live Halo! 🫡",
-          "thesis_zh": "",
-          "thesis_en": "",
-          "debate_zh": "",
-          "debate_en": "",
-          "metrics": {
-            "views": "70.5k",
-            "likes": "8.4k",
-            "comments": "111",
-            "retweets": "163",
-            "platform": "x",
-            "verified": true
-          },
-          "published_at": "2027-01-01T14:02:58+00:00",
-          "url": "https://x.com/JSFILMZ0412/status/2138999425150161147"
+          "published_at": "2027-01-01T14:00:12+00:00",
+          "url": "https://x.com/HeyAbhishek/status/2138998729847996527"
         }
       ]
     },
     "tools": {
       "category": "tools",
-      "updated_at": "2027-01-02 06:40:43 UTC",
+      "updated_at": "2027-01-02 07:19:02 UTC",
       "domains_subtitle_zh": "精选三大不同领域黑马：自主智能体编排 · 代码架构与AST · 浏览器自主感知",
       "domains_subtitle_en": "Top 3 Distinct Domains: Agent Fleet · Codebase AST · Browser Agent",
       "tool_item": {
@@ -482,7 +479,7 @@
         {
           "name": "dsh-Go",
           "icon": "💻",
-          "stars": "89k",
+          "stars": "89.2k",
           "growth_badge_zh": "本周暴增 +14,391 ★",
           "growth_badge_en": "+14,391 ★ this week",
           "category_zh": "💻 编程架构与代码智能体",
