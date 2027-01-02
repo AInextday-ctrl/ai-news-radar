@@ -1,24 +1,24 @@
 window.WECHAT_ARTICLES_DATA = {
-  "updated_at": "2027-01-02T01:13:11.701705+00:00",
+  "updated_at": "2027-01-02T02:10:16.763594+00:00",
   "date": "2027-01-02",
   "total_articles": 1,
   "audit_funnel": {
     "total_candidates": 8892,
-    "previously_published_excluded": 69,
-    "fresh_candidates_scanned": 8823,
-    "disqualified_count": 8823,
+    "previously_published_excluded": 68,
+    "fresh_candidates_scanned": 8824,
+    "disqualified_count": 8824,
     "qualified_count": 3,
     "published_count": 3,
     "pass_rate_percent": 0.0,
     "disqualified_breakdown": {
-      "previously_published": 69,
-      "no_authentic_media": 1542,
+      "previously_published": 68,
+      "no_authentic_media": 1543,
       "outdated_baselines": 12,
       "below_score_threshold": 7272
     },
     "disqualification_reasons_desc": [
-      "历史已发条目排除 (防止重复炒冷饭): 69 篇 (打标永久封存，0 Token 跳过)",
-      "缺少一手真实图文/视频凭证: 1542 篇 (按硬门禁扣40分一票否决)",
+      "历史已发条目排除 (防止重复炒冷饭): 68 篇 (打标永久封存，0 Token 跳过)",
+      "缺少一手真实图文/视频凭证: 1543 篇 (按硬门禁扣40分一票否决)",
       "引用过时淘汰陈旧基准: 12 篇 (扣20分)",
       "观点平庸/缺乏硬核架构与落地账本 (<95分): 7272 篇"
     ],
