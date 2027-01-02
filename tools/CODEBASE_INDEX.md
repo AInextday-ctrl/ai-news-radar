@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2027-01-02 07:53:22 UTC` | **代码文件**: `179` 个 | **索引符号**: `2533` 个 | **注册信源**: `47` 个 | **作用域规则**: `5` 个 | **本地技能**: `4` 个
+> **生成时间**: `2027-01-02 12:51:23 UTC` | **代码文件**: `179` 个 | **索引符号**: `2536` 个 | **注册信源**: `47` 个 | **作用域规则**: `5` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [`AGENTS.md`](../AGENTS.md) | `.` | `19,928 B` | `83.0%` | `OK` |
 | [`cloud_automation/telegram_bot_worker/AGENTS.md`](../cloud_automation/telegram_bot_worker/AGENTS.md) | `cloud_automation/telegram_bot_worker` | `17,985 B` | `74.9%` | `OK` |
-| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `19,902 B` | `82.9%` | `OK` |
+| [`crawlers/AGENTS.md`](../crawlers/AGENTS.md) | `crawlers` | `20,273 B` | `84.5%` | `WARN` |
 | [`public/AGENTS.md`](../public/AGENTS.md) | `public` | `9,353 B` | `39.0%` | `OK` |
 | [`scripts/AGENTS.md`](../scripts/AGENTS.md) | `scripts` | `8,679 B` | `36.2%` | `OK` |
 
@@ -47,7 +47,7 @@
 - [`crawlers/editorial_dom.py`](../crawlers/editorial_dom.py) (68.7 KB): `extract_verified_html_date, extract_paragraphs_with_trafilatura, get_proxies, resolve_google_news_url, canonicalize_url...`
 - [`crawlers/forbes_crawler.py`](../crawlers/forbes_crawler.py) (33.5 KB): `is_forbes_url, extract_forbes_slug, clean_forbes_title, resolve_forbes_author_from_url, resolve_forbes_image_and_metadata_from_feeds...`
 - [`crawlers/fortune_crawler.py`](../crawlers/fortune_crawler.py) (22.9 KB): `is_fortune_url, fetch_fortune_html, download_and_host_image, crawl_fortune`
-- [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (50.5 KB): `is_ft_url, crawl_ft`
+- [`crawlers/ft_crawler.py`](../crawlers/ft_crawler.py) (53.5 KB): `is_ft_url, crawl_ft`
 - [`crawlers/googleblog_crawler.py`](../crawlers/googleblog_crawler.py) (5.4 KB): `is_googleblog_url, crawl_googleblog`
 - [`crawlers/guardian_crawler.py`](../crawlers/guardian_crawler.py) (5.7 KB): `is_guardian_url, crawl_guardian`
 - [`crawlers/hackernews_crawler.py`](../crawlers/hackernews_crawler.py) (21.6 KB): `is_hackernews_url, is_high_value_hn_story, is_low_value_hn_content, is_substantive_hn_external_article, crawl_hackernews...`
@@ -80,7 +80,7 @@
 ### 流水线核心调度层 (Core Pipeline & Orchestration)
 *系统中央调度、信源分发、推文增量抓取、正文提取与去重清洗管道。*
 
-- [`main.py`](../main.py) (273.2 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
+- [`main.py`](../main.py) (273.3 KB): `generate_sitemap, inject_seo_static_content, generate_daily_briefing, parse_time_for_sort, is_tibo_reset_tweet...`
 - [`processor.py`](../processor.py) (135.5 KB): `mark_gemini_model_unhealthy, get_gemini_model_chain, get_gemini_api_keys, make_gemini_client, extract_interaction_text...`
 - [`fetcher.py`](../fetcher.py) (254.5 KB): `extract_tech_specs, make_id, is_primarily_english, parse_to_iso, get_smart_cover_url...`
 - [`article_extractor.py`](../article_extractor.py) (67.2 KB): `ArticleExtractor, extract_article_substantive`
@@ -219,7 +219,7 @@
 - [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (160.4 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
 - [`tests/test_free_alternatives_crawler.py`](../tests/test_free_alternatives_crawler.py) (5.0 KB): `TestFreeAlternativesCrawler`
-- [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (8.7 KB): `TestFtCrawler`
+- [`tests/test_ft_crawler.py`](../tests/test_ft_crawler.py) (10.7 KB): `TestFtCrawler`
 - [`tests/test_hackernews_crawler.py`](../tests/test_hackernews_crawler.py) (6.8 KB): `TestHackerNewsCrawler`
 - [`tests/test_ifixit_crawler.py`](../tests/test_ifixit_crawler.py) (4.8 KB): `TestIFixitCrawler`
 - [`tests/test_ign_crawler.py`](../tests/test_ign_crawler.py) (9.8 KB): `TestIGNCrawler`
@@ -265,7 +265,7 @@
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
 - **`data/archive_celebrity.json`** (`19.59 MB`)
 - **`data/archive_news.json`** (`73.80 MB`)
-- **`data/curated_column_highlights.json`** (`40.9 KB`)
+- **`data/curated_column_highlights.json`** (`38.7 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_tool_collections.json`** (`9.5 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
@@ -286,7 +286,7 @@
 - **`data/finance/archive_finance_news.json`** (`12.30 MB`)
 - **`data/finance/finance_ledger.json`** (`12.95 MB`)
 - **`data/finance/finance_signals.jsonl`** (`13.7 KB`)
-- **`data/finance/finance_signals_feed.json`** (`15.4 KB`)
+- **`data/finance/finance_signals_feed.json`** (`19.3 KB`)
 - **`data/finance/latest_finance_news.json`** (`3.16 MB`)
 - **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`15.4 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.49 MB`)

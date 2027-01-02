@@ -101,9 +101,8 @@ _TRUSTED_OPEN_DOMAINS: Dict[str, int] = {
     "bbc.co.uk": 40,
     "theguardian.com": 38,
     "explainx.ai": 28,
-    "finance.biggo.com": 15,
     "msn.com": 25,
-}
+}  # Must remain a strict subset of content_filters.TRUSTED_TIER2_SYNDICATION_DOMAINS
 
 # Low-editorial crypto/newsletter wire sites penalized vs primary open journalism
 _LOW_PRIORITY_DOMAINS: Dict[str, int] = {
@@ -355,8 +354,49 @@ def _semantic_overlap_ratio(ref_tokens: Set[str], cand_text: str) -> Tuple[float
     return semantic_overlap_ratio(ref_tokens, cand_text)
 
 
+def _extract_lead_entities(lead_hint: str, exclude_lowers: Set[str]) -> List[str]:
+    """Extract proper-noun named entities and acronyms from an FT RSS lead sentence."""
+    if not lead_hint:
+        return []
+    skip_entity_words = {
+        "the", "this", "that", "these", "those", "financial", "times", "ft",
+        "start", "ups", "such", "new", "legislation", "reports", "report",
+        "according", "amid", "after", "before", "while", "when", "where",
+    }
+    entities: List[str] = []
+    # Multi-word capitalized phrases (e.g. "Electric Twin", "New York", "European Commission") or acronyms
+    for m in re.finditer(r"\b(?:[A-Z][a-zA-Z0-9\-]*|[A-Z]{2,})(?:\s+(?:[A-Z][a-zA-Z0-9\-]*|[A-Z]{2,}))*\b", lead_hint):
+        phrase = m.group(0).strip()
+        if not phrase:
+            continue
+        words = phrase.split()
+        # Strip leading sentence-start article/generic word (e.g. "The European Commission" -> "European Commission")
+        if m.start() == 0 and words:
+            if len(words) == 1 and not words[0].isupper():
+                continue
+            if words[0].lower() in _STOPWORDS or words[0].lower() in skip_entity_words:
+                words = words[1:]
+                phrase = " ".join(words).strip()
+        if not phrase:
+            continue
+        # Reject single generic words or words already in core title nouns
+        if len(words) == 1:
+            wl = words[0].lower()
+            if len(words[0]) < 2 or wl in _STOPWORDS or wl in skip_entity_words or wl in exclude_lowers:
+                continue
+        else:
+            # Keep phrase if at least one word adds new signal beyond core nouns/stopwords
+            if all(w.lower() in _STOPWORDS or w.lower() in exclude_lowers for w in words):
+                continue
+            if phrase.lower() in ("financial times",):
+                continue
+        if phrase not in entities:
+            entities.append(phrase)
+    return entities
+
+
 def _build_ft_search_queries(clean_title: str, lead_hint: str = "") -> List[str]:
-    """Build targeted search queries from FT title + RSS lead keywords so Bing/Google RSS find exact open coverage."""
+    """Build targeted search queries from FT title + RSS lead entities so Bing/Google RSS find exact open coverage."""
     queries: List[str] = []
     if clean_title:
         queries.append(clean_title[:95])
@@ -381,22 +421,39 @@ def _build_ft_search_queries(clean_title: str, lead_hint: str = "") -> List[str]
     if not core_nouns:
         core_nouns = [w for w in all_title_nonstop if len(w) >= 3]
 
-    # Cross-pollinate concrete entities/topics from FT's own RSS lead description FIRST (highest precision)
+    # Cross-pollinate concrete named entities first (e.g. "Aaru", "Electric Twin", "New York", "Illinois"),
+    # then fall back to generic lead keywords so slot #1 (used by Google News RSS) is maximally discriminative.
     if lead_hint and core_nouns:
+        core_lowers = {cw.lower() for cw in core_nouns}
+        has_ai = bool(re.search(r"\bai\b", clean_title or "", re.I))
+        base_core = core_nouns[:3]
+        lead_entities = _extract_lead_entities(lead_hint, core_lowers)
+        if lead_entities:
+            ent_words: List[str] = []
+            for ent in lead_entities:
+                for ew in ent.split():
+                    if ew.lower() not in {x.lower() for x in ent_words}:
+                        ent_words.append(ew)
+                if len(ent_words) >= 4:
+                    break
+            ai_suffix = ["AI"] if (has_ai and "ai" not in [x.lower() for x in base_core + ent_words]) else []
+            # Slot #1: concise proper-noun entity query (highest recall for rewritten headlines & exact events)
+            queries.append(" ".join(ent_words[:4] + base_core[:2] + ai_suffix))
+            if len(lead_entities) >= 2:
+                queries.append(" ".join(lead_entities[:2] + ai_suffix))
+
         lead_words = [
             w for w in re.findall(r"[A-Za-z]{2,}", lead_hint)
             if w.lower() not in _STOPWORDS
             and w.lower() not in _HYPE_VERBS
-            and w.lower() not in {cw.lower() for cw in core_nouns}
-            and w.lower() not in {"prices", "price", "overall", "rate", "rates", "twice"}
+            and w.lower() not in core_lowers
+            and w.lower() not in {"prices", "price", "overall", "rate", "rates", "twice", "start", "ups", "such"}
         ]
         lead_uniq: List[str] = []
         for lw in lead_words:
             if lw not in lead_uniq:
                 lead_uniq.append(lw)
-        has_ai = bool(re.search(r"\bai\b", clean_title or "", re.I))
-        base_core = core_nouns[:3]
-        if lead_uniq:
+        if lead_uniq and not lead_entities:
             # e.g. "computer prices inflation AI"
             queries.append(" ".join(base_core + [lead_uniq[0]] + (["AI"] if has_ai and "ai" not in [x.lower() for x in base_core] else [])))
         if len(lead_uniq) >= 2:

@@ -1237,7 +1237,7 @@ def load_existing_items() -> list:
     nyt_live_budget = 4
     wapo_live_budget = 4
     washsun_live_budget = 4
-    ft_live_budget = 4
+    ft_live_budget = 10  # Allow retrying all recent 72h unpenetrated FT items across runs
     wired_live_budget = 4
     mittr_live_budget = 4
     tc_live_budget = 4

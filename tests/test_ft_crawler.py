@@ -145,6 +145,46 @@ class TestFtCrawler(unittest.TestCase):
         self.assertTrue(is_paywall_or_login_noise("然后每月 75 美元。在任何设备上以数字方式完整访问高质量的《金融时报》新闻。"))
         self.assertTrue(is_paywall_or_login_noise("检查您是否已经可以通过您的大学或组织免费访问。"))
 
+    def test_trusted_open_domains_aligned_with_tier2_allowlist(self):
+        from crawlers.content_filters import is_trusted_tier2_syndication_url
+        from crawlers.ft_crawler import _TRUSTED_OPEN_DOMAINS
+
+        for domain in _TRUSTED_OPEN_DOMAINS:
+            self.assertTrue(
+                is_trusted_tier2_syndication_url(f"https://{domain}/article/test"),
+                f"ft_crawler._TRUSTED_OPEN_DOMAINS contains '{domain}' missing from TRUSTED_TIER2_SYNDICATION_DOMAINS",
+            )
+
+    def test_build_ft_search_queries_prioritizes_named_entities(self):
+        from crawlers.ft_crawler import _build_ft_search_queries
+
+        qs_poll = _build_ft_search_queries(
+            "Brands and political groups turn to AI to predict consumer sentiment",
+            lead_hint="Start-ups such as Aaru and Electric Twin say AI polling groups are faster and more accurate than traditional surveys",
+        )
+        self.assertGreaterEqual(len(qs_poll), 2)
+        self.assertIn("Aaru", qs_poll[1])
+        self.assertIn("Electric Twin", qs_poll[1])
+        self.assertNotIn("Start", qs_poll[1].split())
+        self.assertNotIn("ups", qs_poll[1].split())
+
+        qs_law = _build_ft_search_queries(
+            "AI giants must rapidly report safety breaches under US states’ new laws",
+            lead_hint="Legislation in New York and Illinois takes effect as incoming Congress looks to tighten regulations governing the industry",
+        )
+        self.assertGreaterEqual(len(qs_law), 2)
+        self.assertIn("New York", qs_law[1])
+        self.assertIn("Illinois", qs_law[1])
+        self.assertNotIn("Legislation", qs_law[1].split())
+
+        qs_eu = _build_ft_search_queries(
+            "Brussels set to shake up EU copyright laws for the age of AI",
+            lead_hint="The European Commission is planning a review of the bloc’s legislation",
+        )
+        self.assertGreaterEqual(len(qs_eu), 2)
+        self.assertIn("European Commission", qs_eu[1])
+        self.assertNotIn("The", qs_eu[1].split())
+
 
 if __name__ == "__main__":
     unittest.main()

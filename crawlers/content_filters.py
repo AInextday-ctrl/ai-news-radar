@@ -158,6 +158,7 @@ TRUSTED_TIER2_SYNDICATION_DOMAINS: Tuple[str, ...] = (
     "the-decoder.com",
     "tomshardware.com",
     "pymnts.com",
+    "explainx.ai",
     "crunchbase.com",
     "coindesk.com",
     "theblock.co",
