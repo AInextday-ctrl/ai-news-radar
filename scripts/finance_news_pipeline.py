@@ -2449,6 +2449,28 @@ def detect_summary_number_warnings(
     return warnings
 
 
+def _sanitize_en_cjk_leak(it: Dict[str, Any]) -> bool:
+    """Repair stray CJK tokens emitted by LLMs inside English finance fields (e.g. 'second季度' -> 'second quarter')."""
+    changed = False
+    for ek in ("summary_en", "content_snippet", "lead_paragraph"):
+        val = it.get(ek)
+        if not isinstance(val, str) or not val or not re.search(r"[\u4e00-\u9fff]", val):
+            continue
+        nv = (
+            val.replace("季度", " quarter")
+            .replace("年", " year")
+            .replace("美元", " USD")
+            .replace("欧元", " EUR")
+            .replace("英镑", " GBP")
+            .replace("亿", "00M")
+        )
+        nv = re.sub(r"\s{2,}", " ", re.sub(r"[\u4e00-\u9fff]+", "", nv)).strip()
+        if nv != val:
+            it[ek] = nv
+            changed = True
+    return changed
+
+
 def sanitize_zh_translation(text_zh: str, en_ref: str = "", is_title: bool = False) -> Tuple[str, List[str]]:
     """Deterministically fix known Chinese 10x numeric scale errors and proper-noun mistranslations."""
     zh = str(text_zh or "").strip()
@@ -4952,6 +4974,7 @@ def run_finance_pipeline(
             it["trading_signals"]["sentiment_score"] = csc
             if s_flags:
                 it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + s_flags))
+        _sanitize_en_cjk_leak(it)
         en_ref_it = f"{it_title}\n{it.get('summary_en') or ''}\n{' '.join(str(p or '') for p in (it.get('paragraphs') or [])[:4])}"
         czh, zh_flags = sanitize_title_zh_rate_hallucination(
             str(it.get("title_zh") or ""), it_title, str(it.get("summary_en") or ""), it.get("paragraphs") or []
@@ -5462,6 +5485,7 @@ def reprocess_existing_finance_store(push_window_hours: float = 24.0) -> Dict[st
             if s_flags:
                 it["integrity_flags"] = sorted(set(list(it.get("integrity_flags") or []) + s_flags))
 
+        _sanitize_en_cjk_leak(it)
         en_ref_it = f"{it_title}\n{it.get('summary_en') or ''}\n{' '.join(str(p or '') for p in paras[:4])}"
         czh, zh_flags = sanitize_title_zh_rate_hallucination(str(it.get("title_zh") or ""), it_title, str(it.get("summary_en") or ""), paras)
         czh, zh_tf = sanitize_zh_translation(czh, en_ref_it, is_title=True)

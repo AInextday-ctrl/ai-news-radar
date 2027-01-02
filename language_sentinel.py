@@ -170,16 +170,30 @@ def fix_zh_brand_and_scale_errors(text_zh: str, en_ref: str = "") -> Tuple[str, 
         ("人工分析编程智能体指数", "Artificial Analysis 编程智能体指数"),
         ("人工智能分析智能指数", "Artificial Analysis 智能指数"),
         ("人工分析智能指数", "Artificial Analysis 智能指数"),
+        ("AA 情报指数", "AA 智能指数"),
+        ("终端长凳", "Terminal-Bench"),
+        ("编码台", "Coding Bench"),
+        ("创投人工智能", "VentureBeat AI"),
+        ("超越飞行员播客", "Beyond The Pilot 播客"),
         ("（咖啡因含量高）", ""),
         ("(咖啡因含量高)", ""),
     ):
         if bad_mt in zh:
             zh = zh.replace(bad_mt, good_mt)
             fixed.append(f"mt:{bad_mt}->{good_mt}")
+    if "反重力" in zh and re.search(r"antigravity|varun|gemini|配额|quota", f"{en} {zh}", re.I):
+        zh = zh.replace("反重力", "Antigravity ")
+        fixed.append("brand:反重力->Antigravity")
+    if "美人鱼图" in zh and re.search(r"mermaid|diagram|mcp|statelyai|图表|绘制", f"{en} {zh}", re.I):
+        zh = zh.replace("美人鱼图", "Mermaid 图")
+        fixed.append("term:美人鱼图->Mermaid 图")
+    if "dan wang" in en.lower() and "王丹" in zh:
+        zh = zh.replace("（王丹）", "").replace("(王丹)", "").replace("王丹", "丹·王")
+        fixed.append("name:王丹->丹·王")
     if re.match(r"^\s*华尔街日报》", zh):
         zh = "《" + zh.lstrip()
         fixed.append("punct:《华尔街日报》")
-    if "安全带" in zh and re.search(r"deepseek|vibe|claude|gpt|mistral|agent|智能体|模型", f"{en} {zh}", re.I):
+    if "安全带" in zh and re.search(r"deepseek|vibe|claude|gpt|mistral|grok|cursor|codex|harness|agent|智能体|模型|订阅|subscription", f"{en} {zh}", re.I):
         zh = zh.replace("安全带", "框架")
         fixed.append("mt:安全带->框架")
     if re.search(r"\bfor\s+cyber\b", en, re.I) and "for cyber是" in zh:
@@ -295,16 +309,28 @@ def sanitize_item_language(item: Dict[str, Any]) -> Tuple[Dict[str, Any], List[s
             ref_title = str(item.get("title_en") or item.get("title") or "")
             ref_body = str(item.get("article_content") or item.get("content_snippet") or (" ".join(str(p) for p in (item.get("paragraphs") or [])[:4])))
             cur_sum_en = str(item.get("summary_en") or "")
-            if cur_sum_en and not has_semantic_summary_match(ref_title, ref_body, cur_sum_en):
+            cur_bul_en = " ".join(str(x or "") for x in (item.get("fact_bullets_en") or []))
+            sum_shifted = bool(cur_sum_en and not has_semantic_summary_match(ref_title, ref_body, cur_sum_en))
+            bul_shifted = bool(cur_bul_en and not has_semantic_summary_match(ref_title, ref_body, cur_bul_en))
+            if sum_shifted or bul_shifted:
                 lead_src = str(item.get("content_snippet") or (item.get("paragraphs") or [""])[0] or ref_title).strip()
                 item["summary_en"] = lead_src[:280]
                 item["summary_zh"] = ""
+                if sum_shifted:
+                    # Also reset title_zh so a shifted cross-article Gemini headline cannot survive!
+                    item["title_zh"] = ""
+                if bul_shifted or sum_shifted:
+                    item["fact_bullets_en"] = []
+                    item["fact_bullets_zh"] = []
                 if isinstance(item.get("ai_analysis"), dict):
                     item["ai_analysis"]["briefing_en"] = item["summary_en"]
                     item["ai_analysis"]["briefing_zh"] = ""
                     item["ai_analysis"]["insight_zh"] = ""
                     item["ai_analysis"]["insight_en"] = ""
-                fixes.append("news.summary 拦截并自愈跨稿错配摘要")
+                    if bul_shifted or sum_shifted:
+                        item["ai_analysis"]["fact_bullets_en"] = []
+                        item["ai_analysis"]["fact_bullets_zh"] = []
+                fixes.append("news.summary 拦截并自愈跨稿错配摘要/标题/要点")
         except Exception:
             pass
 

@@ -426,6 +426,9 @@ ROUNDUP_TITLE_RES = [
     re.compile(r"\bstock\s+overview\s*\([^)]{2,25}\)\s*$", re.I),
     re.compile(r"\brisk\s+rating\s*:\s*grade\s+[a-f][+-]?\s*$", re.I),
     re.compile(r"^\s*is\s+the\s+stock\s+market\s+open\s+on\b", re.I),
+    # 2027-01-02 accuracy audit hardening: old throwback essays (e.g. HN "(2024)") & paid investor conference PRs
+    re.compile(r"\((?:19\d{2}|20[01]\d|202[0-4])\)\s*$"),
+    re.compile(r"\b(?:meet\s+investors\s+at\s+the\s+\d+(?:st|nd|rd|th)\s+annual|annual\s+.{2,35}\s+discovery\s+conference)\b", re.I),
 ]
 
 ROUNDUP_URL_RES = [
@@ -472,6 +475,8 @@ ROUNDUP_BODY_RES = [
     re.compile(r"\bthis\s+article\s+originally\s+appeared\s+on\s+moneywise\.com\b", re.I),
     re.compile(r"^\s*the\s+morning\s+bull\s*[-–—]\s*[a-z\s]{0,20}market\s+morning\s+update\b", re.I),
     re.compile(r"\bthis\s+score\s+is\s+generated\s+through\s+ai-driven\s+analysis\b", re.I),
+    # 2027-01-02 accuracy audit hardening: B2i Digital / paid microcap investor conference PR releases
+    re.compile(r"\bb2i\s+digital,\s*inc\.\s+announces\b|\bview\s+the\s+conference\s+page\s+and\s+company\s+profiles\s+at\s*:|\binstitutional\s+and\s+high\s+net\s+worth\s+individual\s+investors\s+can\s+apply\s+to\s+attend\b", re.I),
 ]
 
 BLOCKED_TAXONOMY_CLASSES = {
@@ -582,6 +587,9 @@ PHOTO_CAPTION_INDICATORS = [
     re.compile(r"^\s*[（\(]?[^()（）]{2,50}/\s*(?:AFP|Getty Images|Bloomberg|Reuters|AP Photo|Shutterstock|EPA|EyePress|NurPhoto)[^()（）]{0,40}[）\)]\s*$", re.I),
     re.compile(r"^\s*FROM\s+LEFT\s+TO\s+RIGHT\s*:", re.I),
     re.compile(r"official\s+logo\s*\(\s*public\s+domain[^)]*\)\s*[—–\-]\s*.{2,40}brand\s+treatment", re.I),
+    # 2027-01-02 accuracy audit hardening: Reuters slideshow counter+byline headers & Guardian inline Photograph: captions
+    re.compile(r"\b\d+\s*/\s*\d+\b.{0,220}\bREUTERS/[A-Za-z\s.\-']+.*?\b\d+\s+min\s+read\b", re.I),
+    re.compile(r"\bPhotograph\s*:\s*[A-Za-z\s.\-']+\s*/\s*(?:ISNA|AFP|Getty|Reuters|AP|Bloomberg|Shutterstock|EPA|PA)\b", re.I),
 ]
 
 NEWSLETTER_PROMO_INDICATORS = [
@@ -745,6 +753,12 @@ NEWSLETTER_PROMO_INDICATORS = [
     # 2026-12-31 post-Plan-A audit: Business Insider newsletter opener & subscriber boilerplate
     re.compile(r"^\s*you['’]re\s+reading\s+the\s+.{2,60}\s+edition\s+of\b", re.I),
     re.compile(r"\bsign\s+up\s+to\s+get\s+this\s+newsletter\s+in\s+your\s+inbox\b|\bsubscribers\s+get\s+the\s+full\s+edition\s+(?:daily|weekly)\b", re.I),
+    # 2027-01-02 accuracy audit hardening: AP template header, CNBC newsletter origin, WaPo curated signup, podcast show-notes
+    re.compile(r"updated\s+\[hour\]:\[minute\]|leer\s+en\s+espa[ñn]ol\s*-->|add\s+ap\s+news\s+(?:on\s+google|as\s+your\s+preferred\s+source)", re.I),
+    re.compile(r"^\s*a\s+version\s+of\s+this\s+article\s+first\s+appeared\s+in\s+the\s+cnbc\s+.{2,40}\s+newsletter\b", re.I),
+    re.compile(r"\bcurated\s+by\s+washington\s+post\s+editors\.\s*sign\s+up\s+for\s+free\b", re.I),
+    re.compile(r"^\s*beyond\s+the\s+pilot\s+podcast\s*$", re.I),
+    re.compile(r"^\s*\d{2}:\d{2}\s+\d+\s+[a-z].{0,80}\b(?:lift|accuracy|availability|intro|outro)\s*$", re.I),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
@@ -1724,7 +1738,13 @@ X_SAAS_PROMO_CTA_RE = re.compile(
     r"\bfirst-month\s+ultra\s+offer\b|"
     r"\bbook\s+your\s+free\s+demo\b|"
     r"\bquickest\s+seo\s+win\b|"
-    r"\bhappy\s+20\d{2}\s+from\s+byteplus\b)",
+    r"\bhappy\s+20\d{2}\s+from\s+byteplus\b|"
+    # 2027-01-02 accuracy audit hardening: Kling New Year pricing ads, MCP free-trial lead-gen, newsletter blurb
+    r"\btry\s+(?:the\s+)?[a-z0-9_ ]{2,24}\s+mcp\s+for\s+free\s*:|"
+    r"\blimited-time\s+new\s+year\s+offer\b|"
+    r"\bpromotion\s+period\s*\(utc|"
+    r"\bnew\s+users\s+can\s+get\s+started\s+at\s+just\s+\$\d|"
+    r"^\s*issue\s+#\d+\s*:\s*[a-z])",
     re.I,
 )
 
@@ -1750,6 +1770,9 @@ X_CRYPTO_WEB3_RE = re.compile(
     r"#bitcoin\b|"
     r"\bundervalued\s+ai\s+trade\b|"
     r"\bagainst\s+#?bitcoin\b|"
+    r"\bdiscovering\s+bitcoin['’]s\s+true\s+value\b|"
+    r"\bblockworks\s+mcp\b|"
+    r"\bhard\s+forks?\b.{0,80}\bchain\s+shutdowns?\b|"
     r"\bgive\s+away\b.*\bnft\b|"
     r"\bgenesis\s+(?:raffle|collection)\b|"
     r"\b(?:sui\s+agent|suinetwork|mysten_labs|walrusprotocol|teneo_protocol)\b)",
@@ -2046,9 +2069,20 @@ def has_semantic_summary_match(
         return True
     shared_set = ref_toks & sum_toks
     shared = len(shared_set)
-    # Ignore generic single-word overlap like {"ai"} when evaluating mismatch
-    non_generic_shared = len(shared_set - {"ai", "model", "models", "tech", "company", "report"})
-    if non_generic_shared == 0 and shared <= 1:
+    # Ignore generic vocabulary overlap (e.g. {"technology", "company"} on shifted Anthropic/Target summaries!)
+    _GENERIC_SUMMARY_TOKENS = {
+        "ai", "model", "models", "tech", "technology", "company", "companies", "report", "reports",
+        "system", "systems", "data", "platform", "platforms", "business", "enterprise", "industry",
+        "product", "products", "service", "services", "user", "users", "development", "framework",
+        "software", "application", "applications", "security", "digital", "global", "market",
+        "network", "tool", "tools", "code", "coding", "access", "million", "billion", "percent",
+        "year", "years", "work", "time", "world", "power", "team", "built", "build", "make",
+        "makes", "made", "says", "said", "based", "using", "used", "help", "helps", "new",
+        "first", "large", "high", "real", "more", "most", "much", "many", "also", "even",
+        "just", "over", "into", "public", "private", "agent", "agents", "china", "united", "states",
+    }
+    non_generic_shared = len(shared_set - _GENERIC_SUMMARY_TOKENS)
+    if non_generic_shared < 2:
         return False
     denom = float(min(len(ref_toks), len(sum_toks)))
     ratio = shared / max(1.0, denom)

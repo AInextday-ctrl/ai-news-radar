@@ -1337,7 +1337,18 @@ def evaluate_dynamic_pinned_status(item: Dict[str, Any]) -> bool:
         item["is_pinned"] = False
         return False
 
-    # 检查是否属于重置 / 思维链重启等突破关键词
+    # 严苛校验：仅允许 OpenAI Codex (@thsottiaux) 与 Google DeepMind Antigravity (@_mohansolo) 官方配额重置推文置顶，
+    # 坚决杜绝 @NotionHQ "resetting your business" 等非官方/广告推文误获 is_pinned=True！
+    handle = (item.get("author_handle") or item.get("handle") or "").lower().strip()
+    author = (item.get("author") or "").lower().strip()
+    url = (item.get("url") or "").lower()
+    is_tibo = "thsottiaux" in handle or "thsottiaux" in url or ("sottiaux" in author and ("codex" in author or "openai" in author or "tibo" in author or "thibault" in author))
+    is_tibo = is_tibo and not ("tibo_maker" in handle or "tibo_maker" in author or "tibo_maker" in url)
+    is_mohan = "_mohansolo" in handle or "_mohansolo" in url or ("varun mohan" in author and ("antigravity" in author or "deepmind" in author))
+    if not (is_tibo or is_mohan):
+        item["is_pinned"] = False
+        return False
+
     text = (
         f"{item.get('title', '')} {item.get('title_zh', '')} {item.get('title_en', '')} "
         f"{item.get('summary_zh', '')} {item.get('summary_en', '')} "
@@ -1346,8 +1357,17 @@ def evaluate_dynamic_pinned_status(item: Dict[str, Any]) -> bool:
         f"{item.get('quote_en', '')} {item.get('quote_zh', '')} "
         f"{' '.join(str(t) for t in (item.get('tags') or []))}"
     ).lower()
-    reset_keywords = ["重置", "reset", "思维链重启", "context reset", "gpt reset", "model reset"]
-    is_reset = any(kw in text for kw in reset_keywords)
+    if any(k in text for k in ("dm if you want to help scale", "coffee", "great places to hangout", "hiring", "text and ski")):
+        item["is_pinned"] = False
+        return False
+
+    if is_tibo:
+        reset_keywords = ["reset", "重置", "rest and reset", "quota", "usage limit", "rate limit", "limit reset", "全网重置", "配额重置"]
+        is_reset = any(kw in text for kw in reset_keywords)
+    else:
+        has_reset = any(kw in text for kw in ("reset", "重置", "limit reset", "quota reset", "配额重置", "全网重置"))
+        has_scope = any(kw in text for kw in ("antigravity", "gemini", "quota", "usage limit", "rate limit", "配额", "额度"))
+        is_reset = has_reset and has_scope
 
     item["is_pinned"] = is_reset
     return is_reset

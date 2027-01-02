@@ -432,6 +432,12 @@ _MT_PROTECTED_TERMS: Tuple[Tuple[re.Pattern, str], ...] = (
     (re.compile(r"\bLLMs\b", re.I), "LLMs"),
     (re.compile(r"\bLLM\b", re.I), "LLM"),
     (re.compile(r"\bSift\b"), "Sift"),
+    (re.compile(r"\bAntigravity\b", re.I), "Antigravity"),
+    (re.compile(r"\bArtificial\s+Analysis\b", re.I), "Artificial Analysis"),
+    (re.compile(r"\bTerminal[- ]Bench\b", re.I), "Terminal-Bench"),
+    (re.compile(r"\bCoding\s+Bench\b", re.I), "Coding Bench"),
+    (re.compile(r"\bVentureBeat\b", re.I), "VentureBeat"),
+    (re.compile(r"\bMermaid\b"), "Mermaid"),
 )
 
 _MT_BILLION_RE = re.compile(r"([\$£€])\s*(\d+(?:\.\d+)?)\s*(?:billion|bn)\b", re.I)
@@ -1836,7 +1842,14 @@ def generate_smart_ai_analysis(item: Dict[str, Any], title_zh: str = "") -> Dict
         ("百度", "百度文心团队")
     ]
     for k, name in who_candidates:
-        if k.lower() in full_text.lower():
+        if k.isascii():
+            # Word-boundary match (+ case-sensitive for short acronyms like SEC/FTC/DOJ/UPI)
+            # prevents "secular" from hallucinating "美国证券交易委员会 (SEC)"!
+            flags = 0 if (k.isupper() and len(k) <= 4) else re.IGNORECASE
+            if re.search(rf"\b{re.escape(k)}\b", full_text, flags=flags):
+                who = name
+                break
+        elif k in full_text:
             who = name
             break
     if not who:
@@ -2523,13 +2536,18 @@ def process_items_batch(items: List[Dict[str, Any]], batch_size: int = 8) -> Lis
                 ai_data = parsed_dict.get(idx, {})
                 merged = dict(orig_item)
 
-                # Semantic Grounding Gate: reject cross-article hallucinated/shifted Gemini summaries
+                # Semantic Grounding Gate: reject cross-article hallucinated/shifted Gemini summaries & bullets
                 if isinstance(ai_data, dict) and ai_data:
                     from crawlers.content_filters import has_semantic_summary_match
+                    _ref_title = str(orig_item.get("title_en") or orig_item.get("title") or "")
                     ai_brief_en = str((ai_data.get("ai_analysis") or {}).get("briefing_en") or "")
+                    ai_bul_en = " ".join(str(x or "") for x in (ai_data.get("fact_bullets_en") or (ai_data.get("ai_analysis") or {}).get("fact_bullets_en") or []))
                     ref_body = str(orig_item.get("article_content") or orig_item.get("content_snippet") or orig_item.get("summary_en") or "")
-                    if ai_brief_en and not has_semantic_summary_match(str(orig_item.get("title_en") or orig_item.get("title") or ""), ref_body, ai_brief_en):
-                        print(f"  ⚠️ [SemanticGuard] 拦截串稿摘要 (idx={idx}): {str(orig_item.get('title'))[:45]!r} <- {ai_brief_en[:55]!r}")
+                    if ai_brief_en and not has_semantic_summary_match(_ref_title, ref_body, ai_brief_en):
+                        print(f"  ⚠️ [SemanticGuard] 拦截串稿摘要 (idx={idx}): {_ref_title[:45]!r} <- {ai_brief_en[:55]!r}")
+                        ai_data = {}
+                    elif ai_bul_en and not has_semantic_summary_match(_ref_title, ref_body, ai_bul_en):
+                        print(f"  ⚠️ [SemanticGuard] 拦截串稿要点 (idx={idx}): {_ref_title[:45]!r} <- {ai_bul_en[:55]!r}")
                         ai_data = {}
 
                 # 严格提取并保障中文标题与摘要

@@ -769,6 +769,15 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("stripped_fraction_cost", re.compile(r"以\s+的成本")),
         ("mt_anthropic_renze", re.compile(r"(?<!原理)人择(?!原理)")),
         ("mt_llm_fashuo", re.compile(r"法学硕士(?!学位)")),
+        # 2027-01-02 accuracy audit hardening: AP template header, CNBC newsletter origin, WaPo curated signup, B2i conference PR, bad MT terms
+        ("ap_template_header", re.compile(r"updated\s+\[hour\]:\[minute\]|leer\s+en\s+espa[ñn]ol\s*-->", re.I)),
+        ("cnbc_newsletter_origin", re.compile(r"\ba\s+version\s+of\s+this\s+article\s+first\s+appeared\s+in\s+the\s+cnbc\s+.{2,40}\s+newsletter\b", re.I)),
+        ("wapo_curated_signup", re.compile(r"\bcurated\s+by\s+washington\s+post\s+editors\.\s*sign\s+up\s+for\s+free\b", re.I)),
+        ("b2i_conference_pr", re.compile(r"\bb2i\s+digital,\s*inc\.\s+announces\b|\b4th\s+annual\s+dealflow\s+discovery\s+conference\b", re.I)),
+        ("mt_antigravity_zh", re.compile(r"反重力(?:配额|额度|用户|应用)")),
+        ("mt_mermaid_zh", re.compile(r"美人鱼图")),
+        ("mt_bench_zh", re.compile(r"终端长凳|编码台\s*\d")),
+        ("mt_sec_hallucination", re.compile(r"美国证券交易委员会\s*\(SEC\)：.{0,30}(?:宗教|拉比|硅谷对人工智能)")),
     ]
 
     leak_hits = []

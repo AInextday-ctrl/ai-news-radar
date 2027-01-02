@@ -4501,6 +4501,12 @@ def save_news(items: list):
         elif cat == 'news':
             if c_it.get('content_snippet') == c_it.get('summary_en'):
                 c_it.pop('content_snippet', None)
+            # Rule §3.2: 剔除与 paragraphs 重复的 article_content*，防止 public/data/latest_news.json 贴近 850KB 红线
+            if isinstance(c_it.get('paragraphs'), list) and c_it['paragraphs']:
+                c_it.pop('article_content', None)
+                c_it.pop('article_content_en', None)
+            if isinstance(c_it.get('paragraphs_zh'), list) and c_it['paragraphs_zh']:
+                c_it.pop('article_content_zh', None)
             # 严格控制单篇长文上限，保证公共 payload 体积在 850KB 限额内稳定受控
             if c_it.get('article_content') and len(c_it['article_content']) > 2800:
                 c_it['article_content'] = c_it['article_content'][:2800] + '...'

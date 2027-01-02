@@ -369,6 +369,91 @@ class TestPlanAHardening(unittest.TestCase):
         self.assertIn("https://x.com/_mohansolo/status/1234567890", card_en)
         self.assertNotIn("@thsottiaux", card_en)
 
+    def test_20270102_accuracy_and_cleaning_regressions(self) -> None:
+        from crawlers.content_filters import (
+            has_semantic_summary_match,
+            is_low_value_roundup_or_promo,
+            scrub_poisoned_news_item,
+        )
+        from fetcher import evaluate_dynamic_pinned_status
+        from language_sentinel import fix_zh_brand_and_scale_errors
+        from processor import generate_smart_fallback_summary
+        from datetime import datetime, timezone
+
+        # 1. Cross-article Gemini shift: generic {"technology", "company"} overlap MUST FAIL
+        verge_title = "Anthropic says it 'unintentionally' sent chat and location data to a third party"
+        verge_body = "Anthropic said it unintentionally sent Claude chat titles and location data to fraud prevention platform Sift."
+        shifted_target = (
+            "Target SVP of Technology Siobhan Mc Feeney detailed the company's enterprise AI agent architecture "
+            "and supply chain digital twin Proxima, which simulated inventory flow with 98% accuracy."
+        )
+        self.assertFalse(has_semantic_summary_match(verge_title, verge_body, shifted_target))
+
+        # 2. "secular" MUST NOT hallucinate "美国证券交易委员会 (SEC)"
+        from processor import generate_smart_ai_analysis
+        mit_item = {
+            "title": "Silicon Valley's Obsession with AI Looks a Lot Like Religion",
+            "title_en": "Silicon Valley's Obsession with AI Looks a Lot Like Religion",
+            "summary_en": "Studying toward ordination as secular humanist clergy two decades ago.",
+            "source": "MIT Press Reader",
+        }
+        analysis = generate_smart_ai_analysis(mit_item, "硅谷对人工智能的痴迷看起来很像宗教")
+        b_zh = analysis.get("fact_bullets_zh") or []
+        self.assertNotIn("美国证券交易委员会", " ".join(str(x) for x in b_zh))
+        self.assertNotIn("SEC", " ".join(str(x) for x in b_zh))
+
+        # 3. MT locks & sentinel fixes: Antigravity, Mermaid, harnesses, Terminal-Bench, VentureBeat AI, Dan Wang
+        prot, mp = _protect_mt_terms("Resetting Antigravity quota, Terminal-Bench 4.1, and Mermaid diagrams.")
+        self.assertNotIn("Antigravity", prot)
+        self.assertNotIn("Terminal-Bench", prot)
+        self.assertNotIn("Mermaid", prot)
+        rest = _restore_mt_terms(prot, mp)
+        self.assertIn("Antigravity", rest)
+        self.assertIn("Terminal-Bench", rest)
+        self.assertIn("Mermaid", rest)
+        self.assertIn("Antigravity", fix_zh_brand_and_scale_errors("我将重置所有 Gemini 反重力配额", "reset Gemini quota on Antigravity")[0])
+        self.assertIn("Mermaid 图", fix_zh_brand_and_scale_errors("绘制您的美人鱼图", "draw your Mermaid diagrams")[0])
+        self.assertIn("框架", fix_zh_brand_and_scale_errors("在其他安全带中使用 grok 订阅", "other harnesses grok subscription")[0])
+        self.assertIn("Terminal-Bench", fix_zh_brand_and_scale_errors("终端长凳 4.1", "Terminal-Bench 4.1")[0])
+        self.assertNotIn("王丹", fix_zh_brand_and_scale_errors("科技分析师王丹（王丹）", "Tech analyst Dan Wang")[0])
+
+        # 4. Non-VIP tweet containing "resetting" MUST NOT get is_pinned=True
+        notion_tw = {
+            "author": "Notion",
+            "author_handle": "@NotionHQ",
+            "url": "https://x.com/NotionHQ/status/999999",
+            "full_text_en": "Happy New Year! If you're resetting your business for 2027, here are seven Notion setups.",
+            "raw_published_at": datetime.now(timezone.utc).isoformat(),
+        }
+        self.assertFalse(evaluate_dynamic_pinned_status(notion_tw))
+        self.assertFalse(notion_tw["is_pinned"])
+
+        # 5. Block throwback (2024) essays, paid investor conferences, promo X tweets
+        self.assertTrue(is_low_value_roundup_or_promo(title="Silicon Valley's Obsession with AI Looks a Lot Like Religion (2024)"))
+        self.assertTrue(is_low_value_roundup_or_promo(title="Public Microcap and Pre-IPO Companies Meet Investors at the 4th Annual DealFlow Discovery Conference"))
+        for bad_tw in (
+            {"author_handle": "@Blockworks", "full_text_en": "Q1 2027 catalyst calendar from hard forks to chain shutdowns. Try the Blockworks MCP for free: https://app.blockworks.com/claim"},
+            {"author_handle": "@Kling_ai", "full_text_en": "Enjoy our limited-time New Year offer on Kling 4.5! New users can get started at just $0.043/sec. Promotion Period (UTC-8): Jan 1 - Jan 28."},
+            {"author_handle": "@JasonPLowery", "full_text_en": "We are close now to people discovering Bitcoin's true value against AI swarms."},
+            {"author_handle": "@SebbyCorp", "full_text_en": "Issue #16: ZAP! #kagent connects agents to MCP tools."},
+        ):
+            ok, rsn = admit_item(bad_tw, track="ai", category="celebrity", is_vip_tweet=False)
+            self.assertFalse(ok, f"Expected block for {bad_tw} but allowed ({rsn})")
+
+        # 6. Scrub AP template header, CNBC newsletter origin, WaPo curated signup, FT/Bloomberg slideshow captions
+        dirty_news = {
+            "paragraphs": [
+                "By COLLIN BINKLEY Updated [hour]:[minute] [AMPM] [timezone], [monthFull] [day], [year] Leer en español --> Add AP News on Google",
+                "A version of this article first appeared in the CNBC Property Play newsletter with Diana Olick. Sign up to receive future editions straight to your inbox.",
+                "The day's top stories, curated by Washington Post editors. Sign up for free",
+                "Japan PM retains economy minister 1 / 4 Japan PM retains economy minister REUTERS/Kim Kyung-Hoon By Leika Kihara September 17, 2026 4 min read",
+                "Vessels in the strait of Hormuz. Photograph: Amirhosein Khorgooi/ISNA/Reuters Oil price jumps",
+                "President Donald Trump signed a bill banning connected vehicles from China for 15 years.",
+            ]
+        }
+        self.assertTrue(scrub_poisoned_news_item(dirty_news))
+        self.assertEqual(dirty_news["paragraphs"], ["President Donald Trump signed a bill banning connected vehicles from China for 15 years."])
+
 
 if __name__ == "__main__":
     unittest.main()
