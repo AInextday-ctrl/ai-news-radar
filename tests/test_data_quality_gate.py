@@ -778,6 +778,8 @@ def run_quality_gate_assertions(payload: dict) -> bool:
         ("mt_mermaid_zh", re.compile(r"美人鱼图")),
         ("mt_bench_zh", re.compile(r"终端长凳|编码台\s*\d")),
         ("mt_sec_hallucination", re.compile(r"美国证券交易委员会\s*\(SEC\)：.{0,30}(?:宗教|拉比|硅谷对人工智能)")),
+        ("wire_attn_editorial", re.compile(r"\(ATTN:\s*(?:ADDS|UPDATES|CHANGES|CORRECTS|RECASTS)\b|^\s*[A-Z]{3,},\s+[A-Z][a-z]+\.?\s+\d{1,2}\s*\((?:Yonhap|Kyodo|Xinhua)\)\s*--", re.M)),
+        ("inline_photograph_credit", re.compile(r"\bPhotograph\s*:\s*[A-Za-z\s.\-']+\s*/\s*(?:ISNA|AFP|Getty|Reuters|AP|Bloomberg)\b", re.I)),
     ]
 
     leak_hits = []
@@ -831,6 +833,9 @@ def run_quality_gate_assertions(payload: dict) -> bool:
                     fid = it.get("id", "unknown")
                     if _is_roundup(title=str(it.get("title_en") or it.get("title") or ""), url=str(it.get("url") or "")):
                         leak_hits.append(f"{fin_label}:{fid}[roundup_title]")
+                    for _ek in ("title_en", "summary_en", "content_snippet", "lead_paragraph"):
+                        if re.search(r"[\u4e00-\u9fff]", str(it.get(_ek) or "")):
+                            leak_hits.append(f"{fin_label}:{fid}[cjk_in_{_ek}]")
                     joined = "\n".join([
                         str(it.get("title_zh") or ""),
                         str(it.get("summary_en") or ""),

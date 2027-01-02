@@ -448,6 +448,8 @@ class TestPlanAHardening(unittest.TestCase):
                 "The day's top stories, curated by Washington Post editors. Sign up for free",
                 "Japan PM retains economy minister 1 / 4 Japan PM retains economy minister REUTERS/Kim Kyung-Hoon By Leika Kihara September 17, 2026 4 min read",
                 "Vessels in the strait of Hormuz. Photograph: Amirhosein Khorgooi/ISNA/Reuters Oil price jumps",
+                "(ATTN: ADDS bond yields at bottom; CHANGES photo)",
+                "SEOUL, Sept. 30 (Yonhap) -- South Korean shares retreated Wednesday.",
                 "President Donald Trump signed a bill banning connected vehicles from China for 15 years.",
             ]
         }

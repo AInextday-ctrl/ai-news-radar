@@ -1,6 +1,6 @@
 # AI News Radar - 代码库架构、规则与符号极速索引 (Codebase Fast Index v2.2)
 
-> **生成时间**: `2027-01-02 07:09:45 UTC` | **代码文件**: `179` 个 | **索引符号**: `2533` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
+> **生成时间**: `2027-01-02 07:37:56 UTC` | **代码文件**: `179` 个 | **索引符号**: `2533` 个 | **注册信源**: `47` 个 | **作用域规则**: `4` 个 | **本地技能**: `4` 个
 > **更新机制**: 由 `tools/fast_index.py` 驱动，经 `tools/verify_code_integrity.py` 与 `.git/hooks/pre-commit` 自动增量同步刷新。
 
 ---
@@ -39,7 +39,7 @@
 - [`crawlers/cbsnews_crawler.py`](../crawlers/cbsnews_crawler.py) (31.1 KB): `is_cbsnews_url, crawl_cbsnews`
 - [`crawlers/cnbc_crawler.py`](../crawlers/cnbc_crawler.py) (27.9 KB): `is_cnbc_url, crawl_cnbc`
 - [`crawlers/coindesk_crawler.py`](../crawlers/coindesk_crawler.py) (34.7 KB): `is_coindesk_url, crawl_coindesk`
-- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (119.0 KB): `is_blocked_syndication_target, is_trusted_tier2_syndication_url, sanitize_editorial_text_fields, detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo...`
+- [`crawlers/content_filters.py`](../crawlers/content_filters.py) (119.2 KB): `is_blocked_syndication_target, is_trusted_tier2_syndication_url, sanitize_editorial_text_fields, detect_low_value_roundup_or_promo, is_low_value_roundup_or_promo...`
 - [`crawlers/decoder_crawler.py`](../crawlers/decoder_crawler.py) (38.8 KB): `is_decoder_url, crawl_decoder`
 - [`crawlers/deepmind_crawler.py`](../crawlers/deepmind_crawler.py) (25.5 KB): `is_deepmind_url, extract_deepmind_slug, clean_deepmind_title, extract_deepmind_author_from_title, clean_deepmind_paragraphs...`
 - [`crawlers/economist_crawler.py`](../crawlers/economist_crawler.py) (11.0 KB): `is_economist_url, crawl_economist`
@@ -213,7 +213,7 @@
 - [`tests/test_crawler_purity.py`](../tests/test_crawler_purity.py) (11.3 KB): `TestCrawlerPurity`
 - [`tests/test_crawler_purity_and_new_sources.py`](../tests/test_crawler_purity_and_new_sources.py) (21.1 KB): `TestNewIsolatedCrawlersAndPurity`
 - [`tests/test_daily_tools_radar.py`](../tests/test_daily_tools_radar.py) (5.9 KB): `TestDailyToolsRadarDiscovery`
-- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (74.6 KB): `run_quality_gate_assertions, auto_heal_dataset`
+- [`tests/test_data_quality_gate.py`](../tests/test_data_quality_gate.py) (75.2 KB): `run_quality_gate_assertions, auto_heal_dataset`
 - [`tests/test_decoder_crawler.py`](../tests/test_decoder_crawler.py) (8.2 KB): `TestDecoderCrawler`
 - [`tests/test_finance_news_pipeline.py`](../tests/test_finance_news_pipeline.py) (160.4 KB): `TestFinanceNewsPipeline`
 - [`tests/test_fortune_crawler.py`](../tests/test_fortune_crawler.py) (6.5 KB): `TestFortuneCrawler`
@@ -227,7 +227,7 @@
 - [`tests/test_nypost_crawler.py`](../tests/test_nypost_crawler.py) (3.1 KB): `TestNYPostCrawler`
 - [`tests/test_nyt_crawler.py`](../tests/test_nyt_crawler.py) (9.2 KB): `TestNytCrawler`
 - [`tests/test_openai_crawler.py`](../tests/test_openai_crawler.py) (6.5 KB): `TestOpenAICrawler`
-- [`tests/test_plan_a_hardening.py`](../tests/test_plan_a_hardening.py) (24.8 KB): `TestPlanAHardening`
+- [`tests/test_plan_a_hardening.py`](../tests/test_plan_a_hardening.py) (24.9 KB): `TestPlanAHardening`
 - [`tests/test_reuters_crawler.py`](../tests/test_reuters_crawler.py) (5.4 KB): `TestReutersCrawler`
 - [`tests/test_semafor_crawler.py`](../tests/test_semafor_crawler.py) (2.9 KB): `TestSemaforCrawler`
 - [`tests/test_siliconangle_crawler.py`](../tests/test_siliconangle_crawler.py) (2.9 KB): `TestSiliconAngleCrawler`
@@ -262,34 +262,34 @@
 - **`data/affiliate_lifecycle.json`** (`5.5 KB`)
 - **`data/affiliate_products.json`** (`331.7 KB`)
 - **`data/apify_crawler_state.json`** (`460.7 KB`)
-- **`data/archive_celebrity.json`** (`19.53 MB`)
-- **`data/archive_news.json`** (`73.71 MB`)
-- **`data/curated_column_highlights.json`** (`42.8 KB`)
+- **`data/archive_celebrity.json`** (`19.59 MB`)
+- **`data/archive_news.json`** (`73.80 MB`)
+- **`data/curated_column_highlights.json`** (`40.9 KB`)
 - **`data/curated_prompts_library.json`** (`42.2 KB`)
 - **`data/curated_tool_collections.json`** (`9.5 KB`)
 - **`data/curated_workflows_library.json`** (`13.6 KB`)
 - **`data/gemini_models.json`** (`1.3 KB`)
-- **`data/github_stars_history.json`** (`185.5 KB`)
+- **`data/github_stars_history.json`** (`185.9 KB`)
 - **`data/indexnow_ledger.json`** (`494.6 KB`)
 - **`data/knowledge_graph.json`** (`108.3 KB`)
 - **`data/latest_news.json`** (`26.10 MB`)
 - **`data/latest_wechat.json`** (`52.8 KB`)
-- **`data/master_archive.json`** (`78.52 MB`)
-- **`data/processed_news_ledger.json`** (`17.47 MB`)
+- **`data/master_archive.json`** (`78.59 MB`)
+- **`data/processed_news_ledger.json`** (`17.48 MB`)
 - **`data/sota_model_registry.json`** (`9.7 KB`)
 - **`data/telegram_pushed_ledger.json`** (`9.9 KB`)
 - **`data/topic_focus.json`** (`21.4 KB`)
-- **`public/data/latest_news.json`** (`758.6 KB`)
+- **`public/data/latest_news.json`** (`755.6 KB`)
 
 **财经/OKX 隔离数据仓 (`data/finance/` & 不公开路径)：**
-- **`data/finance/archive_finance_news.json`** (`12.41 MB`)
+- **`data/finance/archive_finance_news.json`** (`12.30 MB`)
 - **`data/finance/finance_ledger.json`** (`12.95 MB`)
-- **`data/finance/finance_signals.jsonl`** (`10.1 KB`)
-- **`data/finance/finance_signals_feed.json`** (`11.9 KB`)
-- **`data/finance/latest_finance_news.json`** (`3.17 MB`)
-- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`11.9 KB`)
+- **`data/finance/finance_signals.jsonl`** (`13.7 KB`)
+- **`data/finance/finance_signals_feed.json`** (`15.4 KB`)
+- **`data/finance/latest_finance_news.json`** (`3.16 MB`)
+- **`public/fin-desk-9k4x7m/data/finance_signals_feed.json`** (`15.4 KB`)
 - **`public/fin-desk-9k4x7m/data/latest_finance_news.json`** (`1.49 MB`)
-- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `53.99 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
+- **信源独立缓存 (`data/*_cache.json`)**: 共 `46` 个文件，合计 `53.94 MB`（anthropic, arstechnica, arxiv, axios, barrons, bbc, bloomberg, businessinsider, cbsnews, chatbot_arena, cnbc, coindesk, decoder, deepmind, economist, forbes, fortune, ft, googleblog, guardian, hackernews, live_prompts, marketwatch, mittr, nikkei, nineto5mac, nypost, nyt, openai, politico, reuters, semafor, siliconangle, techcrunch, techeu, techfundingnews, theblock, theregister, tomshardware, tweet_tags, venturebeat, verge, wapo, washsun, wired, wsj）
 
 ---
 

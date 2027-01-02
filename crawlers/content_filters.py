@@ -753,12 +753,14 @@ NEWSLETTER_PROMO_INDICATORS = [
     # 2026-12-31 post-Plan-A audit: Business Insider newsletter opener & subscriber boilerplate
     re.compile(r"^\s*you['’]re\s+reading\s+the\s+.{2,60}\s+edition\s+of\b", re.I),
     re.compile(r"\bsign\s+up\s+to\s+get\s+this\s+newsletter\s+in\s+your\s+inbox\b|\bsubscribers\s+get\s+the\s+full\s+edition\s+(?:daily|weekly)\b", re.I),
-    # 2027-01-02 accuracy audit hardening: AP template header, CNBC newsletter origin, WaPo curated signup, podcast show-notes
+    # 2027-01-02 accuracy audit hardening: AP template header, CNBC newsletter origin, WaPo curated signup, podcast show-notes, wire editorial notes
     re.compile(r"updated\s+\[hour\]:\[minute\]|leer\s+en\s+espa[ñn]ol\s*-->|add\s+ap\s+news\s+(?:on\s+google|as\s+your\s+preferred\s+source)", re.I),
     re.compile(r"^\s*a\s+version\s+of\s+this\s+article\s+first\s+appeared\s+in\s+the\s+cnbc\s+.{2,40}\s+newsletter\b", re.I),
     re.compile(r"\bcurated\s+by\s+washington\s+post\s+editors\.\s*sign\s+up\s+for\s+free\b", re.I),
     re.compile(r"^\s*beyond\s+the\s+pilot\s+podcast\s*$", re.I),
     re.compile(r"^\s*\d{2}:\d{2}\s+\d+\s+[a-z].{0,80}\b(?:lift|accuracy|availability|intro|outro)\s*$", re.I),
+    re.compile(r"\(ATTN:\s*(?:ADDS|UPDATES|CHANGES|CORRECTS|RECASTS)\b", re.I),
+    re.compile(r"^\s*[A-Z]{3,},\s+[A-Z][a-z]+\.?\s+\d{1,2}\s*\((?:Yonhap|Kyodo|Xinhua)\)\s*--"),
 ]
 
 PAYWALL_LOGIN_NOISE_INDICATORS = [
